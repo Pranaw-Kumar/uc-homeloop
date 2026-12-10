@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLoop: your home's next 90 days</title>
+<meta name="claude:search" content="HomeLoop is a home-care planning agent for Indian households. You describe your home, appliances and the small things that need fixing, and it builds a 90-day plan that says what to book, what to do yourself, what to watch and what you do not need, with calendar reminders and a booking brief. It looks like a planner's worksheet with a ruled table of upcoming jobs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical, honest planner, never salesy
+   IDEA: a household job-card ledger, the kind a careful home manager keeps
+   PICTURE: the live 90-day ruled plan table with status chips
+   COLOUR and TYPE: stone ground, black ink, brick accent, white panels; Schibsted Grotesk
+   LAYOUT: one calm column of steps, plan ledger below, agent chat last */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#121110,#f2efea);--mute:light-dark(#5a5550,#b3aca4);--line:light-dark(#cfcac3,#3a3531);--acc:light-dark(#c8371e,#ff7a5c);--accbg:light-dark(#f7e2dc,#3b1e17);--blue:light-dark(#1f4e8c,#8fb4ec);--bluebg:light-dark(#e1e9f5,#1a2740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:18px}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero p{font-size:18px;max-width:60ch}
+.promise{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.promise li{margin:4px 0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Know what your home needs in the next 90 days, before it breaks</h1>
+    <p>Tell HomeLoop about your home and the small things bugging you. It builds an honest plan: what to book, what to do yourself, what to watch, and what you don't need yet.</p>
+  </div>
+  <ul class="promise small">
+    <li><b>Never books, messages or pays</b> for you. You stay in control.</li>
+    <li><b>Says "not needed"</b> when that's the honest answer.</li>
+    <li><b>Groups small fixes</b> so one visit is worth it.</li>
+    <li>Works from what you type plus general public maintenance guidance. Check your appliance manual.</li>
+  </ul>
+</div></header>
+
+<style>
+form{display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label.f{display:grid;gap:6px;font-weight:500}
+select,input[type=text],textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.item input[type=checkbox]{width:22px;height:22px}
+.step{font-size:14px;font-weight:700;color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
+</style>
+<main class="band" style="padding-top:0"><div class="wrap">
+<form id="f">
+  <div class="card">
+    <div class="step">Step 1 of 3</div><h2>Your home</h2>
+    <div class="grid3">
+      <label class="f">City<select id="city"></select></label>
+      <label class="f">Home<select id="home"><option>1 BHK</option><option selected>2 BHK</option><option>3 BHK</option><option>4+ BHK / villa</option></select></label>
+      <label class="f">Household<select id="hh"><option value="couple">Working couple</option><option value="family" selected>Family with kids</option><option value="elders">Elderly parents at home</option><option value="single">Single / sharing flat</option></select></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="step">Step 2 of 3</div><h2>What you have, and when it was last done</h2>
+    <p class="mute small">Tick what applies. "Last done" means the last time anyone did it: Urban Company, a local person, or you.</p>
+    <div class="items" id="items"></div>
+  </div>
+  <div class="card">
+    <div class="step">Step 3 of 3</div><h2>Small things bugging you</h2>
+    <label class="f">One per line. Leave empty if nothing.
+      <textarea id="issues" placeholder="e.g. bathroom tap drips&#10;fan in bedroom makes noise&#10;kitchen drawer hinge loose"></textarea></label>
+    <label class="f" style="margin-top:12px">What service did you book most recently? (optional)
+      <input type="text" id="recent" placeholder="e.g. AC service, 2 ACs, last week"></label>
+  </div>
+  <div class="row"><button type="submit" id="go">Build my 90-day plan</button><button type="button" class="ghost" id="sample">Fill a sample home</button><span id="status" class="small mute" role="status"></span></div>
+</form>
+</div></main>
+
+<style>
+.ledger{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ledger th,.ledger td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ledger th{font-size:14px;color:var(--mute);font-weight:500}
+.when{white-space:nowrap;font-weight:700}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700;white-space:nowrap;border:1.5px solid currentColor}
+.c-book{color:var(--acc);background:var(--accbg)}.c-diy{color:var(--blue);background:var(--bluebg)}.c-watch{color:var(--ink)}.c-no{color:var(--mute);border-style:dashed}.c-now{color:#fff;background:var(--acc);border-color:var(--acc)}
+.why{font-size:14px;color:var(--mute)}
+.cal{font-size:14px;white-space:nowrap}
+.cal a{color:var(--blue)}
+.briefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.brief{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.brief ul{margin:6px 0 0;padding-left:18px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.sum div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.sum b{display:block;font-size:30px;line-height:1}
+@media(max-width:760px){.briefs{grid-template-columns:1fr}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<section class="band" id="out" hidden><div class="wrap">
+  <h2 id="otitle">Your next 90 days</h2>
+  <p class="mute" id="osub"></p>
+  <div class="sum" id="sum"></div>
+  <table class="ledger stack" id="ledger"><thead><tr><th>When</th><th>What</th><th>Do this</th><th>Why</th><th>Remind me</th></tr></thead><tbody></tbody></table>
+  <div class="row" style="margin:14px 0 28px"><button type="button" id="copy">Copy plan to share</button><button type="button" class="ghost" id="ics" hidden>Download all reminders (.ics)</button><span id="cmsg" class="small mute" role="status"></span></div>
+  <h2>Booking briefs</h2>
+  <p class="mute small">For anything marked "Book a pro". Use the app or person you trust. HomeLoop does not book for you.</p>
+  <div class="briefs" id="briefs"></div>
+  <details style="margin-top:22px" class="card"><summary><b>How the agent decided</b> (tool trace)</summary><ol id="trace" class="small"></ol></details>
+</div></section>
+
+<style>
+.chat{display:grid;gap:12px}.msgs{display:grid;gap:10px;max-height:460px;overflow:auto;padding:4px}
+.m{padding:12px 14px;border-radius:10px;max-width:85%;white-space:pre-wrap}.m.u{justify-self:end;background:var(--ink);color:var(--bg)}.m.a{background:var(--panel);border:1px solid var(--line)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap card chat">
+  <h2>Something just broke or feels off? Ask.</h2>
+  <p class="mute small">Describe it in your words. The agent decides whether it's a safety call, a DIY fix, something to add to your next visit, or nothing to worry about.</p>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form id="cf" class="row" style="display:flex"><input type="text" id="q" placeholder="e.g. AC cooling less since yesterday" style="flex:1 1 260px"><button>Ask</button></form>
+  <p class="small mute" id="mode"></p>
+</div></section>
+<footer class="band small mute" style="padding-top:0"><div class="wrap">General guidance compiled from public appliance-care advice. Not affiliated with any brand. HomeLoop stores nothing: your inputs stay in this page.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// City season profile: summer start month, monsoon months, geyser season start, hard water
+const CITY={'Bengaluru':{summer:2,monsoon:[5,6,7,8,9],winter:10,hard:true},'Mumbai':{summer:2,monsoon:[5,6,7,8],winter:11,hard:false},'Delhi NCR':{summer:2,monsoon:[6,7,8],winter:9,hard:true},'Hyderabad':{summer:1,monsoon:[5,6,7,8],winter:10,hard:true},'Chennai':{summer:2,monsoon:[9,10,11],winter:11,hard:true},'Pune':{summer:1,monsoon:[5,6,7,8],winter:10,hard:false},'Kolkata':{summer:2,monsoon:[5,6,7,8],winter:10,hard:false},'Other city':{summer:2,monsoon:[5,6,7,8],winter:10,hard:false}};
+// Maintenance knowledge base (general public guidance)
+const KB={
+ ac:{label:'Air conditioners',trade:'appliance',every:6,season:'summer',diy:'Rinse the indoor filters every 2–3 weeks while you use the AC.',book:'AC service (foam/jet clean)',ask:['Show me the filters and coil before and after','Gas refill only with a pressure reading and a found leak'],flag:'Gas "top-up" every year is usually not needed. Ask for proof of low pressure.'},
+ ro:{label:'Water purifier (RO)',trade:'appliance',every:6,diy:'Note the taste. A change in taste or slow flow is the real signal.',book:'RO / water purifier service',ask:['Which filters actually need changing, and why','TDS reading before and after'],flag:'Changing every filter every visit is rarely needed.'},
+ chimney:{label:'Kitchen chimney',trade:'appliance',every:4,diy:'Soak the mesh filters in hot water and soap every 2–3 weeks.',book:'Chimney deep cleaning',ask:['Is the motor area degreased, not just the filters'],flag:''},
+ geyser:{label:'Geyser',trade:'appliance',every:12,season:'winter',diy:'Switch it off when not in use; listen for crackling, which means scale.',book:'Geyser service / descaling',ask:['Check the anode rod and thermostat','Descale if your water is hard'],flag:'Replacing the heating element is only needed if it actually failed a test.'},
+ wm:{label:'Washing machine',trade:'appliance',every:0,diy:'Run an empty hot tub-clean cycle once a month.',book:'Washing machine repair',ask:[],flag:''},
+ fridge:{label:'Refrigerator',trade:'appliance',every:0,diy:'Vacuum the back coils every 6 months; keep 5 cm gap from the wall.',book:'Refrigerator repair',ask:[],flag:''},
+ pest:{label:'Pest control (general)',trade:'pest',every:4,season:'monsoon',diy:'Seal sink gaps and keep dry; gel baits between visits.',book:'Cockroach / general pest control',ask:['Is it odourless and safe with kids/pets at home','Revisit warranty period'],flag:''},
+ kitchen:{label:'Kitchen deep clean',trade:'cleaning',every:4,season:'festival',diy:'Wipe tiles behind the stove weekly to stretch the gap.',book:'Kitchen deep cleaning',ask:['Are cabinets inside included'],flag:''},
+ bath:{label:'Bathroom deep clean',trade:'cleaning',every:3,diy:'Weekly scrub keeps hard-water stains from setting.',book:'Bathroom deep cleaning',ask:['Hard-water stain removal included?'],flag:''},
+ home:{label:'Full home deep clean',trade:'cleaning',every:12,season:'festival',diy:'',book:'Full home deep cleaning',ask:['Fans and windows included?','What is not included?'],flag:''},
+ sofa:{label:'Sofa / carpet cleaning',trade:'cleaning',every:9,diy:'Vacuum weekly; blot spills fast.',book:'Sofa & carpet cleaning',ask:['Drying time before use'],flag:''},
+ walls:{label:'Walls, seepage, waterproofing check',trade:'painting',every:12,season:'premonsoon',diy:'Look for damp patches near windows and bathroom walls.',book:'Waterproofing inspection',ask:['Where exactly is the water coming from'],flag:'A full repaint is rarely the first fix for seepage.'},
+ elec:{label:'Electrical safety check',trade:'electrician',every:12,season:'premonsoon',diy:'Test your MCB / RCCB trip button monthly.',book:'Electrician visit (inspection)',ask:['Check earthing and the main board'],flag:''}
+};
+const AGO=[['','Last done…'],['1','Under 3 months ago'],['4','3–6 months ago'],['9','6–12 months ago'],['18','Over a year / never / not sure']];
+const TRADES={electrician:{label:'Electrician',book:'Electrician',words:/fan|switch|socket|light|bulb|tube|mcb|fuse|wiring|doorbell|inverter|plug|regulator/i},plumber:{label:'Plumber',book:'Plumber',words:/tap|leak|drip|flush|drain|clog|basin|sink|shower|pipe|commode|toilet|tank/i},carpenter:{label:'Carpenter',book:'Carpenter',words:/door|hinge|drawer|cupboard|wardrobe|furniture|shelf|curtain|rod|bed|lock|handle|mount|drill/i},appliance:{label:'Appliance technician',book:'AC & appliance repair',words:/\bac\b|fridge|refrigerator|washing|geyser|microwave|chimney|purifier|\bro\b|tv/i},pest:{label:'Pest control',book:'Pest control',words:/cockroach|ant|termite|rat|mice|lizard|bed ?bug|mosquito|pest/i},cleaning:{label:'Cleaning',book:'Cleaning',words:/stain|clean|dirty|mould|mold|grease|smell/i}};
+const DANGER=/spark|burning smell|smoke|gas smell|shock|current in|water.*(switch|socket)|sewage|flood|no power/i;
+const TINY=/bulb|tube light|filter|tub clean|curtain hook|loose screw|drip(s|ping)? slightly/i;
+
+// UI build
+$('#city').innerHTML=Object.keys(CITY).map(c=>`<option>${c}</option>`).join('');
+$('#items').innerHTML=Object.entries(KB).map(([k,v])=>`<div class="item"><input type="checkbox" id="h_${k}" aria-label="${esc(v.label)}"><label for="h_${k}">${esc(v.label)}</label><select id="a_${k}" aria-label="Last done for ${esc(v.label)}">${AGO.map(([x,y])=>`<option value="${x}">${y}</option>`).join('')}</select></div>`).join('');
+
+// ---------- Tools (also exposed to the AI agent) ----------
+const trace=[];const log=(name,args,res)=>{trace.push({name,args,res});};
+const today=new Date();const addM=(d,m)=>new Date(d.getFullYear(),d.getMonth()+m,Math.min(d.getDate(),28));
+function seasonStart(city,season){const c=CITY[city]||CITY['Other city'];const m={summer:c.summer,winter:c.winter,monsoon:c.monsoon[0],premonsoon:(c.monsoon[0]+11)%12,festival:9}[season];if(m==null)return null;let y=today.getFullYear();let d=new Date(y,m,1);if(d<today)d=new Date(y+1,m,1);return d;}
+const tools={
+ get_maintenance_interval({item}){const k=KB[item];const r=k?{item,label:k.label,every_months:k.every,season:k.season||null,diy:k.diy,trade:k.trade}:{error:'unknown item'};log('get_maintenance_interval',{item},r);return r;},
+ get_seasonal_risk({city}){const c=CITY[city]||CITY['Other city'];const upcoming=['summer','monsoon','winter','premonsoon','festival'].map(s=>({season:s,starts:seasonStart(city,s)})).filter(x=>x.starts&&(x.starts-today)/864e5<=100).map(x=>({season:x.season,starts:MON[x.starts.getMonth()]+' '+x.starts.getFullYear()}));const r={city,upcoming_within_90_days:upcoming,hard_water:c.hard};log('get_seasonal_risk',{city},r);return r;},
+ triage_issue({text}){let r;if(DANGER.test(text))r={verdict:'safety_now',why:'Possible electrical, gas or water danger. Switch off at the source and get a professional today.'};else{const t=Object.entries(TRADES).find(([k,v])=>v.words.test(text));const trade=t?t[0]:'general';r=TINY.test(text)?{verdict:'diy',trade,why:'Small enough to try yourself safely.'}:{verdict:'add_to_visit',trade,why:'Needs a professional, but not urgent. Bundle with other jobs of the same trade.'};}log('triage_issue',{text},r);return r;},
+ bundle_jobs({jobs}){const g={};(jobs||[]).forEach(j=>{(g[j.trade]=g[j.trade]||[]).push(j.text)});const r=Object.entries(g).map(([trade,list])=>({trade,jobs:list,worth_a_visit:list.length>=2||trade==='appliance'}));log('bundle_jobs',{count:(jobs||[]).length},r);return r;},
+ mark_not_needed({item,reason}){const r={item,reason};log('mark_not_needed',{item},r);return r;},
+ create_reminder({title,date,notes}){const r={title,date,notes:notes||''};reminders.push(r);log('create_reminder',{title,date},'ok');return r;}
+};
+let reminders=[];
+
+// ---------- Deterministic planner (always runs; AI adds on top) ----------
+function readForm(){const city=$('#city').value;const have=Object.keys(KB).filter(k=>$('#h_'+k).checked).map(k=>({item:k,ago:+($('#a_'+k).value||0)}));const issues=$('#issues').value.split('\n').map(s=>s.trim()).filter(Boolean);return {city,home:$('#home').value,hh:$('#hh').value,have,issues,recent:$('#recent').value.trim()};}
+function plan(inp){
+ trace.length=0;reminders=[];const rows=[];const horizon=addM(today,3);
+ const risk=tools.get_seasonal_risk({city:inp.city});
+ for(const h of inp.have){
+  const iv=tools.get_maintenance_interval({item:h.item});const k=KB[h.item];
+  if(!iv.every_months){rows.push({when:'Ongoing',label:k.label,status:'diy',act:k.diy,why:'No routine visit needed. Book only if something stops working.',item:h.item});continue;}
+  const ago=h.ago||18;const dueIn=iv.every_months-ago;let due=dueIn<=0?today:addM(today,dueIn);
+  let s=iv.season?seasonStart(inp.city,iv.season):null;let why=`Usually every ${iv.every_months} months; last done ~${ago>=18?'over a year':ago+' months'} ago.`;
+  if(s&&(s-today)/864e5<=100){const pre=addM(s,-0);pre.setDate(1);const before=new Date(pre.getTime()-14*864e5);if(ago>=Math.min(6,iv.every_months-1)){due=before<today?today:before;why+=` ${iv.season==='premonsoon'?'Monsoon':iv.season[0].toUpperCase()+iv.season.slice(1)} starts ${MON[s.getMonth()]}; better done 2 weeks before.`;}}
+  if(h.item==='ac'&&s&&(s-today)/864e5>100&&ago<=6){tools.mark_not_needed({item:'ac',reason:'Serviced recently and the heavy-use season is not close.'});rows.push({when:'Not now',label:k.label,status:'no',act:'Skip a pro visit for now.',why:'Serviced within 6 months and summer is not within 90 days. Rinse filters when you restart it.',item:'ac'});continue;}
+  if(due<=horizon){
+   const comfort=k.trade==='cleaning'||h.item==='chimney';const near=s&&(s-today)/864e5<=100;const unsure=ago>=18&&!near;
+   let st='book',act=`Book: ${k.book}`;
+   if(comfort){st='watch';act=`Optional. Book ${k.book.toLowerCase()} only if it looks due to you.`;why+=' This is comfort, not risk, so it is your call.';}
+   else if(unsure){st='watch';act='Check it yourself first: '+(k.diy||'look for signs of trouble')+' Book only if something is off.';why='You are not sure when it was last done, so check before paying for a visit.';}
+   rows.push({when:due<=addM(today,0.5)?'Now':MON[due.getMonth()]+' '+due.getFullYear(),date:due,label:k.label,status:st,act,why,item:h.item,diy:st==='book'?k.diy:''});}
+  else rows.push({when:MON[due.getMonth()]+' '+due.getFullYear(),date:due,label:k.label,status:'no',act:'Not needed in the next 90 days',why,item:h.item});
+ }
+ // small issues
+ const jobs=inp.issues.map(t=>({text:t,...tools.triage_issue({text:t})}));
+ const bundles=tools.bundle_jobs({jobs:jobs.filter(j=>j.verdict==='add_to_visit')});
+ jobs.filter(j=>j.verdict==='safety_now').forEach(j=>rows.unshift({when:'Today',label:j.text,status:'now',act:'Switch off at the source. Get a professional today.',why:j.why,item:'issue'}));
+ jobs.filter(j=>j.verdict==='diy').forEach(j=>rows.push({when:'This week',label:j.text,status:'diy',act:'Try it yourself first',why:j.why,item:'issue'}));
+ bundles.forEach(b=>{const T=TRADES[b.trade]||{label:'Handyman',book:'Handyman'};rows.push({when:b.worth_a_visit?'Within 2 weeks':'Add to next visit',date:addM(today,0.5),label:`${T.label}: ${b.jobs.join('; ')}`,status:b.worth_a_visit?'book':'watch',act:b.worth_a_visit?`Book one ${T.book} visit for all ${b.jobs.length}`:`Hold until you have another ${T.label.toLowerCase()} job, or it gets worse`,why:b.worth_a_visit?'One visit covers several small jobs, so it is worth the call-out.':'A single small job alone rarely justifies a visit.',item:'bundle',trade:b.trade,jobs:b.jobs});});
+ // merge routine checks into an already-worthwhile visit of the same trade
+ const visits=rows.filter(r=>r.item==='bundle'&&r.status==='book').map(r=>r.trade);
+ rows.forEach(r=>{const k=KB[r.item];if(k&&visits.includes(k.trade)&&r.status!=='no'){r.status='book';r.act=`Add to the ${TRADES[k.trade].label.toLowerCase()} visit above, no separate call-out.`;r.why=`You already need a ${TRADES[k.trade].label.toLowerCase()}, so this check costs no extra call-out.`;r.merged=true;}});
+ const order={now:0,book:1,diy:2,watch:3,no:4};rows.sort((a,b)=>order[a.status]-order[b.status]||(a.date||0)-(b.date||0));
+ rows.filter(r=>(r.status==='book'||r.status==='watch')&&!r.merged).forEach(r=>tools.create_reminder({title:(r.status==='book'?'Book: ':'Check: ')+r.label,date:r.date||addM(today,1),notes:r.why}));
+ return {rows,risk,jobs};
+}
+const CHIP={now:['c-now','▲ Safety: today'],book:['c-book','● Book a pro'],diy:['c-diy','■ Do it yourself'],watch:['c-watch','◆ Keep an eye'],no:['c-no','○ Not needed']};
+const gcal=r=>{const d=r.date||addM(today,1);const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;const d2=new Date(d.getTime()+864e5);const de=`${d2.getFullYear()}${String(d2.getMonth()+1).padStart(2,'0')}${String(d2.getDate()).padStart(2,'0')}`;return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('HomeLoop: '+r.label)+'&dates='+ds+'/'+de+'&details='+encodeURIComponent(r.act+'. '+r.why);};
+let last=null;
+function render(p,inp,aiNote){
+ last=p;$('#out').hidden=false;
+ const c={now:0,book:0,diy:0,watch:0,no:0};p.rows.forEach(r=>c[r.status]++);
+ $('#sum').innerHTML=[['book','to book'],['diy','to do yourself'],['watch','to watch'],['no','not needed now']].map(([k,l])=>`<div><b>${c[k]+(k==='book'?c.now:0)}</b>${l}</div>`).join('');
+ const up=p.risk.upcoming_within_90_days.map(x=>x.season+' from '+x.starts).join(', ');
+ $('#osub').textContent=`${inp.home} in ${inp.city}. ${up?'Coming up: '+up+'.':''} ${aiNote||''}`;
+ $('#ledger tbody').innerHTML=p.rows.map(r=>`<tr><td class="when">${esc(r.when)}</td><td><b>${esc(r.label)}</b></td><td><span class="chip ${CHIP[r.status][0]}">${CHIP[r.status][1]}</span><div class="small" style="margin-top:6px">${esc(r.act)}</div>${r.diy&&r.status!=='diy'?`<div class="why">Meanwhile: ${esc(r.diy)}</div>`:''}</td><td class="why">${esc(r.why)}</td><td class="cal">${(r.status==='book'||r.status==='watch')&&!r.merged?`<a href="${gcal(r)}" target="_blank" rel="noopener">Add to Google Calendar</a>`:''}</td></tr>`).join('');
+ const bk=p.rows.filter(r=>(r.status==='book'||r.status==='now')&&!r.merged);
+ $('#briefs').innerHTML=bk.length?bk.map(r=>{const k=KB[r.item];const T=r.trade?TRADES[r.trade]:null;const ask=k?k.ask:['Can you look at all of these in one visit?','Share the price for each part before you fit it'];return `<div class="brief"><h3>${esc(r.label)}</h3><div class="small"><b>Search for:</b> ${esc(k?k.book:(T?T.book:'Handyman'))}</div>${r.jobs?`<div class="small"><b>Tell them upfront:</b> ${esc(r.jobs.join('; '))}</div>`:''}<ul class="small">${ask.map(a=>`<li>${esc(a)}</li>`).join('')}<li>Ask for the price of any part before it's fitted.</li></ul>${k&&k.flag?`<p class="why">Watch out: ${esc(k.flag)}</p>`:''}</div>`;}).join(''):'<p class="mute">Nothing needs a professional in the next 90 days. Good news.</p>';
+ $('#trace').innerHTML=trace.map(t=>`<li><b>${esc(t.name)}</b> ${esc(JSON.stringify(t.args))}</li>`).join('');
+ $('#out').scrollIntoView({behavior:'smooth'});
+}
+function planText(){if(!last)return '';return 'My home plan, next 90 days (HomeLoop)\n'+last.rows.map(r=>`- ${r.when}: ${r.label} → ${CHIP[r.status][1].slice(2)}. ${r.act}`).join('\n');}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(planText());$('#cmsg').textContent='Copied. Paste it to your family group or notes.';}catch(e){$('#cmsg').textContent='Copy was blocked here. Select the table and copy it instead.';}};
+function ics(){const f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HomeLoop//EN',...reminders.flatMap((r,i)=>{const d=r.date instanceof Date?r.date:new Date(r.date);return ['BEGIN:VEVENT','UID:homeloop-'+i+'-'+f(d)+'@homeloop','DTSTAMP:'+f(today)+'T000000Z','DTSTART;VALUE=DATE:'+f(d),'SUMMARY:'+r.title.replace(/[,;]/g,' '),'DESCRIPTION:'+String(r.notes).replace(/[,;\n]/g,' '),'END:VEVENT']}),'END:VCALENDAR'].join('\r\n');}
+
+// ---------- AI agent (when the viewer can use Claude) ----------
+let sample=null,dl=null;
+$('#mode').textContent='Connecting to the AI agent…';
+(async()=>{if(window.claude){try{sample=await claude.use('sample');}catch(e){}try{dl=await claude.use('downloads');}catch(e){}}
+ $('#mode').textContent=sample?'AI agent on: answers use Claude with HomeLoop\'s tools.':'Rule-based mode on this site. The Claude-powered agent mode runs in the hosted version: https://claude.ai/artifact/5Zm4pNgYa7EmMKv11heGnf';
+ $('#ics').hidden=false;})();
+$('#ics').onclick=async()=>{if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'}));a.download='homeloop-reminders.ics';document.body.append(a);a.click();a.remove();$('#cmsg').textContent='Reminders downloaded. Open the file to add them to your calendar.';return;}try{await dl.save({filename:'homeloop-reminders.ics',data:ics()});$('#cmsg').textContent='Reminders saved.';}catch(e){$('#cmsg').textContent='Download was not saved. Use the calendar links instead.';}};
+const TOOLDEFS=[
+ {name:'get_maintenance_interval',description:'Typical service interval, season and DIY step for a home item. Items: '+Object.keys(KB).join(', '),inputSchema:{type:'object',properties:{item:{type:'string'}},required:['item']}},
+ {name:'get_seasonal_risk',description:'Seasons starting within ~90 days for an Indian city, and whether water is hard.',inputSchema:{type:'object',properties:{city:{type:'string'}},required:['city']}},
+ {name:'triage_issue',description:'Classify a household problem: safety_now, diy, or add_to_visit, with the trade.',inputSchema:{type:'object',properties:{text:{type:'string'}},required:['text']}},
+ {name:'bundle_jobs',description:'Group small jobs by trade and say whether a visit is worth it.',inputSchema:{type:'object',properties:{jobs:{type:'array',items:{type:'object',properties:{text:{type:'string'},trade:{type:'string'}}}}},required:['jobs']}},
+ {name:'mark_not_needed',description:'Record that a service is NOT needed now and why. Use this whenever booking would be unnecessary.',inputSchema:{type:'object',properties:{item:{type:'string'},reason:{type:'string'}},required:['item','reason']}},
+ {name:'create_reminder',description:'Create a calendar reminder (YYYY-MM-DD) for the customer.',inputSchema:{type:'object',properties:{title:{type:'string'},date:{type:'string'},notes:{type:'string'}},required:['title','date']}}
+].map(d=>({...d,execute:a=>{const r=tools[d.name](a);if(d.name==='create_reminder'){const x=reminders[reminders.length-1];x.date=new Date(a.date);}return r;}}));
+const SYS=`You are HomeLoop, an honest home-care planning agent for Indian households. Today is ${today.toDateString()}. Rules: never book, pay or message anyone; never upsell. Prefer DIY when safe, "not needed" when honest, and bundling small jobs into one visit. Use tools rather than guessing: call triage_issue for any problem, get_seasonal_risk for timing, get_maintenance_interval for routine items, mark_not_needed when a visit is unnecessary, create_reminder only for things the user should act on. Reply in plain short sentences (max 90 words), in the user's language.`;
+async function aiNote(inp){if(!sample)return '';try{const r=await sample([{role:'user',content:SYS+`\nThe user's home: ${JSON.stringify(inp)}. In 2 sentences, tell them the single most useful thing to do in the next 90 days and one thing they can skip. Use tools if needed.`}],{tools:TOOLDEFS,modelTier:'quick'});return r.text.trim();}catch(e){return '';}}
+const msgs=[];const addMsg=(who,t)=>{const d=document.createElement('div');d.className='m '+who;d.textContent=t;$('#msgs').append(d);$('#msgs').scrollTop=1e9;return d;};
+addMsg('a','Hi! Tell me what\'s going on at home, like "fan making noise" or "AC not cooling", and I\'ll tell you honestly what to do.');
+function ruleAnswer(q){const t=tools.triage_issue({text:q});const T=TRADES[t.trade];if(t.verdict==='safety_now')return 'This could be unsafe. Switch off the power, gas or water at the source now, keep people away, and get a professional today.';if(t.verdict==='diy')return 'You can likely fix this yourself. '+t.why+' If it does not help in a few days, add it to your next visit.';if(/ac|cool/i.test(q))return 'First rinse the AC filters and check the remote mode and temperature. If cooling is still weak after a day, book an AC check, and ask for a pressure reading before agreeing to any gas refill.';return `This needs a ${T?T.label.toLowerCase():'handyman'}, but it isn't urgent. Write down other small ${T?T.label.toLowerCase():''} jobs at home and get them all done in one visit. I've noted it as "add to next visit".`;}
+$('#cf').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').value='';addMsg('u',q);msgs.push({role:'user',content:q});const box=addMsg('a','Thinking…');
+ if(sample){try{const r=await sample([{role:'user',content:SYS+(last?'\nCurrent plan: '+planText():'')},{role:'assistant',content:'Understood.'},...msgs],{tools:TOOLDEFS,cache:false,onText:({text})=>{box.textContent=text;}});box.textContent=r.text;msgs.push({role:'assistant',content:r.text});$('#trace').innerHTML=trace.map(t=>`<li><b>${esc(t.name)}</b> ${esc(JSON.stringify(t.args))}</li>`).join('');return;}catch(err){if(err&&err.code==='rate_limited'){box.textContent='Too many requests just now. Here is the quick answer: '+ruleAnswer(q);return;}}}
+ const a=ruleAnswer(q);box.textContent=a;msgs.push({role:'assistant',content:a});};
+$('#f').onsubmit=async e=>{e.preventDefault();const inp=readForm();if(!inp.have.length&&!inp.issues.length){$('#status').textContent='Tick at least one item or add a small issue.';return;}$('#status').textContent='Building your plan…';const p=plan(inp);render(p,inp,'');$('#status').textContent='';const note=await aiNote(inp);if(note){$('#osub').textContent+=' '+note;}};
+$('#sample').onclick=()=>{$('#city').value='Bengaluru';['ac','ro','chimney','geyser','pest','kitchen','bath','elec'].forEach(k=>$('#h_'+k).checked=true);$('#a_ac').value='9';$('#a_ro').value='9';$('#a_chimney').value='4';$('#a_geyser').value='18';$('#a_pest').value='9';$('#a_kitchen').value='4';$('#a_bath').value='1';$('#a_elec').value='18';$('#issues').value='bathroom tap drips\nbedroom fan makes noise\nswitch near bed is loose\nkitchen drawer hinge loose';$('#recent').value='Bathroom cleaning, 2 weeks ago';$('#status').textContent='Sample home filled. Press "Build my 90-day plan".';};
+}
+</script>
+</body>
+</html>

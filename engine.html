@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat-booking discovery engine</title>
+<meta name="claude:search" content="A discovery engine that reads public customer feedback about a home-services app and finds why customers do or do not book again within 90 days. It shows the pipeline, theme counts from 1,740 app-store reviews, AI-coded drivers, bias corrections and a ranked opportunity table, and lets you paste your own reviews to run the same two-stage analysis live.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: research desk, plain and exact
+   IDEA: an analyst's working ledger: pipeline, counts, verdict in the margin
+   PICTURE: the ranked opportunity table and the theme bars
+   COLOUR and TYPE: stone, black, brick accent, blue support; Schibsted Grotesk
+   LAYOUT: finding first, pipeline, evidence, bias, opportunities, live test */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#121110,#f2efea);--mute:light-dark(#5a5550,#b3aca4);--line:light-dark(#cfcac3,#3a3531);--acc:light-dark(#c8371e,#ff7a5c);--blue:light-dark(#1f4e8c,#8fb4ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .45em}h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:18px}
+.mute{color:var(--mute)}.small{font-size:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.6vw,26px)}
+button,textarea{font:inherit;font-size:16px}button{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}button.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.scroll{overflow-x:auto}a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.kpis div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.kpis b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1}.nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<header class="band"><div class="wrap">
+<p class="small mute">Urban Company · repeat within 90 days · discovery engine · data collected 10 Dec 2026</p>
+<h1>Public complaints explain why people leave angry. They barely explain why happy customers never come back.</h1>
+<p style="max-width:72ch">68% of the text reviews we pulled are 1-star, yet the app averages 4.8 across 21.5 lakh ratings. The loud signal is service failures UC must fix in operations. The quiet signal, which decides the 90-day metric, is what happens to the <b>next</b> need: no trigger, small jobs that go to the local person, and losing the professional you trusted.</p>
+<div class="kpis"><div><b>1,740</b>Play Store reviews tagged (stage 1)</div><div><b>222</b>reviews coded by AI for repeat drivers (stage 2)</div><div><b>8</b>other public sources for people who never post</div><div><b>0.7%</b>of reviews mention a routine or reminder</div></div>
+<nav class="nav small"><a href="#pipeline">How it works</a><a href="#themes">What reviews say</a><a href="#drivers">Repeat drivers</a><a href="#bias">Bias corrections</a><a href="#opps">Ranked opportunities</a><a href="#try">Try the engine</a><a href="#sources">Sources</a></nav>
+</div></header>
+
+<style>.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}.pipe div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;padding:14px;font-size:14px}.pipe b{display:block;font-size:16px;margin-bottom:4px}@media(max-width:860px){.pipe{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pipe{grid-template-columns:1fr}}</style>
+<section class="band" id="pipeline" style="padding-top:0"><div class="wrap">
+<h2>Five stages, each checkable</h2>
+<div class="pipe">
+<div><b>1 · Collect</b>Public sources only: Play Store review dialog (two sort orders, de-duplicated), complaint forums, UC shareholder letters and earnings calls, broker research, UC's engineering blog. No logged-in UC pages.</div>
+<div><b>2 · Tag at scale</b>A rules tagger (15 themes, 9 categories) runs on every item. Fast, the same every run, and fully auditable.</div>
+<div><b>3 · Code with AI</b>An LLM codes a targeted sample for journey stage, repeat signal (returned / one-and-done / went local) and root driver, in the customer's words.</div>
+<div><b>4 · Correct for bias</b>Rating-weight the complaint skew; use filings and channel checks for people who never come back and never post.</div>
+<div><b>5 · Score</b>Each opportunity scored on reach × link to the metric × solvable within constraints × evidence strength.</div>
+</div>
+<p class="small mute">Validated against a hand-labelled golden set; see the AI Evidence Log for agreement rates and corrections.</p>
+</div></section>
+
+<style>.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:18px;background:var(--ink);border-radius:3px}.bar i.r{background:var(--acc)}.bar i.b{background:var(--blue)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:860px){.two{grid-template-columns:1fr}}@media(max-width:520px){.bar{grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px}}</style>
+<section class="band" id="themes" style="padding-top:0"><div class="wrap two">
+<div class="card"><h2>What 1,740 reviews talk about</h2><p class="small mute">Stage-1 tags, share of all reviews; a review can carry several themes. <span style="color:var(--acc)">■</span> fixable only by operations, pricing or pro management (outside our constraints) · <span style="color:var(--blue)">■</span> customer-side repeat signals.</p><div class="bars" id="b1"></div></div>
+<div class="card" id="drivers"><h2>Why customers do or don't come back</h2><p class="small mute">Stage-2 AI coding of 222 reviews picked for repeat signals plus every 4–5 star review over 70 characters.</p><div class="bars" id="b2"></div>
+<h3 style="margin-top:18px">Repeat signal</h3><div class="bars" id="b3"></div>
+<p class="small" style="margin-top:12px"><b>Read this:</b> 57% of reviews never say whether the person came back. All 8 customers who said they moved to a local provider gave the same reason: small jobs and spare parts cost less locally. Among 66 regular users, 1 in 7 complained about losing their preferred professional.</p></div>
+</div></section>
+
+<style>.bias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:860px){.bias{grid-template-columns:1fr}}</style>
+<section class="band" id="bias" style="padding-top:0"><div class="wrap">
+<h2>Two biases, and what the engine does about each</h2>
+<div class="bias">
+<div class="card"><h3>Angry people post</h3><p class="small">68% of collected text reviews are 1-star, while the store average is 4.8 from 21.5 lakh ratings. The engine reports themes <b>by star rating</b> and never treats complaint volume as reach. Operational complaints (no-shows, support) are logged but marked out of scope, not ranked as repeat drivers.</p></div>
+<div class="card"><h3>People who quietly leave post nothing</h3><p class="small">We use outside evidence instead. A broker channel check found that in 4 of 10 customer–professional pairs the two had dealt directly at some stage. UC's own blog says almost half of near-term slots were unavailable to customers trying to rebook a favourite professional. And the average customer opens the app only 8–10 times a year.</p></div>
+<div class="card"><h3>Absence is a hypothesis, not a finding</h3><p class="small">Few reviews mention reminders or routines (12 of 1,740). That fits "nothing prompts the next booking", but silence can't prove it. It is the main thing the interviews must test, and the research kit is built around it.</p></div>
+</div></div></section>
+
+<style>.opp{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}.opp th,.opp td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}.opp th{font-size:13px;color:var(--mute);font-weight:500}.opp td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.opp tr.top td{background:light-dark(#f7e2dc,#3b1e17)}.tag{font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td.n{text-align:start}}</style>
+<section class="band" id="opps" style="padding-top:0"><div class="wrap">
+<h2>Ranked opportunities: the next-need gap leads</h2>
+<p class="small mute">Scores run 1–5. Priority = reach × metric link × solvable within constraints × evidence. "Solvable" scores 1 when the fix needs pricing, discounts or pro management, which the brief rules out.</p>
+<table class="opp stack" id="ot"><thead><tr><th>Opportunity</th><th>Evidence</th><th>Reach</th><th>Metric link</th><th>Solvable</th><th>Evidence</th><th>Priority</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<style>#try textarea{width:100%;min-height:160px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.res{display:grid;gap:8px;margin-top:14px}.it{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.it b{font-size:13px}</style>
+<section class="band" id="try" style="padding-top:0"><div class="wrap card">
+<h2>Try the engine on your own text</h2>
+<p class="small mute">Paste reviews, Reddit or WhatsApp-group messages, or interview notes, one item per line. Stage 1 runs right away. Stage 2 (AI coding) runs if your viewer can use Claude.</p>
+<textarea id="in" aria-label="Items to analyse"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><button id="run">Analyse</button><button class="ghost" id="ex">Load 6 invented example lines</button><span class="small mute" id="st" role="status"></span></div>
+<div class="two" style="margin-top:12px"><div><h3>Stage 1 themes</h3><div class="bars" id="t1"></div></div><div><h3>Stage 2 · AI coding</h3><div id="t2" class="small mute">Not run yet.</div></div></div>
+<div class="res" id="res"></div>
+</div></section>
+
+<section class="band small" id="sources" style="padding-top:0"><div class="wrap card">
+<h2>Sources and volume</h2>
+<ul>
+<li>Google Play, Urban Company app, public review dialog: 1,080 "Most relevant" + 660 more from "Newest" after de-duplication = 1,740 reviews (mostly Jun–Dec 2026).</li>
+<li>consumercomplaints.in, Urban Company page: 1,562 complaints listed, 570 resolved (headline stats plus latest page read).</li>
+<li>Trustpilot (UC listing): read through search snippets only, because the site's bot check blocked direct reading.</li>
+<li>Urban Company shareholder letters Q3 FY26, Q4 FY26 and Q2 FY27, plus the Q3 FY26 and Q2 FY27 earnings-call transcripts (NSE).</li>
+<li>JM Financial initiating coverage (Feb 2026): disintermediation channel check, InstaHelp survey (n=100), repeat share of NTV.</li>
+<li>UC Engineering blog: "Enabling platform stickiness through rebooking".</li>
+<li>Not reachable from this environment: Reddit (blocked), App Store reviews, MouthShut (robots). The live box above accepts pasted text from these.</li>
+</ul></div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=1740;
+const T1=[['Support & resolution',457,'r'],['Refunds & cancellation fees',253,'r'],['Price & value',238,'r'],['No-shows & reschedules',221,'r'],['Professional quality',186,'r'],['Trust & safety',171,'r'],['Spare parts & extra charges',92,'r'],['Warranty & redo',77,'r'],['Says they will stop using',58,''],['Long-time user',60,'b'],['Went to a local provider',35,'b'],['Wants the same professional',21,'b'],['Routine or reminder',12,'b'],['Positive experience',258,'']];
+const bar=(rows,tot)=>rows.map(([l,v,c])=>`<div class="bar"><span>${esc(l)}</span><i class="${c||''}" style="width:${Math.max(1,v/tot*100*(tot===N?2.2:1.6)).toFixed(1)}%"></i><span>${(v/tot*100).toFixed(1)}%</span></div>`).join('');
+$('#b1').innerHTML=bar(T1,N);
+$('#b2').innerHTML=bar([['Slot availability / reschedules',46,'r'],['Service failure',45,'r'],['Positive, no issue',39,''],['Price hikes & fees',29,'r'],['Support / resolution',15,'r'],['Losing the trusted professional',13,'b'],['Local cheaper for small jobs or parts',13,'b'],['App / language',12,''],['Native product',10,'']],222);
+$('#b3').innerHTML=bar([['Unclear (never says)',127,''],['Returning / regular',66,'b'],['One-and-done / will stop',21,'r'],['Switched to local',8,'b']],222);
+const O=[
+['Next need is invisible: nothing prompts the next booking','Only 12 of 1,740 reviews mention a routine or reminder; none of the 39 reviews coded "positive, no issue" mentions planning a next job; app opened 8–10× a year (JM)',5,5,5,3,true],
+['Small jobs and parts go to the local person','8 of 8 switch-to-local reviews cite cheaper small jobs or parts; 4 of 10 customer–pro pairs dealt directly (JM channel check)',4,5,4,4],
+['Losing the professional I trusted','13 of 222 coded; ~half of near-term slots unavailable for rebooking (UC Eng blog); fix mostly needs pro scheduling',3,5,2,4],
+['No-shows and last-minute reschedules','221 of 1,740 reviews; biggest complaint, but it is operations and pro management',5,4,1,5],
+['Support and refund handling','457 + 253 mentions; operational',4,3,1,5],
+['Price rises and platform fees','238 mentions; pricing is out of scope',4,4,1,4]];
+$('#ot tbody').innerHTML=O.map(o=>`<tr class="${o[6]?'top':''}"><td data-l="Opportunity"><b>${esc(o[0])}</b></td><td data-l="Evidence" class="small">${esc(o[1])}</td><td class="n" data-l="Reach">${o[2]}</td><td class="n" data-l="Metric link">${o[3]}</td><td class="n" data-l="Solvable">${o[4]}</td><td class="n" data-l="Evidence">${o[5]}</td><td class="n" data-l="Priority"><b>${o[2]*o[3]*o[4]*o[5]}</b></td></tr>`).join('');
+// Stage-1 tagger (same rules as the collector)
+const TH={price_value:/price|expensive|costly|overpriced|hike|increase|charges|too much|rate card|afford/i,pro_quality:/rude|unprofessional|poor (job|work|quality)|not clean|half done|damag|broke|careless|untrained|inexperienc/i,reliability_noshow:/cancel+ed by|didn'?t (come|turn up|show)|no ?show|not assigned|reschedul|delay|late by|hours late|never came|not arrived/i,support_resolution:/customer (care|support|service)|support team|no response|chat ?bot|ai agent|helpline|escalat|ticket|not resolved|unresolved/i,refund_fees:/refund|cancellation (fee|charge)|penalt|deducted|visiting charge|platform fee/i,upsell_parts:/spare|parts|extra charge|upsell|additional (charge|cost)|gas (refill|charging)|hidden/i,warranty_redo:/warranty|redo|re-do|rework|guarantee|came again/i,offline_switch:/local (guy|person|vendor|technician|maid|salon|parlou?r|electrician|plumber|cleaner|shop|service)|outside urban|directly (call|contact|hire)|his (own )?number|her (own )?number|offline|neighbou?r|society|whatsapp|my regular|own number/i,same_pro_pref:/same (professional|person|guy|lady|beautician|technician|partner)|favou?rite (professional|beautician)|preferred (professional|partner)|request(ed)? (him|her)|rebook (him|her)/i,routine_reminder:/remind|every (month|week|\d+ (months|weeks))|routine|regular(ly)? (service|cleaning|visit)|schedul(e|ed) again|due for|periodic|annual maintenance|amc/i,trust_safety:/safe|trust|theft|stole|harass|fraud|scam|cheat/i,loyalty_tenure:/(\d+|many|several) years|long ?time (user|customer)|regular (user|customer)|loyal|always (use|book)|every time/i,churn_intent:/uninstall|never (again|use|book)|last time|won'?t (use|book)|deleting|delete (the )?app|switch(ing|ed)? to|stop(ped)? using/i,positive_experience:/excellent|great service|very good|amazing|satisfied|highly recommend|good service|nice service|thank/i};
+const EX=['Got my AC serviced by UC, great job. Next time the same guy gave me his number, much cheaper directly.','Used UC once for deep cleaning, it was fine. Honestly I just forgot about it after, my society WhatsApp group has a cleaner everyone uses.','Electrician charged 350 for a capacitor that my local shop sells for 150. Will call local for small things.','Booked my favourite beautician again but she is never available, app keeps assigning someone new.','Professional did not turn up and the chatbot was useless.','I only open the app when something breaks. Never thought of booking pest control until cockroaches showed up.'];
+$('#ex').onclick=()=>{$('#in').value=EX.join('\n');};
+let sample=null;(async()=>{if(window.claude){try{sample=await claude.use('sample');}catch(e){}}})();
+const PROMPT=`You code customer feedback about a home-services app for a study of why customers do or do not book another service within 90 days. For each numbered item return JSON array items {"i":n,"stage":"booking|service|payment|after_service|next_need|general","repeat":"returned|one_and_done|went_local|unclear","driver":"short phrase in the customer's words","customer_side_fixable":true|false,"quote":"<=12 words from the item"}. Return only JSON.`;
+$('#run').onclick=async()=>{const items=$('#in').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);if(!items.length){$('#st').textContent='Paste at least one line.';return;}
+ const cnt={};const tagged=items.map(t=>{const th=Object.keys(TH).filter(k=>TH[k].test(t));th.forEach(k=>cnt[k]=(cnt[k]||0)+1);return {t,th};});
+ $('#t1').innerHTML=bar(Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k.replace(/_/g,' '),v,/offline|same_pro|routine|loyal/.test(k)?'b':''])  ,items.length);
+ $('#res').innerHTML=tagged.map((x,i)=>`<div class="it"><b>${i+1}.</b> ${esc(x.t)}<div class="mute">${esc(x.th.join(', ')||'no theme')}</div><div id="c${i}"></div></div>`).join('');
+ if(!sample){$('#t2').textContent='AI coding is unavailable in this viewer. Stage 1 ran in full.';return;}
+ $('#st').textContent='AI coding…';try{const r=await sample(PROMPT+'\n\n'+items.map((t,i)=>`${i+1}. ${t}`).join('\n'),{modelTier:'default'});const m=r.text.match(/\[[\s\S]*\]/);const arr=JSON.parse(m?m[0]:r.text);const rc={};arr.forEach(a=>{rc[a.repeat]=(rc[a.repeat]||0)+1;const el=document.getElementById('c'+(a.i-1));if(el)el.textContent=`AI: ${a.stage} · ${a.repeat} · ${a.driver}${a.customer_side_fixable?' · fixable from customer side':''}`;});$('#t2').innerHTML=bar(Object.entries(rc).map(([k,v])=>[k.replace(/_/g,' '),v,k==='went_local'||k==='returned'?'b':'']),arr.length);$('#st').textContent='';}catch(e){$('#st').textContent='AI coding failed this time. Stage 1 results stand.';}};
+}
+</script>
+</body>
+</html>

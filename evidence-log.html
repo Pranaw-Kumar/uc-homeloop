@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Evidence Log</title><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#e7e4df;color:#121110;font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:40px 20px;background:#fff;min-height:100vh}h1{font-size:40px;line-height:1.1}h2{margin-top:2em;font-size:26px}table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{border-bottom:1px solid #cfcac3;padding:8px;text-align:left;vertical-align:top}th{color:#5a5550}a{color:#1f4e8c}@media(prefers-color-scheme:dark){body{background:#171513;color:#f2efea}main{background:#221f1c}a{color:#8fb4ec}}</style></head><body><main><h1>AI Evidence Log: Urban Company repeat-within-90-days discovery</h1>
+<p>Last updated 10 Dec 2026 · Companion to the discovery engine and the MVP</p>
+<h2>1. What this log covers</h2>
+<p>This log records what the AI discovery engine read, how it read it, how often it agreed with a human, and where its output was rejected or corrected. It backs the 10-slide deck.</p>
+<ul>
+<li><strong>Business metric:</strong> share of customers whose anchor booking (first completed core-category booking in a month, InstaHelp excluded) is followed by another completed booking in any category within 90 days. Redos, warranty claims and refunded bookings don't count.</li>
+<li><strong>Discovery engine (live):</strong> <a href="engine.html">engine.html</a></li>
+<li><strong>MVP (live):</strong> <a href="homeloop.html">homeloop.html</a></li>
+</ul>
+<h2>2. Sources and volume analysed</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>How it was accessed</th>
+<th>Volume</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play, Urban Company app (com.urbanclap.urbanclap)</td>
+<td>Public review dialog, read in a browser; two sort orders (Most relevant, Newest), then de-duplicated</td>
+<td><strong>1,740 reviews</strong> (1,080 + 660 new), mostly Jun–Dec 2026</td>
+<td>Stage-1 tagging of all items; stage-2 AI coding of 222</td>
+</tr>
+<tr>
+<td>Google Play rating summary</td>
+<td>Public app page</td>
+<td>4.8 average, about 21.5 lakh ratings</td>
+<td>Correcting negativity bias</td>
+</tr>
+<tr>
+<td>consumercomplaints.in, Urban Company page</td>
+<td>Public page</td>
+<td>1,562 complaints listed (570 resolved); latest page read</td>
+<td>Confirming complaint themes; not used for reach</td>
+</tr>
+<tr>
+<td>Trustpilot, UC listing</td>
+<td>Search-result snippets only (the site's bot check blocked direct reading, and we did not try to get around it)</td>
+<td>About 10 snippets</td>
+<td>Qualitative only</td>
+</tr>
+<tr>
+<td>UC shareholder letters Q3 FY26, Q4 FY26, Q2 FY27; Q3 FY26 and Q2 FY27 earnings calls (NSE filings)</td>
+<td>Public PDFs</td>
+<td>5 documents</td>
+<td>Repeat share of NTV, annual transacting users (ATUs), cohort NTV retention, InstaHelp crossover</td>
+</tr>
+<tr>
+<td>JM Financial initiating coverage on Urban Company (Feb 2026)</td>
+<td>Public PDF</td>
+<td>1 report</td>
+<td>Disintermediation channel check (4 of 10 pairs), InstaHelp survey (n=100), app opens 8–10 times a year, repeat share 84.2% (9M FY26)</td>
+</tr>
+<tr>
+<td>UC Engineering blog: "Enabling platform stickiness through rebooking"</td>
+<td>Public article</td>
+<td>1 article</td>
+<td>About half of near-term slots unavailable for rebooking; number exchange when rebooking fails</td>
+</tr>
+<tr>
+<td><strong>Not reachable:</strong> Reddit (blocked in this environment), App Store reviews (fetch failed), MouthShut (robots.txt disallows)</td>
+<td>—</td>
+<td>0</td>
+<td>The engine's live box takes pasted text from these, and interview notes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong> 1,740 customer reviews machine-tagged, 222 AI-coded in depth, 8 other public sources.</p>
+<h2>3. How the engine works</h2>
+<ol>
+<li><strong>Collect.</strong> Public text only. No logged-in UC pages, app traffic or scraping of UC.</li>
+<li><strong>Stage 1, tag at scale.</strong> A deterministic rules tagger gives every item 0–15 themes (for example support, no-show, price, offline switch, same professional, routine or reminder) and 0–9 categories. It is auditable, gives the same result every run, and is the same code that runs in the live engine.</li>
+<li><strong>Stage 2, AI coding.</strong> An LLM (Claude) codes a targeted sample of 222 reviews: every review with a repeat signal (offline switch, same professional, routine, loyalty, churn intent: 177), plus every 4–5 star review over 70 characters from the first sort (45). Each review gets a journey stage, a root driver, and a repeat signal (returned / one-and-done / went local / unclear).</li>
+<li><strong>Bias correction.</strong> Complaint volume is never read as reach. The silent non-returner is covered with filings and channel-check data.</li>
+<li><strong>Scoring.</strong> Each opportunity is scored on reach × metric link × solvable within the brief's constraints × evidence strength (1–5 each).</li>
+</ol>
+<h2>4. Key outputs</h2>
+<ul>
+<li>68% of collected text reviews are 1-star (1,185 of 1,740), against a 4.8 store average, so text reviews heavily over-sample bad experiences.</li>
+<li>Stage-1 themes, as a share of 1,740: support/resolution 26.3%, refunds and fees 14.5%, price 13.7%, no-shows and reschedules 12.7%, professional quality 10.7%, offline switch 2.0%, wants the same professional 1.2%, routine or reminder 0.7%.</li>
+<li>Stage-2 repeat signal (n=222): unclear 57%, returning or regular 30%, one-and-done 9.5%, switched to local 3.6%.</li>
+<li>All 8 "switched to local" reviews give the same driver: small jobs and spare parts cost less locally.</li>
+<li>Among 66 regular users, 10 (15%) complained mainly about losing the professional they trusted.</li>
+<li>Ranked opportunities: (1) the next need is invisible, nothing prompts the next booking: 375; (2) small jobs and parts go to the local person: 320; (3) losing the trusted professional: 120. Operational themes (no-shows, support, price) score 60–100 because the brief rules out fixing them.</li>
+</ul>
+<h2>5. Golden set: hand labels vs engine</h2>
+<p><strong>Method.</strong> 20 items were drawn from the 222 coded reviews to cover every repeat signal, star ratings 1–5, and both core and adjacent categories. A human labels each one blind, with the engine's labels hidden. Agreement is measured on journey stage, root driver and repeat signal.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>ID</th>
+<th>★</th>
+<th>Excerpt (shortened)</th>
+<th>Engine: stage / driver / repeat</th>
+<th>Human: stage / driver / repeat</th>
+<th>Agree?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GP0013</td>
+<td>1</td>
+<td>can't rebook the salon professional I like; every time a new one</td>
+<td>Next need / Same pro / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>GP0202</td>
+<td>1</td>
+<td>paid ~7000 for AC repair and gas, still not fine; better to reach local providers</td>
+<td>Service / Local cheaper / Went local</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>GP0387</td>
+<td>1</td>
+<td>inflated prices for replacement parts; hire a local technician instead</td>
+<td>Price / Local cheaper / Went local</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>GP0500</td>
+<td>1</td>
+<td>switch board installation cost 650; rely on local technician</td>
+<td>Price / Local cheaper / Went local</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>GP0173</td>
+<td>1</td>
+<td>some helpers excellent, others slow; I'd love to retain the good ones</td>
+<td>Next need / Same pro / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>GP0210</td>
+<td>1</td>
+<td>regular customer for years, now bookings cancelled last minute</td>
+<td>Booking / Availability / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>GP0238</td>
+<td>1</td>
+<td>installed, no value, deleted; WhatsApp offer, reinstalled, coupon didn't apply</td>
+<td>General / Price &amp; fees / One-and-done</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>GP0336</td>
+<td>5</td>
+<td>a little higher than local, but trained staff and support make up for it</td>
+<td>General / Positive / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>GP0448</td>
+<td>4</td>
+<td>more costly than a local technician; buy replacement parts yourself</td>
+<td>Price / Local cheaper / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>GP0525</td>
+<td>5</td>
+<td>using UC on and off; every time I need it, it's there</td>
+<td>General / Positive / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>GP0689</td>
+<td>5</td>
+<td>used to rely on local providers; after the first UC service, very satisfied</td>
+<td>General / Positive / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>GP0707</td>
+<td>3</td>
+<td>rebooking a partner I rated 5 stars costs more</td>
+<td>Next need / Same pro / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>GP0801</td>
+<td>5</td>
+<td>InstaHelp keeps me stress-free when my regular maid is off</td>
+<td>General / Positive / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>GP1075</td>
+<td>1</td>
+<td>₹50 cancellation fee; I stopped using UC and explored others</td>
+<td>Price / Price &amp; fees / One-and-done</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>GN0046</td>
+<td>1</td>
+<td>one AC still not working after service; the other was done at a local shop</td>
+<td>Service / Local cheaper / Went local</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>GN0271</td>
+<td>1</td>
+<td>charging me more because I use it more; will switch apps</td>
+<td>Price / Price &amp; fees / One-and-done</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>GN0303</td>
+<td>1</td>
+<td>loyal for two years; repairs last just until the 30-day warranty ends</td>
+<td>After-service / Service failure / One-and-done</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>GN0322</td>
+<td>1</td>
+<td>good for bathroom cleaning only; for repairs, contact the brand directly</td>
+<td>General / Local cheaper / Went local</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td>GP0259</td>
+<td>5</td>
+<td>the plumber was truly professional; I'd prefer him for future plumbing work</td>
+<td>Next need / Same pro / Returned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>GP0029</td>
+<td>1</td>
+<td>never available, slots always full, a week with no slots</td>
+<td>Booking / Availability / Unclear</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Agreement (of 20)</th>
+<th>Main disagreement pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Journey stage</td>
+<td>__ / 20</td>
+<td></td>
+</tr>
+<tr>
+<td>Root driver</td>
+<td>__ / 20</td>
+<td></td>
+</tr>
+<tr>
+<td>Repeat signal</td>
+<td>__ / 20</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>6. Places where AI output was rejected or corrected</h2>
+<ol>
+<li><strong>Stage-1 "positive experience" tag rejected as a sentiment measure.</strong> The rule fired on polite words inside complaints ("Thank you. Bye." while uninstalling), so 58 one-star reviews were tagged positive. Correction: sentiment now comes from the star rating only.</li>
+<li><strong>The engine was not allowed to force a repeat label.</strong> A 1-star review does not show that the person never booked again (several 1-star authors say they have used UC for years). Correction: 127 of 222 (57%) are coded "unclear", and reach comes from filings, not reviews.</li>
+<li><strong>Category leakage from InstaHelp corrected.</strong> The "cleaning" rule matches "maid", which is mostly InstaHelp vocabulary. Correction: InstaHelp-tagged items (266) are shown separately and never used as anchor-category evidence.</li>
+<li><strong>Sort-order bias checked, not assumed away.</strong> "Most relevant" was 69.5% one-star; "Newest" was 66%. The skew belongs to text reviews themselves, so the engine reports themes by star and uses the 4.8 store average as the baseline.</li>
+<li><strong>Stage 1 can't see absence.</strong> "I only open the app when something breaks" gets no stage-1 theme, which is why stage-2 coding and interviews are needed for the next-need hypothesis.</li>
+</ol>
+<h2>7. Limits</h2>
+<ul>
+<li>Public reviews say little about people who quietly stopped booking. The top opportunity rests partly on missing evidence plus analyst data.</li>
+<li>No city or acquisition-channel field exists in public reviews.</li>
+<li>The disintermediation figure (4 of 10 pairs) is a broker channel check, not a census.</li>
+<li>Reddit, the App Store and MouthShut could not be read from the build environment.</li>
+</ul></main></body></html>
