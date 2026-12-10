@@ -13,12 +13,12 @@
 .hero .in{max-width:1240px;margin:0 auto;padding:40px max(5vw,18px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:end;min-height:min(640px,88vh)}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-.02em;margin:0 0 26px}
 .hero h1 em{color:var(--mustard)}
-.hero p{font-size:18px;line-height:1.55;color:#d9e3dc;max-width:44ch;margin:0 0 30px}
+.hero p{font-size:18px;line-height:1.55;color:#d6dcea;max-width:44ch;margin:0 0 30px}
 .hero .left{padding-bottom:72px}
-.hero .note{margin-top:22px;font-size:13px;color:#9fb5a8}
+.hero .note{margin-top:22px;font-size:13px;color:#9aa6c2}
 .hero svg.house{width:100%;height:auto;display:block}
 @media(max-width:900px){.hero .in{grid-template-columns:1fr;min-height:0;padding-top:28px}.hero .left{padding-bottom:0}}
-.ticker{background:var(--mustard);color:var(--forest);border-block:1px solid #c9921d;overflow:hidden;white-space:nowrap}
+.ticker{background:var(--mustard);color:var(--forest);border-block:1px solid #c9621a;overflow:hidden;white-space:nowrap}
 .ticker div{display:inline-block;padding:14px 0;font-family:var(--serif);font-size:22px;animation:tick 60s linear infinite}
 .ticker span{margin:0 28px}.ticker span::after{content:"✳";margin-left:56px;font-size:14px;vertical-align:middle}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -54,14 +54,14 @@
 
 .stage{position:relative;padding-bottom:0}
 .cities{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;justify-content:flex-end}
-.cities button{font:500 13px var(--sans);color:#cfdcd3;background:transparent;border:1px solid #2f5a49;border-radius:99px;padding:7px 12px;cursor:pointer}
+.cities button{font:500 13px var(--sans);color:#cdd4e4;background:transparent;border:1px solid #34446b;border-radius:99px;padding:7px 12px;cursor:pointer}
 .cities button[aria-checked=true]{background:var(--mustard);border-color:var(--mustard);color:var(--forest2)}
 .hot{cursor:pointer;outline:none}
 .hot .ring{fill:var(--mustard);opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
-.hot .dot{fill:var(--mustard);stroke:#0f2a20;stroke-width:2}
-.hot .tagbg{fill:#fffdf8;stroke:#0f2a20;stroke-width:2;transition:fill .15s}
-.hot:hover .tagbg,.hot:focus .tagbg,.hot.on .tagbg{fill:#fbe3a6}
-.hot text{fill:#0f2a20}
+.hot .dot{fill:var(--mustard);stroke:#0b1530;stroke-width:2}
+.hot .tagbg{fill:#fffdf8;stroke:#0b1530;stroke-width:2;transition:fill .15s}
+.hot:hover .tagbg,.hot:focus .tagbg,.hot.on .tagbg{fill:#fde0c8}
+.hot text{fill:#0b1530}
 @keyframes pulse{0%{transform:scale(.6);opacity:.6}100%{transform:scale(2.2);opacity:0}}
 .pop{position:relative;margin:-6px 0 24px;background:#fffdf8;color:var(--ink);border:1.5px solid var(--forest2);border-radius:4px;box-shadow:5px 5px 0 var(--mustard);padding:14px 16px;display:grid;gap:3px;font-size:14px;transition:transform .2s}
 .pop b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.05}
@@ -70,7 +70,7 @@
 /* season clock */
 .clock{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:56px;align-items:center}
 .dial{width:100%;height:auto;display:block}
-.dial .m{cursor:pointer}.dial .m path{transition:opacity .2s}.dial .m:hover path,.dial .m.sel path{stroke:#0f2a20;stroke-width:2.5}
+.dial .m{cursor:pointer}.dial .m path{transition:opacity .2s}.dial .m:hover path,.dial .m.sel path{stroke:#0b1530;stroke-width:2.5}
 .dial text{font-family:var(--sans);font-size:13px;font-weight:600;fill:#1b1b18;pointer-events:none}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin:6px 0 18px}.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
 .mlist h3{font-family:var(--serif);font-weight:400;font-size:44px;margin:0 0 4px;line-height:1}
@@ -90,7 +90,7 @@
 </head>
 <body>
 <header class="hero">
-  <nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#e3a82b" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#e3a82b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#f4efe6"/></svg>HomeLoop</a>
+  <nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#f07c22" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#f07c22" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#f7f4ee"/></svg>HomeLoop</a>
   <div class="links"><a href="homeloop.html">Product</a><a href="engine.html">Research</a><a href="evidence-log.html">Method</a><a class="pill" href="homeloop.html">Plan my home</a></div></nav>
   <div class="in">
     <div class="left">
@@ -100,24 +100,24 @@
       <div class="note">Free · no sign-up · never books or pays for you</div>
     </div>
     <div class="stage"><div class="cities" role="radiogroup" aria-label="Choose your city" id="cities"></div><svg class="house" viewBox="0 0 640 520" role="img" aria-label="Cutaway illustration of an apartment with upcoming jobs tagged by month">
-      <defs><linearGradient id="wl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e9e1d2"/></linearGradient></defs>
+      <defs><linearGradient id="wl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7f4ee"/><stop offset="1" stop-color="#ece6db"/></linearGradient></defs>
       <path d="M40 520V210L320 40l280 170v310" fill="url(#wl)"/>
-      <path d="M40 210 320 40l280 170" fill="none" stroke="#0f2a20" stroke-width="3"/>
-      <path d="M20 222 320 30l300 192" fill="none" stroke="#e3a82b" stroke-width="10" stroke-linecap="round"/>
-      <line x1="40" y1="360" x2="600" y2="360" stroke="#0f2a20" stroke-width="3"/>
-      <line x1="320" y1="200" x2="320" y2="520" stroke="#0f2a20" stroke-width="3"/>
-      <line x1="40" y1="200" x2="600" y2="200" stroke="#0f2a20" stroke-width="3"/>
+      <path d="M40 210 320 40l280 170" fill="none" stroke="#0b1530" stroke-width="3"/>
+      <path d="M20 222 320 30l300 192" fill="none" stroke="#f07c22" stroke-width="10" stroke-linecap="round"/>
+      <line x1="40" y1="360" x2="600" y2="360" stroke="#0b1530" stroke-width="3"/>
+      <line x1="320" y1="200" x2="320" y2="520" stroke="#0b1530" stroke-width="3"/>
+      <line x1="40" y1="200" x2="600" y2="200" stroke="#0b1530" stroke-width="3"/>
       <!-- bedroom: AC + fan -->
-      <rect x="80" y="226" width="130" height="34" rx="6" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><path d="M92 250h106" stroke="#0f2a20" stroke-width="2"/>
-      <path d="M250 236v18M222 254h56" stroke="#0f2a20" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="250" cy="258" rx="8" ry="4" fill="#0f2a20"/>
-      <rect x="70" y="310" width="170" height="40" rx="4" fill="#cdbfa6"/><rect x="70" y="296" width="44" height="22" rx="4" fill="#fff" stroke="#0f2a20" stroke-width="2"/>
+      <rect x="80" y="226" width="130" height="34" rx="6" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><path d="M92 250h106" stroke="#0b1530" stroke-width="2"/>
+      <path d="M250 236v18M222 254h56" stroke="#0b1530" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="250" cy="258" rx="8" ry="4" fill="#0b1530"/>
+      <rect x="70" y="310" width="170" height="40" rx="4" fill="#d9cfbd"/><rect x="70" y="296" width="44" height="22" rx="4" fill="#fff" stroke="#0b1530" stroke-width="2"/>
       <!-- kitchen: chimney -->
-      <path d="M420 210h80l-14 46h-52z" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><rect x="390" y="318" width="190" height="42" fill="#cdbfa6"/><rect x="430" y="304" width="60" height="14" rx="3" fill="#0f2a20"/>
-      <rect x="520" y="262" width="34" height="56" rx="5" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><path d="M537 318v14" stroke="#0f2a20" stroke-width="2.5"/>
+      <path d="M420 210h80l-14 46h-52z" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><rect x="390" y="318" width="190" height="42" fill="#d9cfbd"/><rect x="430" y="304" width="60" height="14" rx="3" fill="#0b1530"/>
+      <rect x="520" y="262" width="34" height="56" rx="5" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><path d="M537 318v14" stroke="#0b1530" stroke-width="2.5"/>
       <!-- bathroom: geyser + tap -->
-      <rect x="86" y="382" width="54" height="76" rx="12" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><path d="M200 420h40v10" fill="none" stroke="#0f2a20" stroke-width="3" stroke-linecap="round"/><circle cx="240" cy="444" r="4" fill="#3d6fa8"/><circle cx="240" cy="460" r="3" fill="#3d6fa8"/>
+      <rect x="86" y="382" width="54" height="76" rx="12" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><path d="M200 420h40v10" fill="none" stroke="#0b1530" stroke-width="3" stroke-linecap="round"/><circle cx="240" cy="444" r="4" fill="#2b5ea7"/><circle cx="240" cy="460" r="3" fill="#2b5ea7"/>
       <!-- living: sofa -->
-      <rect x="370" y="452" width="190" height="44" rx="10" fill="#c65d3b"/><rect x="360" y="436" width="26" height="60" rx="8" fill="#a84a2c"/><rect x="544" y="436" width="26" height="60" rx="8" fill="#a84a2c"/>
+      <rect x="370" y="452" width="190" height="44" rx="10" fill="#c2410c"/><rect x="360" y="436" width="26" height="60" rx="8" fill="#9a3412"/><rect x="544" y="436" width="26" height="60" rx="8" fill="#9a3412"/>
       <!-- hotspots -->
       <g id="hots" font-family="Geist,system-ui,sans-serif" font-size="14" font-weight="600"></g></svg><div class="pop" id="pop" aria-live="polite"><b>Tap anything in the house</b><span>See what it needs and when, for your city.</span></div></div>
   </div>
@@ -191,7 +191,7 @@ function jobs(c){const C=CITY[c];const J={};const add=(mo,t,d)=>{(J[m(mo)]=J[m(m
  [0,6].forEach(x=>add(x,'RO filter check','Every six months, or sooner if the taste changes.'));
  return J;}
 function seasonOf(c,i){const C=CITY[c];if(C.monsoon.includes(i))return ['monsoon','Monsoon'];if(i>=C.summer&&i<C.monsoon[0])return ['summer','Summer'];if(i>=C.winter||i<=1)return ['winter','Winter'];return ['mild','Mild'];}
-const COL={summer:'#e3a82b',monsoon:'#2f5f97',winter:'#cfd9d3',mild:'#ebe4d6'};
+const COL={summer:'#f07c22',monsoon:'#2b5ea7',winter:'#cfd6e4',mild:'#ede8df'};
 // city chips
 function chips(el,onPick){el.innerHTML=Object.keys(CITY).map(c=>`<button type="button" role="radio" aria-checked="${c===city}">${c}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>onPick(b.textContent));}
 function setCity(c){city=c;chips(document.getElementById('cities'),setCity);chips(document.getElementById('crow'),setCity);drawHots();showMonth(sel);}
@@ -203,7 +203,7 @@ const HOTS=[
  {k:'gey',x:60,y:340,w:150,lbl:()=>`Geyser · ${MON[m(CITY[city].winter-1)]}`,st:'b',body:()=>`Descale in ${FULL[m(CITY[city].winter-1)]}, before ${city}'s winter mornings. Listen for crackling: that means scale.`,t:'Geyser'},
  {k:'sofa',x:380,y:386,w:196,lbl:()=>'Sofa clean · not needed',st:'n',body:()=>'Cleaned seven months ago and nothing is spilled. Skip it. HomeLoop says so out loud.',t:'Sofa'}];
 let active=null;
-function drawHots(){const g=document.getElementById('hots');g.innerHTML=HOTS.map((h,i)=>`<g class="hot${active===i?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${h.t}: ${h.lbl()}" transform="translate(${h.x} ${h.y})"><circle class="ring" cx="-12" cy="17" r="8"/><circle class="dot" cx="-12" cy="17" r="6"/><rect class="tagbg" width="${h.w}" height="34" rx="4"${h.st==='n'?' stroke-dasharray="5 4"':''}/>${h.st==='b'?'<circle cx="16" cy="17" r="5" fill="#c65d3b"/>':h.st==='d'?'<rect x="11" y="12" width="10" height="10" fill="#3d6fa8"/>':'<circle cx="16" cy="17" r="5" fill="none" stroke="#0f2a20" stroke-width="2"/>'}<text x="28" y="22">${h.lbl()}</text></g>`).join('');
+function drawHots(){const g=document.getElementById('hots');g.innerHTML=HOTS.map((h,i)=>`<g class="hot${active===i?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${h.t}: ${h.lbl()}" transform="translate(${h.x} ${h.y})"><circle class="ring" cx="-12" cy="17" r="8"/><circle class="dot" cx="-12" cy="17" r="6"/><rect class="tagbg" width="${h.w}" height="34" rx="4"${h.st==='n'?' stroke-dasharray="5 4"':''}/>${h.st==='b'?'<circle cx="16" cy="17" r="5" fill="#c2410c"/>':h.st==='d'?'<rect x="11" y="12" width="10" height="10" fill="#2b5ea7"/>':'<circle cx="16" cy="17" r="5" fill="none" stroke="#0b1530" stroke-width="2"/>'}<text x="28" y="22">${h.lbl()}</text></g>`).join('');
  g.querySelectorAll('.hot').forEach(el=>{const go=()=>pick(+el.dataset.i);el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};el.onmouseenter=go;});
  if(active!==null)pick(active,true);}
 function pick(i,quiet){active=i;const h=HOTS[i];const lab={b:'● Book a pro',d:'■ Do it yourself',n:'○ Not needed'}[h.st];const p=document.getElementById('pop');p.innerHTML=`<span class="st ${h.st}">${lab}</span><b>${h.t}</b><span>${h.body()}</span>`;document.querySelectorAll('.hot').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));}
@@ -211,11 +211,11 @@ function pick(i,quiet){active=i;const h=HOTS[i];const lab={b:'● Book a pro',d:
 let sel=new Date().getMonth();
 function arc(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);return `M${x0} ${y0}A${r1} ${r1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`;}
 function showMonth(i){sel=i;const J=jobs(city);const [,sn]=seasonOf(city,i);const L=document.getElementById('mlist');const list=J[i]||[];
- L.innerHTML=`<h3>${FULL[i]}</h3><div class="sea">${sn} season in ${city}</div>${list.length?`<ul>${list.map(([t,d],k)=>`<li style="animation-delay:${k*60}ms"><i>${k+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>`:`<ul><li><i>–</i><div><b>A quiet month</b><span>Nothing seasonal is due. A good time to clear small jobs in one visit.</span></div></li></ul>`}<div class="legend" style="margin-top:18px"><span><i style="background:#e3a82b"></i>Summer</span><span><i style="background:#2f5f97"></i>Monsoon</span><span><i style="background:#cfd9d3"></i>Winter</span><span><i style="background:#ebe4d6"></i>Mild</span></div>`;
+ L.innerHTML=`<h3>${FULL[i]}</h3><div class="sea">${sn} season in ${city}</div>${list.length?`<ul>${list.map(([t,d],k)=>`<li style="animation-delay:${k*60}ms"><i>${k+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>`:`<ul><li><i>–</i><div><b>A quiet month</b><span>Nothing seasonal is due. A good time to clear small jobs in one visit.</span></div></li></ul>`}<div class="legend" style="margin-top:18px"><span><i style="background:#f07c22"></i>Summer</span><span><i style="background:#2b5ea7"></i>Monsoon</span><span><i style="background:#cfd6e4"></i>Winter</span><span><i style="background:#ede8df"></i>Mild</span></div>`;
  drawDialBase();}
 function drawDialBase(){const J=jobs(city);let h='';const d=document.getElementById('dial');
  for(let i=0;i<12;i++){const a0=i/12*2*Math.PI+0.01,a1=(i+1)/12*2*Math.PI-0.01;const [s]=seasonOf(city,i);const n=(J[i]||[]).length;const mid=(a0+a1)/2;
-  h+=`<g class="m${i===sel?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${FULL[i]}: ${n} jobs"><path d="${arc(220,220,120,200,a0,a1)}" fill="${COL[s]}"/><text x="${(220+176*Math.sin(mid)).toFixed(1)}" y="${(224-176*Math.cos(mid)).toFixed(1)}" text-anchor="middle">${MON[i]}</text>${n?`<circle cx="${(220+140*Math.sin(mid)).toFixed(1)}" cy="${(220-140*Math.cos(mid)).toFixed(1)}" r="11" fill="#12372a"/><text x="${(220+140*Math.sin(mid)).toFixed(1)}" y="${(224.5-140*Math.cos(mid)).toFixed(1)}" text-anchor="middle" style="fill:#f4efe6;font-size:12px">${n}</text>`:''}</g>`;}
+  h+=`<g class="m${i===sel?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${FULL[i]}: ${n} jobs"><path d="${arc(220,220,120,200,a0,a1)}" fill="${COL[s]}"/><text x="${(220+176*Math.sin(mid)).toFixed(1)}" y="${(224-176*Math.cos(mid)).toFixed(1)}" text-anchor="middle">${MON[i]}</text>${n?`<circle cx="${(220+140*Math.sin(mid)).toFixed(1)}" cy="${(220-140*Math.cos(mid)).toFixed(1)}" r="11" fill="#14213d"/><text x="${(220+140*Math.sin(mid)).toFixed(1)}" y="${(224.5-140*Math.cos(mid)).toFixed(1)}" text-anchor="middle" style="fill:#f7f4ee;font-size:12px">${n}</text>`:''}</g>`;}
  const n=(J[sel]||[]).length;
  h+=`<circle cx="220" cy="220" r="112" fill="#fffdf8" stroke="#1b1b18" stroke-width="1.5"/><text x="220" y="210" text-anchor="middle" style="font-family:Instrument Serif,Georgia,serif;font-size:44px;font-weight:400">${MON[sel]}</text><text x="220" y="240" text-anchor="middle" style="font-size:13px;fill:#46463f">${n} job${n===1?'':'s'} · ${city}</text>`;
  d.innerHTML=h;d.querySelectorAll('.m').forEach(g=>{const go=()=>showMonth(+g.dataset.i);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});}
