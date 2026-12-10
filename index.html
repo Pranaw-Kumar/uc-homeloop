@@ -51,6 +51,41 @@
 .biglinks i{font-style:normal;font-size:28px;color:var(--mustard);transition:transform .2s}
 .biglinks a:hover i{transform:translateX(6px)}
 .biglinks a:hover b{color:var(--mustard)}
+
+.stage{position:relative;padding-bottom:0}
+.cities{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;justify-content:flex-end}
+.cities button{font:500 13px var(--sans);color:#cfdcd3;background:transparent;border:1px solid #2f5a49;border-radius:99px;padding:7px 12px;cursor:pointer}
+.cities button[aria-checked=true]{background:var(--mustard);border-color:var(--mustard);color:var(--forest2)}
+.hot{cursor:pointer;outline:none}
+.hot .ring{fill:var(--mustard);opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+.hot .dot{fill:var(--mustard);stroke:#0f2a20;stroke-width:2}
+.hot .tagbg{fill:#fffdf8;stroke:#0f2a20;stroke-width:2;transition:fill .15s}
+.hot:hover .tagbg,.hot:focus .tagbg,.hot.on .tagbg{fill:#fbe3a6}
+.hot text{fill:#0f2a20}
+@keyframes pulse{0%{transform:scale(.6);opacity:.6}100%{transform:scale(2.2);opacity:0}}
+.pop{position:relative;margin:-6px 0 24px;background:#fffdf8;color:var(--ink);border:1.5px solid var(--forest2);border-radius:4px;box-shadow:5px 5px 0 var(--mustard);padding:14px 16px;display:grid;gap:3px;font-size:14px;transition:transform .2s}
+.pop b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.05}
+.pop .st{font-size:12px;font-weight:600}.pop .st.b{color:var(--terra)}.pop .st.d{color:var(--sky)}.pop .st.n{color:var(--mute)}
+.pop span{color:var(--ink2)}
+/* season clock */
+.clock{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:56px;align-items:center}
+.dial{width:100%;height:auto;display:block}
+.dial .m{cursor:pointer}.dial .m path{transition:opacity .2s}.dial .m:hover path,.dial .m.sel path{stroke:#0f2a20;stroke-width:2.5}
+.dial text{font-family:var(--sans);font-size:13px;font-weight:600;fill:#1b1b18;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin:6px 0 18px}.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.mlist h3{font-family:var(--serif);font-weight:400;font-size:44px;margin:0 0 4px;line-height:1}
+.mlist .sea{color:var(--terra);font-weight:600;font-size:14px;margin-bottom:16px}
+.mlist ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.mlist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--rule);animation:fadein .35s ease both}
+.mlist li b{display:block}.mlist li span{color:var(--ink2);font-size:14px}
+.mlist li i{width:22px;height:22px;border-radius:50%;background:var(--forest);color:var(--cream);font-style:normal;font-size:12px;display:grid;place-items:center;margin-top:2px}
+.mlist .empty{color:var(--mute);padding:14px 0}
+.cityrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.cityrow button{font:500 13px var(--sans);background:#fffdf8;border:1px solid var(--ink);border-radius:99px;padding:7px 12px;cursor:pointer}
+.cityrow button[aria-checked=true]{background:var(--ink);color:var(--cream)}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.clock{grid-template-columns:1fr;gap:28px}.cities{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -64,7 +99,7 @@
       <a class="btn mustard" href="homeloop.html">Plan my next 90 days</a>
       <div class="note">Free · no sign-up · never books or pays for you</div>
     </div>
-    <svg class="house" viewBox="0 0 640 520" role="img" aria-label="Cutaway illustration of an apartment with upcoming jobs tagged by month">
+    <div class="stage"><div class="cities" role="radiogroup" aria-label="Choose your city" id="cities"></div><svg class="house" viewBox="0 0 640 520" role="img" aria-label="Cutaway illustration of an apartment with upcoming jobs tagged by month">
       <defs><linearGradient id="wl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e9e1d2"/></linearGradient></defs>
       <path d="M40 520V210L320 40l280 170v310" fill="url(#wl)"/>
       <path d="M40 210 320 40l280 170" fill="none" stroke="#0f2a20" stroke-width="3"/>
@@ -83,41 +118,45 @@
       <rect x="86" y="382" width="54" height="76" rx="12" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><path d="M200 420h40v10" fill="none" stroke="#0f2a20" stroke-width="3" stroke-linecap="round"/><circle cx="240" cy="444" r="4" fill="#3d6fa8"/><circle cx="240" cy="460" r="3" fill="#3d6fa8"/>
       <!-- living: sofa -->
       <rect x="370" y="452" width="190" height="44" rx="10" fill="#c65d3b"/><rect x="360" y="436" width="26" height="60" rx="8" fill="#a84a2c"/><rect x="544" y="436" width="26" height="60" rx="8" fill="#a84a2c"/>
-      <!-- tags -->
-      <g font-family="Geist,system-ui,sans-serif" font-size="15" font-weight="600">
-        <g transform="translate(96 160)"><rect width="154" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2"/><circle cx="16" cy="17" r="5" fill="#c65d3b"/><text x="28" y="22" fill="#0f2a20">AC service · Feb</text></g>
-        <g transform="translate(392 150)"><rect width="206" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2"/><rect x="11" y="12" width="10" height="10" fill="#3d6fa8"/><text x="28" y="22" fill="#0f2a20">Filter soak · this week</text></g>
-        <g transform="translate(150 470)"><rect width="150" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2"/><circle cx="16" cy="17" r="5" fill="#c65d3b"/><text x="28" y="22" fill="#0f2a20">Tap + fan · 1 visit</text></g>
-        <g transform="translate(380 386)"><rect width="196" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2" stroke-dasharray="5 4"/><circle cx="16" cy="17" r="5" fill="none" stroke="#0f2a20" stroke-width="2"/><text x="28" y="22" fill="#0f2a20">Sofa clean · not needed</text></g>
-      </g>
-    </svg>
+      <!-- hotspots -->
+      <g id="hots" font-family="Geist,system-ui,sans-serif" font-size="14" font-weight="600"></g></svg><div class="pop" id="pop" aria-live="polite"><b>Tap anything in the house</b><span>See what it needs and when, for your city.</span></div></div>
   </div>
 </header>
 <div class="ticker" aria-hidden="true"><div><span>AC before summer</span><span>Pest control before monsoon</span><span>Geyser before winter</span><span>Chimney every three months</span><span>Kitchen deep clean before Diwali</span><span>Seepage check before the rains</span><span>AC before summer</span><span>Pest control before monsoon</span><span>Geyser before winter</span><span>Chimney every three months</span><span>Kitchen deep clean before Diwali</span><span>Seepage check before the rains</span></div></div>
 
 <section class="sec">
   <div class="split">
-    <div><div class="kicker">Why this exists</div><h2>People don't leave after bad jobs. They drift away after good ones.</h2></div>
+    <div><div class="kicker">Why this exists</div><h2 class="reveal">People don't leave after bad jobs. They drift away after good ones.</h2></div>
     <div>
       <div class="lede"><p>Urban Company asked why some customers book again within 90 days and most don't. Public complaints point at no-shows and support, but those are problems for operations. Read 1,740 reviews closely and a quieter pattern appears: after a job goes well, nothing reminds the household of the next one.</p><p>So the next small fix goes to whoever is nearest: the society handyman, a saved number, or nobody at all.</p></div>
-      <div class="figs">
-        <div class="fig"><b>68%</b><p>of written reviews are 1-star, yet the app averages 4.8 from 21.5 lakh ratings. Reviews over-sample anger.<small>Google Play, 1,740 reviews</small></p></div>
-        <div class="fig"><b>0.7%</b><p>mention a routine or a reminder. The average customer opens the app 8–10 times a year.<small>Google Play; JM Financial, Feb 2026</small></p></div>
-        <div class="fig"><b>4 in 10</b><p>customer–professional pairs had dealt directly at some point, off the platform.<small>JM Financial channel check</small></p></div>
+      <div class="figs reveal">
+        <div class="fig"><b data-count="68" data-suf="%">68%</b><p>of written reviews are 1-star, yet the app averages 4.8 from 21.5 lakh ratings. Reviews over-sample anger.<small>Google Play, 1,740 reviews</small></p></div>
+        <div class="fig"><b data-count="0.7" data-suf="%" data-dec="1">0.7%</b><p>mention a routine or a reminder. The average customer opens the app 8–10 times a year.<small>Google Play; JM Financial, Feb 2026</small></p></div>
+        <div class="fig"><b data-count="4" data-suf=" in 10">4 in 10</b><p>customer–professional pairs had dealt directly at some point, off the platform.<small>JM Financial channel check</small></p></div>
       </div>
     </div>
   </div>
 </section>
 
+<section class="sec" id="seasons">
+  <div class="kicker">The season clock</div>
+  <h2 class="reveal">Every city has its own maintenance year.</h2>
+  <p class="lede reveal" style="max-width:60ch;margin:0 0 28px">Pick a city, then tap a month. Summer, monsoon and winter arrive at different times, so the right time for each job moves too.</p>
+  <div class="cityrow" id="crow" role="radiogroup" aria-label="City for the season clock"></div>
+  <div class="clock">
+    <svg class="dial" id="dial" viewBox="0 0 440 440" role="img" aria-label="Twelve-month season clock"></svg>
+    <div class="mlist" id="mlist" aria-live="polite"></div>
+  </div>
+</section>
 <section class="anat"><div class="sec">
   <div class="kicker">How it thinks</div>
-  <h2>One line of the plan, taken apart.</h2>
-  <div class="row" aria-label="Example plan line">
+  <h2 class="reveal">One line of the plan, taken apart.</h2>
+  <div class="row reveal" aria-label="Example plan line">
     <div><div class="when">Within<br>2 weeks</div></div>
     <div><span class="tagb">● Book a pro</span><h3>Electrician: bedroom fan noise, loose switch</h3><p style="margin:0;color:var(--ink2)">Book one electrician visit for both. Add the yearly safety check to the same visit.</p></div>
     <div><p style="margin:0;color:var(--ink2);font-size:15px">Two small jobs in the same trade make one call-out worth it. On its own, the fan would be a "keep an eye".</p></div>
   </div>
-  <div class="calls">
+  <div class="calls reveal">
     <div><h4>Timed to your city</h4><p>Summer, monsoon and winter arrive at different times in Delhi, Mumbai and Bengaluru. Each job lands two weeks before its season.</p></div>
     <div><h4>Small jobs get bundled</h4><p>Jobs of the same trade are grouped, so the visit is worth booking instead of being handed to the nearest handyman.</p></div>
     <div><h4>"Not needed" is a real answer</h4><p>Comfort cleaning is optional, and a gas top-up needs proof. Anything sparking or smelling of gas goes straight to "today".</p></div>
@@ -134,5 +173,58 @@
   </div>
 </div></section>
 <footer class="foot"><span>HomeLoop · a product discovery project, December 2026</span><span>Independent project · not affiliated with Urban Company</span></footer>
+<script>
+{
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const CITY={'Bengaluru':{summer:2,monsoon:[5,6,7,8,9],winter:10},'Mumbai':{summer:2,monsoon:[5,6,7,8],winter:11},'Delhi NCR':{summer:2,monsoon:[6,7,8],winter:9},'Hyderabad':{summer:2,monsoon:[5,6,7,8],winter:10},'Chennai':{summer:2,monsoon:[9,10,11],winter:11},'Pune':{summer:2,monsoon:[5,6,7,8],winter:10},'Kolkata':{summer:2,monsoon:[5,6,7,8],winter:10}};
+let city='Bengaluru';
+const m=(x)=>(x+12)%12;
+function jobs(c){const C=CITY[c];const J={};const add=(mo,t,d)=>{(J[m(mo)]=J[m(mo)]||[]).push([t,d]);};
+ add(C.summer-1,'AC service',`Two weeks before summer starts in ${MON[C.summer]}. Ask for a pressure reading before any gas top-up.`);
+ add(C.monsoon[0]-1,'Pest control',`Before the rains in ${MON[C.monsoon[0]]}, when cockroaches and termites move indoors.`);
+ add(C.monsoon[0]-2,'Seepage and waterproofing check',`Find damp patches near windows and bathroom walls while it is still dry.`);
+ add(C.monsoon[0]-1,'Electrical safety check','Test the RCCB and check earthing before heavy rain.');
+ add(C.winter-1,'Geyser service',`Descale before winter mornings from ${MON[C.winter]}.`);
+ add(8,'Kitchen deep clean','Ahead of Diwali, when every service gets booked out.');
+ [0,3,6,9].forEach(x=>add(x,'Chimney deep clean','Every three months for Indian cooking. Soak the filters yourself in between.'));
+ [0,6].forEach(x=>add(x,'RO filter check','Every six months, or sooner if the taste changes.'));
+ return J;}
+function seasonOf(c,i){const C=CITY[c];if(C.monsoon.includes(i))return ['monsoon','Monsoon'];if(i>=C.summer&&i<C.monsoon[0])return ['summer','Summer'];if(i>=C.winter||i<=1)return ['winter','Winter'];return ['mild','Mild'];}
+const COL={summer:'#e3a82b',monsoon:'#2f5f97',winter:'#cfd9d3',mild:'#ebe4d6'};
+// city chips
+function chips(el,onPick){el.innerHTML=Object.keys(CITY).map(c=>`<button type="button" role="radio" aria-checked="${c===city}">${c}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>onPick(b.textContent));}
+function setCity(c){city=c;chips(document.getElementById('cities'),setCity);chips(document.getElementById('crow'),setCity);drawHots();showMonth(sel);}
+// house hotspots
+const HOTS=[
+ {k:'ac',x:96,y:160,w:170,lbl:()=>`AC service · ${MON[m(CITY[city].summer-1)]}`,st:'b',body:()=>`Book a pro in ${FULL[m(CITY[city].summer-1)]}, two weeks before ${city}'s summer. Meanwhile, rinse the filters every 2–3 weeks. A gas top-up is only needed with a low pressure reading.`,t:'Air conditioner'},
+ {k:'ch',x:392,y:150,w:206,lbl:()=>'Filter soak · this week',st:'d',body:()=>'Do it yourself: soak the mesh filters in hot soapy water. A deep clean every three months keeps the motor healthy.',t:'Kitchen chimney'},
+ {k:'tap',x:150,y:470,w:154,lbl:()=>'Tap + fan · 1 visit',st:'b',body:()=>'One dripping tap alone rarely justifies a call-out. Bundle it with the noisy fan and a loose switch, and one visit covers all three.',t:'Small jobs'},
+ {k:'gey',x:60,y:340,w:150,lbl:()=>`Geyser · ${MON[m(CITY[city].winter-1)]}`,st:'b',body:()=>`Descale in ${FULL[m(CITY[city].winter-1)]}, before ${city}'s winter mornings. Listen for crackling: that means scale.`,t:'Geyser'},
+ {k:'sofa',x:380,y:386,w:196,lbl:()=>'Sofa clean · not needed',st:'n',body:()=>'Cleaned seven months ago and nothing is spilled. Skip it. HomeLoop says so out loud.',t:'Sofa'}];
+let active=null;
+function drawHots(){const g=document.getElementById('hots');g.innerHTML=HOTS.map((h,i)=>`<g class="hot${active===i?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${h.t}: ${h.lbl()}" transform="translate(${h.x} ${h.y})"><circle class="ring" cx="-12" cy="17" r="8"/><circle class="dot" cx="-12" cy="17" r="6"/><rect class="tagbg" width="${h.w}" height="34" rx="4"${h.st==='n'?' stroke-dasharray="5 4"':''}/>${h.st==='b'?'<circle cx="16" cy="17" r="5" fill="#c65d3b"/>':h.st==='d'?'<rect x="11" y="12" width="10" height="10" fill="#3d6fa8"/>':'<circle cx="16" cy="17" r="5" fill="none" stroke="#0f2a20" stroke-width="2"/>'}<text x="28" y="22">${h.lbl()}</text></g>`).join('');
+ g.querySelectorAll('.hot').forEach(el=>{const go=()=>pick(+el.dataset.i);el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};el.onmouseenter=go;});
+ if(active!==null)pick(active,true);}
+function pick(i,quiet){active=i;const h=HOTS[i];const lab={b:'● Book a pro',d:'■ Do it yourself',n:'○ Not needed'}[h.st];const p=document.getElementById('pop');p.innerHTML=`<span class="st ${h.st}">${lab}</span><b>${h.t}</b><span>${h.body()}</span>`;document.querySelectorAll('.hot').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));}
+// dial
+let sel=new Date().getMonth();
+function arc(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)];const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);return `M${x0} ${y0}A${r1} ${r1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`;}
+function showMonth(i){sel=i;const J=jobs(city);const [,sn]=seasonOf(city,i);const L=document.getElementById('mlist');const list=J[i]||[];
+ L.innerHTML=`<h3>${FULL[i]}</h3><div class="sea">${sn} season in ${city}</div>${list.length?`<ul>${list.map(([t,d],k)=>`<li style="animation-delay:${k*60}ms"><i>${k+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>`:`<ul><li><i>–</i><div><b>A quiet month</b><span>Nothing seasonal is due. A good time to clear small jobs in one visit.</span></div></li></ul>`}<div class="legend" style="margin-top:18px"><span><i style="background:#e3a82b"></i>Summer</span><span><i style="background:#2f5f97"></i>Monsoon</span><span><i style="background:#cfd9d3"></i>Winter</span><span><i style="background:#ebe4d6"></i>Mild</span></div>`;
+ drawDialBase();}
+function drawDialBase(){const J=jobs(city);let h='';const d=document.getElementById('dial');
+ for(let i=0;i<12;i++){const a0=i/12*2*Math.PI+0.01,a1=(i+1)/12*2*Math.PI-0.01;const [s]=seasonOf(city,i);const n=(J[i]||[]).length;const mid=(a0+a1)/2;
+  h+=`<g class="m${i===sel?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${FULL[i]}: ${n} jobs"><path d="${arc(220,220,120,200,a0,a1)}" fill="${COL[s]}"/><text x="${(220+176*Math.sin(mid)).toFixed(1)}" y="${(224-176*Math.cos(mid)).toFixed(1)}" text-anchor="middle">${MON[i]}</text>${n?`<circle cx="${(220+140*Math.sin(mid)).toFixed(1)}" cy="${(220-140*Math.cos(mid)).toFixed(1)}" r="11" fill="#12372a"/><text x="${(220+140*Math.sin(mid)).toFixed(1)}" y="${(224.5-140*Math.cos(mid)).toFixed(1)}" text-anchor="middle" style="fill:#f4efe6;font-size:12px">${n}</text>`:''}</g>`;}
+ const n=(J[sel]||[]).length;
+ h+=`<circle cx="220" cy="220" r="112" fill="#fffdf8" stroke="#1b1b18" stroke-width="1.5"/><text x="220" y="210" text-anchor="middle" style="font-family:Instrument Serif,Georgia,serif;font-size:44px;font-weight:400">${MON[sel]}</text><text x="220" y="240" text-anchor="middle" style="font-size:13px;fill:#46463f">${n} job${n===1?'':'s'} · ${city}</text>`;
+ d.innerHTML=h;d.querySelectorAll('.m').forEach(g=>{const go=()=>showMonth(+g.dataset.i);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});}
+function initAll(){chips(document.getElementById('cities'),setCity);chips(document.getElementById('crow'),setCity);drawHots();showMonth(sel);pick(0);}
+initAll();
+// reveal + count-up
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(b=>{const to=+b.dataset.count,dec=+(b.dataset.dec||0),suf=b.dataset.suf||'';const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);const v=to*(1-Math.pow(1-k,3));b.textContent=v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(step);};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(step);});io.unobserve(e.target);}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
 </body>
 </html>
