@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HomeLoop: your home's next 90 days</title>
 <meta name="claude:search" content="HomeLoop is a home-care planning agent for Indian households. You describe your home, appliances and the small things that need fixing, and it builds a 90-day plan that says what to book, what to do yourself, what to watch and what you do not need, with calendar reminders and a booking brief. It looks like a planner's worksheet with a ruled table of upcoming jobs.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+
 <style>
 /* VOICE: calm, practical, honest planner, never salesy
    IDEA: a household job-card ledger, the kind a careful home manager keeps
    PICTURE: the live 90-day ruled plan table with status chips
    COLOUR and TYPE: stone ground, black ink, brick accent, white panels; Schibsted Grotesk
    LAYOUT: one calm column of steps, plan ledger below, agent chat last */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#121110,#f2efea);--mute:light-dark(#5a5550,#b3aca4);--line:light-dark(#cfcac3,#3a3531);--acc:light-dark(#c8371e,#ff7a5c);--accbg:light-dark(#f7e2dc,#3b1e17);--blue:light-dark(#1f4e8c,#8fb4ec);--bluebg:light-dark(#e1e9f5,#1a2740)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f7f7f5;--panel:#ffffff;--ink:#0f172a;--mute:#5b6474;--line:#e4e4e0;--acc:#c2410c;--accbg:#fff1e8;--blue:#1d4ed8;--bluebg:#eef3ff}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
 h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:18px}
 .mute{color:var(--mute)}.small{font-size:14px}
@@ -26,8 +26,8 @@ button.ghost{background:transparent;color:var(--ink)}button:focus-visible,select
 pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;650;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body><nav class="hl-nav"><div class="in"><a class="hl-brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0f172a"/><path d="M7 13.5 13 8l6 5.5V19a1 1 0 0 1-1 1h-3.2v-4h-3.6v4H8a1 1 0 0 1-1-1z" fill="#fff"/><circle cx="19.5" cy="7" r="2.6" fill="#c2410c"/></svg>HomeLoop</a><div class="hl-links"><a href="index.html">Overview</a><a href="homeloop.html" aria-current="page">Product</a><a href="engine.html">Discovery engine</a><a href="evidence-log.html">Evidence log</a></div></div></nav>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
 .hero p{font-size:18px;max-width:60ch}
@@ -37,7 +37,7 @@ pre,.scroll{overflow-x:auto}
 </style>
 <header class="band"><div class="wrap hero">
   <div>
-    <h1>Know what your home needs in the next 90 days, before it breaks</h1>
+    <span class="hl-eyebrow">HomeLoop · 90-day home plan</span><h1 style="margin-top:16px">Know what your home needs in the next 90 days, before it breaks</h1>
     <p>Tell HomeLoop about your home and the small things bugging you. It builds an honest plan: what to book, what to do yourself, what to watch, and what you don't need yet.</p>
   </div>
   <ul class="promise small">
@@ -58,7 +58,7 @@ textarea{min-height:110px;resize:vertical}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .item input[type=checkbox]{width:22px;height:22px}
-.step{font-size:14px;font-weight:700;color:var(--acc)}
+.step{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);background:var(--accbg);padding:5px 10px;border-radius:99px;margin-bottom:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media(max-width:760px){.grid3{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
 </style>
@@ -89,12 +89,12 @@ textarea{min-height:110px;resize:vertical}
 </div></main>
 
 <style>
-.ledger{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ledger{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12)}
 .ledger th,.ledger td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ledger th{font-size:14px;color:var(--mute);font-weight:500}
+.ledger th{font-size:12px;color:var(--mute);font-weight:600;background:#fafaf9;letter-spacing:.01em}
 .when{white-space:nowrap;font-weight:700}
-.chip{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:700;white-space:nowrap;border:1.5px solid currentColor}
-.c-book{color:var(--acc);background:var(--accbg)}.c-diy{color:var(--blue);background:var(--bluebg)}.c-watch{color:var(--ink)}.c-no{color:var(--mute);border-style:dashed}.c-now{color:#fff;background:var(--acc);border-color:var(--acc)}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.c-book{color:var(--acc);background:var(--accbg)}.c-diy{color:var(--blue);background:var(--bluebg)}.c-watch{color:var(--ink)}.c-no{color:var(--mute);border-style:dashed}.c-now{color:#fff;background:#b91c1c;border-color:#b91c1c}
 .why{font-size:14px;color:var(--mute)}
 .cal{font-size:14px;white-space:nowrap}
 .cal a{color:var(--blue)}
@@ -102,7 +102,7 @@ textarea{min-height:110px;resize:vertical}
 .brief{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
 .brief ul{margin:6px 0 0;padding-left:18px}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-.sum div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.sum b{display:block;font-size:30px;line-height:1}
+.sum div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--mute);font-size:14px}.sum b{display:block;font:700 30px/1.05 "Inter Tight",sans-serif;color:var(--ink);margin-bottom:4px}
 @media(max-width:760px){.briefs{grid-template-columns:1fr}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 </style>
@@ -120,7 +120,7 @@ textarea{min-height:110px;resize:vertical}
 
 <style>
 .chat{display:grid;gap:12px}.msgs{display:grid;gap:10px;max-height:460px;overflow:auto;padding:4px}
-.m{padding:12px 14px;border-radius:10px;max-width:85%;white-space:pre-wrap}.m.u{justify-self:end;background:var(--ink);color:var(--bg)}.m.a{background:var(--panel);border:1px solid var(--line)}
+.m{padding:12px 14px;border-radius:10px;max-width:85%;white-space:pre-wrap}.m.u{justify-self:end;background:var(--ink);color:#fff}.m.a{background:var(--panel);border:1px solid var(--line)}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap card chat">
   <h2>Something just broke or feels off? Ask.</h2>
@@ -256,5 +256,5 @@ $('#f').onsubmit=async e=>{e.preventDefault();const inp=readForm();if(!inp.have.
 $('#sample').onclick=()=>{$('#city').value='Bengaluru';['ac','ro','chimney','geyser','pest','kitchen','bath','elec'].forEach(k=>$('#h_'+k).checked=true);$('#a_ac').value='9';$('#a_ro').value='9';$('#a_chimney').value='4';$('#a_geyser').value='18';$('#a_pest').value='9';$('#a_kitchen').value='4';$('#a_bath').value='1';$('#a_elec').value='18';$('#issues').value='bathroom tap drips\nbedroom fan makes noise\nswitch near bed is loose\nkitchen drawer hinge loose';$('#recent').value='Bathroom cleaning, 2 weeks ago';$('#status').textContent='Sample home filled. Press "Build my 90-day plan".';};
 }
 </script>
-</body>
+<footer class="hl-foot"><div class="in"><span>HomeLoop · product discovery project, Dec 2026. Not affiliated with Urban Company.</span><span><a href="index.html">Overview</a> · <a href="homeloop.html">Product</a> · <a href="engine.html">Discovery engine</a> · <a href="evidence-log.html">Evidence log</a></span></div></footer></body>
 </html>
