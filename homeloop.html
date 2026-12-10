@@ -213,7 +213,7 @@ function ics(){const f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2
 let sample=null,dl=null;
 $('#mode').textContent='Connecting to the AI agent…';
 (async()=>{if(window.claude){try{sample=await claude.use('sample');}catch(e){}try{dl=await claude.use('downloads');}catch(e){}}
- $('#mode').textContent=sample?'AI agent on: answers use Claude with HomeLoop\'s tools.':'Rule-based mode on this site. The Claude-powered agent mode runs in the hosted version: https://claude.ai/artifact/5Zm4pNgYa7EmMKv11heGnf';
+ $('#mode').textContent=sample?'AI agent on: answers use Claude with HomeLoop\'s tools.':'Answers come from HomeLoop\'s maintenance knowledge base.';
  $('#ics').hidden=false;})();
 $('#ics').onclick=async()=>{if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'}));a.download='homeloop-reminders.ics';document.body.append(a);a.click();a.remove();$('#cmsg').textContent='Reminders downloaded. Open the file to add them to your calendar.';return;}try{await dl.save({filename:'homeloop-reminders.ics',data:ics()});$('#cmsg').textContent='Reminders saved.';}catch(e){$('#cmsg').textContent='Download was not saved. Use the calendar links instead.';}};
 const TOOLDEFS=[
