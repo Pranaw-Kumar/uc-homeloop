@@ -3,125 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HomeLoop: bringing the next home need back to Urban Company</title>
-<meta name="description" content="Product discovery and an AI-native MVP for increasing 90-day repeat bookings on Urban Company.">
+<title>HomeLoop · your home's next 90 days</title>
+<meta name="description" content="HomeLoop turns one home-service booking into an honest 90-day plan for the whole home.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;650;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-*{box-sizing:border-box;min-width:0}body{margin:0;font-size:16px;line-height:1.6;overflow-x:clip}
-.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
-.hero{padding:72px 0 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
-.hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.04;margin:18px 0 18px}
-.hero p.lead{font-size:19px;color:var(--mute);max-width:52ch;margin:0 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:9px;font:600 15px/1 "Inter",sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;box-shadow:0 1px 2px rgba(15,23,42,.15)}
-.btn:hover{background:#1e293b}.btn.alt{background:var(--panel);color:var(--ink);border-color:var(--line2);box-shadow:none}.btn.alt:hover{background:#f1f1ee}
-.meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--mute)}
-.meta span{display:inline-flex;align-items:center;gap:6px}.meta i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
-/* product preview */
-.shot{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -30px rgba(15,23,42,.35),0 2px 6px rgba(15,23,42,.06);overflow:hidden}
-.shot .bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfbfa}
-.shot .bar b{width:10px;height:10px;border-radius:50%;background:#e2e2de;display:block}
-.shot .bar span{margin-left:10px;font-size:12px;color:var(--mute)}
-.shot .hd{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.shot .hd h3{margin:0;font-size:18px}.shot .hd small{color:var(--mute);font-size:12px}
-.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 20px 14px}
-.kp div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mute)}.kp b{display:block;font:650 20px/1.1 "Inter Tight",sans-serif;color:var(--ink)}
-.ln{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 20px;border-top:1px solid var(--line);font-size:13.5px}
-.ln .w{font-weight:600;white-space:nowrap}.ln .d{color:var(--mute);font-size:12px}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid}
-.c-b{color:var(--acc);background:var(--accbg);border-color:#fcd2b8}.c-d{color:var(--blue);background:var(--bluebg);border-color:#cddafd}.c-w{color:#334155;background:#f1f5f9;border-color:#e2e8f0}.c-n{color:var(--mute);background:#fff;border-color:var(--line2);border-style:dashed}
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding-top:44px}}
-@media(max-width:520px){.ln{grid-template-columns:72px minmax(0,1fr)}.ln .chip{grid-column:2}.kp{grid-template-columns:repeat(2,1fr)}}
-/* sections */
-section.s{padding:64px 0;border-top:1px solid var(--line)}
-.s h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 12px;max-width:24ch}
-.s p.sub{color:var(--mute);max-width:62ch;margin:0 0 32px;font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.stats div{background:var(--panel);padding:24px}.stats b{display:block;font:700 38px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:10px}.stats span{color:var(--mute);font-size:14px;display:block}.stats em{display:block;font-style:normal;font-size:12px;color:#94a3b8;margin-top:10px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
-.step .n{width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 14px/1 "Inter",sans-serif;margin-bottom:16px}
-.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--mute);font-size:15px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tile{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
-.tile .k{font-size:12px;font-weight:600;color:var(--mute);text-transform:none;margin-bottom:10px}
-.tile h3{margin:0 0 8px;font-size:20px}.tile p{margin:0 0 16px;color:var(--mute);font-size:15px}.tile .go{font-weight:600;font-size:14px;color:var(--blue)}
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.principles h3{font-size:16px;margin:0 0 6px}.principles p{margin:0;color:var(--mute);font-size:15px}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.tiles,.principles{grid-template-columns:1fr}}
+.hero{background:var(--forest);color:var(--cream);position:relative;overflow:hidden}
+.hero .in{max-width:1240px;margin:0 auto;padding:40px max(5vw,18px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:end;min-height:min(640px,88vh)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-.02em;margin:0 0 26px}
+.hero h1 em{color:var(--mustard)}
+.hero p{font-size:18px;line-height:1.55;color:#d9e3dc;max-width:44ch;margin:0 0 30px}
+.hero .left{padding-bottom:72px}
+.hero .note{margin-top:22px;font-size:13px;color:#9fb5a8}
+.hero svg.house{width:100%;height:auto;display:block}
+@media(max-width:900px){.hero .in{grid-template-columns:1fr;min-height:0;padding-top:28px}.hero .left{padding-bottom:0}}
+.ticker{background:var(--mustard);color:var(--forest);border-block:1px solid #c9921d;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:14px 0;font-family:var(--serif);font-size:22px;animation:tick 60s linear infinite}
+.ticker span{margin:0 28px}.ticker span::after{content:"✳";margin-left:56px;font-size:14px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+.sec{max-width:1240px;margin:0 auto;padding:96px max(5vw,18px)}
+.kicker{font-size:13px;font-weight:600;color:var(--terra);margin-bottom:18px;display:flex;gap:10px;align-items:center}.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1;letter-spacing:-.015em;margin:0 0 24px;max-width:18ch}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.lede{font-size:19px;line-height:1.6;color:var(--ink2)}
+.lede p{margin:0 0 18px}
+.figs{border-top:1px solid var(--ink)}
+.fig{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.fig b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:.9;letter-spacing:-.02em}
+.fig p{margin:0;color:var(--ink2)}.fig small{display:block;margin-top:6px;color:var(--mute);font-size:12px}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:32px}.fig{grid-template-columns:1fr;gap:6px}.fig b{font-size:52px}}
+.anat{background:var(--paper2);border-block:1px solid var(--rule)}
+.row{background:#fffdf8;border:1px solid var(--ink);border-radius:4px;display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,1fr);box-shadow:8px 8px 0 var(--forest)}
+.row>div{padding:22px;border-right:1px solid var(--rule)}.row>div:last-child{border:0}
+.row .when{font-family:var(--serif);font-size:28px;line-height:1}
+.row h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 6px;line-height:1.05}
+.tagb{display:inline-block;font-size:12px;font-weight:600;padding:4px 9px;border:1px solid var(--terra);color:var(--terra);border-radius:3px;margin-bottom:10px}
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.calls div{border-top:2px solid var(--ink);padding-top:14px}.calls h4{margin:0 0 6px;font-size:15px}.calls p{margin:0;color:var(--ink2);font-size:15px}
+@media(max-width:800px){.row{grid-template-columns:1fr}.row>div{border-right:0;border-bottom:1px solid var(--rule)}.calls{grid-template-columns:1fr}}
+.dark{background:var(--ink);color:var(--cream)}
+.dark .sec h2{color:var(--cream)}
+.biglinks a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:30px 0;border-top:1px solid #3a3a34;color:var(--cream);text-decoration:none}
+.biglinks a:last-child{border-bottom:1px solid #3a3a34}
+.biglinks b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1}
+.biglinks span{display:block;color:#a9a99c;font-size:15px;margin-top:8px;max-width:60ch}
+.biglinks i{font-style:normal;font-size:28px;color:var(--mustard);transition:transform .2s}
+.biglinks a:hover i{transform:translateX(6px)}
+.biglinks a:hover b{color:var(--mustard)}
 </style>
 </head>
 <body>
-<nav class="hl-nav"><div class="in">
-  <a class="hl-brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0f172a"/><path d="M7 13.5 13 8l6 5.5V19a1 1 0 0 1-1 1h-3.2v-4h-3.6v4H8a1 1 0 0 1-1-1z" fill="#fff"/><circle cx="19.5" cy="7" r="2.6" fill="#c2410c"/></svg>HomeLoop</a>
-  <div class="hl-links"><a href="index.html" aria-current="page">Overview</a><a href="homeloop.html">Product</a><a href="engine.html">Discovery engine</a><a href="evidence-log.html">Evidence log</a></div>
-</div></nav>
-
-<main class="wrap">
 <header class="hero">
-  <div>
-    <span class="hl-eyebrow">Urban Company · Consumer Growth</span>
-    <h1>Every home has a next need. Make sure it comes back.</h1>
-    <p class="lead">Customers rarely leave Urban Company after a bad job. More often, a good job ends and nothing brings them back. HomeLoop turns one booking into an honest 90-day plan for the whole home.</p>
-    <div class="cta"><a class="btn" href="homeloop.html">Try HomeLoop →</a><a class="btn alt" href="engine.html">See the research</a></div>
-    <div class="meta"><span><i></i>Live prototype</span><span>No sign-up</span><span>Never books or pays for you</span></div>
-  </div>
-  <div class="shot" aria-label="Preview of a HomeLoop plan">
-    <div class="bar"><b></b><b></b><b></b><span>homeloop · 2 BHK, Bengaluru</span></div>
-    <div class="hd"><h3>Your next 90 days</h3><small>Summer starts in March</small></div>
-    <div class="kp"><div><b>3</b>to book</div><div><b>2</b>do it yourself</div><div><b>3</b>keep an eye</div><div><b>2</b>not needed</div></div>
-    <div class="ln"><span class="w">In 2 weeks</span><span>Electrician: fan noise, loose switch<span class="d"><br>One visit covers both</span></span><span class="chip c-b">● Book a pro</span></div>
-    <div class="ln"><span class="w">Feb 2027</span><span>AC service before summer<span class="d"><br>Last done 9 months ago</span></span><span class="chip c-b">● Book a pro</span></div>
-    <div class="ln"><span class="w">This week</span><span>Chimney filter soak<span class="d"><br>5 minutes, no visit needed</span></span><span class="chip c-d">■ Do it yourself</span></div>
-    <div class="ln"><span class="w">Not now</span><span>AC gas top-up<span class="d"><br>Only with a pressure reading</span></span><span class="chip c-n">○ Not needed</span></div>
+  <nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#e3a82b" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#e3a82b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#f4efe6"/></svg>HomeLoop</a>
+  <div class="links"><a href="homeloop.html">Product</a><a href="engine.html">Research</a><a href="evidence-log.html">Method</a><a class="pill" href="homeloop.html">Plan my home</a></div></nav>
+  <div class="in">
+    <div class="left">
+      <h1>Your home keeps a calendar. <em>You just can't see it.</em></h1>
+      <p>The AC wants a service before summer. The chimney filter needs a soak. A tap has dripped for weeks. HomeLoop lays out the next 90 days of your home, honestly, including what you can skip.</p>
+      <a class="btn mustard" href="homeloop.html">Plan my next 90 days</a>
+      <div class="note">Free · no sign-up · never books or pays for you</div>
+    </div>
+    <svg class="house" viewBox="0 0 640 520" role="img" aria-label="Cutaway illustration of an apartment with upcoming jobs tagged by month">
+      <defs><linearGradient id="wl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e9e1d2"/></linearGradient></defs>
+      <path d="M40 520V210L320 40l280 170v310" fill="url(#wl)"/>
+      <path d="M40 210 320 40l280 170" fill="none" stroke="#0f2a20" stroke-width="3"/>
+      <path d="M20 222 320 30l300 192" fill="none" stroke="#e3a82b" stroke-width="10" stroke-linecap="round"/>
+      <line x1="40" y1="360" x2="600" y2="360" stroke="#0f2a20" stroke-width="3"/>
+      <line x1="320" y1="200" x2="320" y2="520" stroke="#0f2a20" stroke-width="3"/>
+      <line x1="40" y1="200" x2="600" y2="200" stroke="#0f2a20" stroke-width="3"/>
+      <!-- bedroom: AC + fan -->
+      <rect x="80" y="226" width="130" height="34" rx="6" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><path d="M92 250h106" stroke="#0f2a20" stroke-width="2"/>
+      <path d="M250 236v18M222 254h56" stroke="#0f2a20" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="250" cy="258" rx="8" ry="4" fill="#0f2a20"/>
+      <rect x="70" y="310" width="170" height="40" rx="4" fill="#cdbfa6"/><rect x="70" y="296" width="44" height="22" rx="4" fill="#fff" stroke="#0f2a20" stroke-width="2"/>
+      <!-- kitchen: chimney -->
+      <path d="M420 210h80l-14 46h-52z" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><rect x="390" y="318" width="190" height="42" fill="#cdbfa6"/><rect x="430" y="304" width="60" height="14" rx="3" fill="#0f2a20"/>
+      <rect x="520" y="262" width="34" height="56" rx="5" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><path d="M537 318v14" stroke="#0f2a20" stroke-width="2.5"/>
+      <!-- bathroom: geyser + tap -->
+      <rect x="86" y="382" width="54" height="76" rx="12" fill="#fff" stroke="#0f2a20" stroke-width="2.5"/><path d="M200 420h40v10" fill="none" stroke="#0f2a20" stroke-width="3" stroke-linecap="round"/><circle cx="240" cy="444" r="4" fill="#3d6fa8"/><circle cx="240" cy="460" r="3" fill="#3d6fa8"/>
+      <!-- living: sofa -->
+      <rect x="370" y="452" width="190" height="44" rx="10" fill="#c65d3b"/><rect x="360" y="436" width="26" height="60" rx="8" fill="#a84a2c"/><rect x="544" y="436" width="26" height="60" rx="8" fill="#a84a2c"/>
+      <!-- tags -->
+      <g font-family="Geist,system-ui,sans-serif" font-size="15" font-weight="600">
+        <g transform="translate(96 160)"><rect width="154" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2"/><circle cx="16" cy="17" r="5" fill="#c65d3b"/><text x="28" y="22" fill="#0f2a20">AC service · Feb</text></g>
+        <g transform="translate(392 150)"><rect width="206" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2"/><rect x="11" y="12" width="10" height="10" fill="#3d6fa8"/><text x="28" y="22" fill="#0f2a20">Filter soak · this week</text></g>
+        <g transform="translate(150 470)"><rect width="150" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2"/><circle cx="16" cy="17" r="5" fill="#c65d3b"/><text x="28" y="22" fill="#0f2a20">Tap + fan · 1 visit</text></g>
+        <g transform="translate(380 386)"><rect width="196" height="34" rx="4" fill="#fffdf8" stroke="#0f2a20" stroke-width="2" stroke-dasharray="5 4"/><circle cx="16" cy="17" r="5" fill="none" stroke="#0f2a20" stroke-width="2"/><text x="28" y="22" fill="#0f2a20">Sofa clean · not needed</text></g>
+      </g>
+    </svg>
   </div>
 </header>
+<div class="ticker" aria-hidden="true"><div><span>AC before summer</span><span>Pest control before monsoon</span><span>Geyser before winter</span><span>Chimney every three months</span><span>Kitchen deep clean before Diwali</span><span>Seepage check before the rains</span><span>AC before summer</span><span>Pest control before monsoon</span><span>Geyser before winter</span><span>Chimney every three months</span><span>Kitchen deep clean before Diwali</span><span>Seepage check before the rains</span></div></div>
 
-<section class="s">
-  <h2>The problem isn't bad experiences. It's silence after good ones.</h2>
-  <p class="sub">We analysed 1,740 public reviews and 8 company and analyst sources. Complaints are loud but operational. What decides the 90-day repeat is quieter.</p>
-  <div class="stats">
-    <div><b>68%</b><span>of text reviews are 1-star, while the app averages 4.8 from 21.5 lakh ratings</span><em>Play Store, n = 1,740</em></div>
-    <div><b>0.7%</b><span>of reviews mention a routine or reminder. People open the app only 8–10 times a year</span><em>Play Store; JM Financial</em></div>
-    <div><b>4 in 10</b><span>customer–professional pairs had dealt directly, off the platform</span><em>JM Financial channel check</em></div>
-    <div><b>84.2%</b><span>of net transaction value comes from repeat customers. Retention is the business</span><em>9M FY26</em></div>
+<section class="sec">
+  <div class="split">
+    <div><div class="kicker">Why this exists</div><h2>People don't leave after bad jobs. They drift away after good ones.</h2></div>
+    <div>
+      <div class="lede"><p>Urban Company asked why some customers book again within 90 days and most don't. Public complaints point at no-shows and support, but those are problems for operations. Read 1,740 reviews closely and a quieter pattern appears: after a job goes well, nothing reminds the household of the next one.</p><p>So the next small fix goes to whoever is nearest: the society handyman, a saved number, or nobody at all.</p></div>
+      <div class="figs">
+        <div class="fig"><b>68%</b><p>of written reviews are 1-star, yet the app averages 4.8 from 21.5 lakh ratings. Reviews over-sample anger.<small>Google Play, 1,740 reviews</small></p></div>
+        <div class="fig"><b>0.7%</b><p>mention a routine or a reminder. The average customer opens the app 8–10 times a year.<small>Google Play; JM Financial, Feb 2026</small></p></div>
+        <div class="fig"><b>4 in 10</b><p>customer–professional pairs had dealt directly at some point, off the platform.<small>JM Financial channel check</small></p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="s">
-  <h2>How HomeLoop works</h2>
-  <p class="sub">An AI agent that works only from what the customer tells it, plus public maintenance guidance.</p>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Describe your home</h3><p>City, appliances, when things were last serviced, and the small annoyances you've been ignoring.</p></div>
-    <div class="step"><div class="n">2</div><h3>Get an honest plan</h3><p>Each item is marked book a pro, do it yourself, keep an eye, or not needed, and timed to your city's seasons.</p></div>
-    <div class="step"><div class="n">3</div><h3>Act when it's time</h3><p>Small jobs are grouped into one visit, with a booking brief and calendar reminders you control.</p></div>
+<section class="anat"><div class="sec">
+  <div class="kicker">How it thinks</div>
+  <h2>One line of the plan, taken apart.</h2>
+  <div class="row" aria-label="Example plan line">
+    <div><div class="when">Within<br>2 weeks</div></div>
+    <div><span class="tagb">● Book a pro</span><h3>Electrician: bedroom fan noise, loose switch</h3><p style="margin:0;color:var(--ink2)">Book one electrician visit for both. Add the yearly safety check to the same visit.</p></div>
+    <div><p style="margin:0;color:var(--ink2);font-size:15px">Two small jobs in the same trade make one call-out worth it. On its own, the fan would be a "keep an eye".</p></div>
   </div>
-</section>
-
-<section class="s">
-  <h2>Explore the project</h2>
-  <p class="sub">Every claim links back to its evidence.</p>
-  <div class="tiles">
-    <a class="tile" href="homeloop.html"><div class="k">MVP</div><h3>HomeLoop</h3><p>Build a 90-day plan for a real home and ask the triage agent about anything that breaks.</p><span class="go">Open product →</span></a>
-    <a class="tile" href="engine.html"><div class="k">Research</div><h3>Discovery engine</h3><p>Two-stage analysis of public feedback, bias corrections and ranked opportunities. Paste your own text to run it.</p><span class="go">Open engine →</span></a>
-    <a class="tile" href="evidence-log.html"><div class="k">Method</div><h3>AI evidence log</h3><p>Sources and volumes, the golden set, and every place where AI output was rejected or corrected.</p><span class="go">Read the log →</span></a>
+  <div class="calls">
+    <div><h4>Timed to your city</h4><p>Summer, monsoon and winter arrive at different times in Delhi, Mumbai and Bengaluru. Each job lands two weeks before its season.</p></div>
+    <div><h4>Small jobs get bundled</h4><p>Jobs of the same trade are grouped, so the visit is worth booking instead of being handed to the nearest handyman.</p></div>
+    <div><h4>"Not needed" is a real answer</h4><p>Comfort cleaning is optional, and a gas top-up needs proof. Anything sparking or smelling of gas goes straight to "today".</p></div>
   </div>
-</section>
+</div></section>
 
-<section class="s">
-  <h2>Design principles</h2>
-  <p class="sub">The constraints were deliberate: no discounts, no pricing changes, nothing that changes how professionals work.</p>
-  <div class="principles">
-    <div><h3>Honest by default</h3><p>"Not needed" and "optional" are first-class answers. We'd rather lose a booking than sell a service nobody needs.</p></div>
-    <div><h3>Customer in control</h3><p>HomeLoop never books, pays or messages anyone, and stores nothing. Reminders go into your own calendar.</p></div>
-    <div><h3>Safety first</h3><p>Sparks, gas smells and leaks go straight to "get a professional today". DIY advice stays conservative.</p></div>
+<section class="dark"><div class="sec">
+  <div class="kicker" style="color:var(--mustard)">The work behind it</div>
+  <h2>Read the research, then try the product.</h2>
+  <div class="biglinks">
+    <a href="homeloop.html"><div><b>HomeLoop, the product</b><span>Describe your home and get a dated 90-day plan, booking briefs and calendar reminders. Ask about anything that just broke.</span></div><i>→</i></a>
+    <a href="engine.html"><div><b>The discovery engine</b><span>A two-stage analysis of 1,740 public reviews and 8 other sources, with bias corrections and ranked opportunities. Paste your own text to run it.</span></div><i>→</i></a>
+    <a href="evidence-log.html"><div><b>The evidence log</b><span>Sources, volumes, the golden set, and every place where the AI was wrong and we corrected it.</span></div><i>→</i></a>
   </div>
-</section>
-</main>
-
-<footer class="hl-foot"><div class="in"><span>HomeLoop · product discovery project, Dec 2026. Not affiliated with Urban Company.</span><span>Sources: Google Play reviews, UC shareholder letters, JM Financial (Feb 2026), UC Engineering blog.</span></div></footer>
+</div></section>
+<footer class="foot"><span>HomeLoop · a product discovery project, December 2026</span><span>Independent project · not affiliated with Urban Company</span></footer>
 </body>
 </html>

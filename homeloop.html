@@ -3,134 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HomeLoop: your home's next 90 days</title>
-<meta name="claude:search" content="HomeLoop is a home-care planning agent for Indian households. You describe your home, appliances and the small things that need fixing, and it builds a 90-day plan that says what to book, what to do yourself, what to watch and what you do not need, with calendar reminders and a booking brief. It looks like a planner's worksheet with a ruled table of upcoming jobs.">
-
-
+<title>HomeLoop · plan my home</title>
+<meta name="description" content="Build an honest 90-day plan for your home: what to book, what to do yourself, what to watch and what you can skip.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-/* VOICE: calm, practical, honest planner, never salesy
-   IDEA: a household job-card ledger, the kind a careful home manager keeps
-   PICTURE: the live 90-day ruled plan table with status chips
-   COLOUR and TYPE: stone ground, black ink, brick accent, white panels; Schibsted Grotesk
-   LAYOUT: one calm column of steps, plan ledger below, agent chat last */
-:root{color-scheme:light;--bg:#f7f7f5;--panel:#ffffff;--ink:#0f172a;--mute:#5b6474;--line:#e4e4e0;--acc:#c2410c;--accbg:#fff1e8;--blue:#1d4ed8;--bluebg:#eef3ff}
-
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:18px}
-.mute{color:var(--mute)}.small{font-size:14px}
-button,select,input,textarea{font:inherit;font-size:16px}
-button{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-pre,.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.appbar{background:var(--forest)}
+.app{max-width:1360px;margin:0 auto;padding:0 max(3vw,14px) 40px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:16px;background:#fffdf8;border:1px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--forest);max-height:calc(100vh - 32px);overflow:auto}
+.side header{padding:20px 22px 14px;border-bottom:1px solid var(--rule)}
+.side h1{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;margin:0 0 6px}
+.side header p{margin:0;font-size:14px;color:var(--ink2)}
+.grp{padding:16px 22px;border-bottom:1px solid var(--rule)}
+.grp>b{display:block;font-size:12px;font-weight:600;color:var(--terra);margin-bottom:10px}
+.three{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three label:first-child{grid-column:1/-1}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+select,input[type=text],textarea{font:15px/1.3 var(--sans);color:var(--ink);background:#fff;border:1px solid #cbbfa8;border-radius:3px;padding:9px 10px;min-height:42px;width:100%}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--mustard);outline-offset:0;border-color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.items{display:grid;gap:2px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;padding:5px 0}
+.ck{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+.ck input{appearance:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:2px;margin:0;flex:none;display:grid;place-items:center;background:#fff}
+.ck input:checked{background:var(--forest);border-color:var(--forest)}.ck input:checked::after{content:"";width:9px;height:5px;border:2px solid var(--cream);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.item select{min-height:34px;padding:5px 6px;font-size:13px}
+.acts{padding:16px 22px 20px;display:grid;gap:10px;position:sticky;bottom:0;background:#fffdf8;border-top:1px solid var(--rule)}
+.acts .btn{width:100%;justify-content:center;height:48px}
+.linkbtn{background:none;border:0;color:var(--sky);font:500 14px var(--sans);cursor:pointer;text-decoration:underline;padding:4px}
+#status{font-size:13px;color:var(--ink2);min-height:1em;text-align:center}
+.main{min-height:70vh}
+.empty{border:1.5px dashed #bfb39b;border-radius:4px;padding:56px 32px;text-align:center;color:var(--ink2);background:rgba(255,253,248,.5)}
+.empty h2{font-family:var(--serif);font-weight:400;font-size:40px;margin:0 0 8px;color:var(--ink)}
+.ph{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:6px 0 16px}
+.ph h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1;margin:0}
+#osub{color:var(--ink2);margin:6px 0 0;font-size:15px;max-width:70ch}
+.sum{display:flex;gap:0;border:1px solid var(--ink);border-radius:3px;overflow:hidden;background:#fffdf8}
+.sum div{padding:10px 16px;border-right:1px solid var(--rule);min-width:96px}.sum div:last-child{border:0}
+.sum b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}.sum span{font-size:12px;color:var(--ink2)}
+.sum .s-book b{color:var(--terra)}.sum .s-diy b{color:var(--sky)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.col{background:var(--paper2);border-radius:4px;padding:10px;scroll-snap-align:start;min-height:200px}
+.colh{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px;font-weight:600;font-size:14px;border-bottom:2px solid var(--ink);margin-bottom:10px}
+.colh em{font-style:normal;font-size:12px;color:var(--ink2);background:#fffdf8;border-radius:99px;padding:1px 8px}
+.job{background:#fffdf8;border:1px solid #cbbfa8;border-left:4px solid var(--ink);border-radius:3px;padding:12px;margin-bottom:10px}
+.job h4{margin:4px 0 6px;font-size:15px;line-height:1.3}
+.job .lab{font-size:11.5px;font-weight:600;letter-spacing:.01em}
+.job .act{margin:0 0 6px;font-size:13.5px}.job .why{margin:0 0 6px;font-size:12.5px;color:var(--ink2)}
+.job .cal{font-size:12.5px;font-weight:600;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--mustard)}
+.j-book{border-left-color:var(--terra)}.j-book .lab{color:var(--terra)}
+.j-now{border-left-color:#9b1c1c;background:#fff4f1}.j-now .lab{color:#9b1c1c}
+.j-diy{border-left-color:var(--sky)}.j-diy .lab{color:var(--sky)}
+.j-watch{border-left-color:var(--mustard)}.j-watch .lab{color:#8a6210}
+.j-no{border-left-style:dashed;border-left-color:var(--mute);opacity:.85}.j-no .lab{color:var(--mute)}
+.none{font-size:13px;color:var(--mute);padding:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 34px}
+.tools button{height:42px;padding:0 16px;border-radius:3px;border:1.5px solid var(--ink);background:#fffdf8;font:600 14px var(--sans);cursor:pointer}
+.tools button:first-child{background:var(--ink);color:var(--cream)}
+h3.sh{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 4px}
+.briefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 28px}
+.brief{background:#fffdf8;border:1px solid #cbbfa8;border-radius:3px;padding:16px}
+.brief h4{margin:0 0 10px;font-size:15px}.brief dl{margin:0;font-size:13.5px}.brief dt{font-size:11.5px;font-weight:600;color:var(--terra);margin-top:8px}.brief dd{margin:2px 0 0}.brief ul{margin:2px 0 0;padding-left:16px}
+.flag{margin:10px 0 0;font-size:12.5px;background:#fbf0d6;border-left:3px solid var(--mustard);padding:6px 8px}
+details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
+.chat{background:var(--forest);color:var(--cream);border-radius:4px;padding:22px;box-shadow:6px 6px 0 var(--mustard)}
+.chat h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 4px}
+.chat p.s{margin:0 0 14px;color:#b9cbbf;font-size:14px}
+.msgs{display:grid;gap:8px;max-height:380px;overflow:auto;margin-bottom:12px}
+.m{padding:10px 13px;border-radius:3px;max-width:85%;white-space:pre-wrap;font-size:14.5px}.m.u{justify-self:end;background:var(--mustard);color:var(--forest2)}.m.a{background:#1d4a39;color:var(--cream)}
+#cf{display:flex;gap:8px}#cf input{flex:1;background:#fffdf8;border:0}#cf button{height:42px;padding:0 18px;border:0;border-radius:3px;background:var(--mustard);color:var(--forest2);font:600 15px var(--sans);cursor:pointer}
+#mode{font-size:12px;color:#9fb5a8;margin:10px 0 0}
+@media(max-width:980px){.app{grid-template-columns:1fr}.side{position:static;max-height:none}.acts{position:static}.board{grid-template-columns:repeat(5,minmax(240px,82vw))}}
 </style>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;650;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
-<body><nav class="hl-nav"><div class="in"><a class="hl-brand" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0f172a"/><path d="M7 13.5 13 8l6 5.5V19a1 1 0 0 1-1 1h-3.2v-4h-3.6v4H8a1 1 0 0 1-1-1z" fill="#fff"/><circle cx="19.5" cy="7" r="2.6" fill="#c2410c"/></svg>HomeLoop</a><div class="hl-links"><a href="index.html">Overview</a><a href="homeloop.html" aria-current="page">Product</a><a href="engine.html">Discovery engine</a><a href="evidence-log.html">Evidence log</a></div></div></nav>
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
-.hero p{font-size:18px;max-width:60ch}
-.promise{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.promise li{margin:4px 0}
-@media(max-width:700px){.hero{grid-template-columns:1fr}}
-</style>
-<header class="band"><div class="wrap hero">
-  <div>
-    <span class="hl-eyebrow">HomeLoop · 90-day home plan</span><h1 style="margin-top:16px">Know what your home needs in the next 90 days, before it breaks</h1>
-    <p>Tell HomeLoop about your home and the small things bugging you. It builds an honest plan: what to book, what to do yourself, what to watch, and what you don't need yet.</p>
-  </div>
-  <ul class="promise small">
-    <li><b>Never books, messages or pays</b> for you. You stay in control.</li>
-    <li><b>Says "not needed"</b> when that's the honest answer.</li>
-    <li><b>Groups small fixes</b> so one visit is worth it.</li>
-    <li>Works from what you type plus general public maintenance guidance. Check your appliance manual.</li>
-  </ul>
-</div></header>
-
-<style>
-form{display:grid;gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-label.f{display:grid;gap:6px;font-weight:500}
-select,input[type=text],textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-textarea{min-height:110px;resize:vertical}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
-.item{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.item input[type=checkbox]{width:22px;height:22px}
-.step{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);background:var(--accbg);padding:5px 10px;border-radius:99px;margin-bottom:10px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-@media(max-width:760px){.grid3{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
-</style>
-<main class="band" style="padding-top:0"><div class="wrap">
-<form id="f">
-  <div class="card">
-    <div class="step">Step 1 of 3</div><h2>Your home</h2>
-    <div class="grid3">
-      <label class="f">City<select id="city"></select></label>
-      <label class="f">Home<select id="home"><option>1 BHK</option><option selected>2 BHK</option><option>3 BHK</option><option>4+ BHK / villa</option></select></label>
-      <label class="f">Household<select id="hh"><option value="couple">Working couple</option><option value="family" selected>Family with kids</option><option value="elders">Elderly parents at home</option><option value="single">Single / sharing flat</option></select></label>
-    </div>
-  </div>
-  <div class="card">
-    <div class="step">Step 2 of 3</div><h2>What you have, and when it was last done</h2>
-    <p class="mute small">Tick what applies. "Last done" means the last time anyone did it: Urban Company, a local person, or you.</p>
-    <div class="items" id="items"></div>
-  </div>
-  <div class="card">
-    <div class="step">Step 3 of 3</div><h2>Small things bugging you</h2>
-    <label class="f">One per line. Leave empty if nothing.
-      <textarea id="issues" placeholder="e.g. bathroom tap drips&#10;fan in bedroom makes noise&#10;kitchen drawer hinge loose"></textarea></label>
-    <label class="f" style="margin-top:12px">What service did you book most recently? (optional)
-      <input type="text" id="recent" placeholder="e.g. AC service, 2 ACs, last week"></label>
-  </div>
-  <div class="row"><button type="submit" id="go">Build my 90-day plan</button><button type="button" class="ghost" id="sample">Fill a sample home</button><span id="status" class="small mute" role="status"></span></div>
+</head>
+<body>
+<div class="appbar"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#e3a82b" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#e3a82b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#f4efe6"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html" aria-current="page" style="color:#fff">Product</a><a href="engine.html">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
+<div class="app" style="margin-top:22px">
+<form id="f" class="side">
+  <header><h1>Plan my home</h1><p>Takes about a minute. Nothing is stored or sent anywhere.</p></header>
+  <div class="grp"><b>Your home</b><div class="three">
+    <label class="f">City<select id="city"></select></label>
+    <label class="f">Home<select id="home"><option>1 BHK</option><option selected>2 BHK</option><option>3 BHK</option><option>4+ BHK / villa</option></select></label>
+    <label class="f">Household<select id="hh"><option value="couple">Working couple</option><option value="family" selected>Family with kids</option><option value="elders">Elderly parents</option><option value="single">Single / sharing</option></select></label>
+  </div></div>
+  <div class="grp"><b>What you have, and when it was last done</b><div class="items" id="items"></div></div>
+  <div class="grp"><b>Small things bugging you</b><label class="f">One per line<textarea id="issues" placeholder="bathroom tap drips&#10;bedroom fan makes noise"></textarea></label>
+    <label class="f" style="margin-top:10px">Most recent service (optional)<input type="text" id="recent" placeholder="AC service, last week"></label></div>
+  <div class="acts"><button type="submit" class="btn" id="go">Build my 90-day plan</button><button type="button" class="linkbtn" id="sample">or fill in a sample home</button><span id="status" role="status"></span></div>
 </form>
-</div></main>
-
-<style>
-.ledger{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12)}
-.ledger th,.ledger td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ledger th{font-size:12px;color:var(--mute);font-weight:600;background:#fafaf9;letter-spacing:.01em}
-.when{white-space:nowrap;font-weight:700}
-.chip{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
-.c-book{color:var(--acc);background:var(--accbg)}.c-diy{color:var(--blue);background:var(--bluebg)}.c-watch{color:var(--ink)}.c-no{color:var(--mute);border-style:dashed}.c-now{color:#fff;background:#b91c1c;border-color:#b91c1c}
-.why{font-size:14px;color:var(--mute)}
-.cal{font-size:14px;white-space:nowrap}
-.cal a{color:var(--blue)}
-.briefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.brief{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.brief ul{margin:6px 0 0;padding-left:18px}
-.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-.sum div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--mute);font-size:14px}.sum b{display:block;font:700 30px/1.05 "Inter Tight",sans-serif;color:var(--ink);margin-bottom:4px}
-@media(max-width:760px){.briefs{grid-template-columns:1fr}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
-</style>
-<section class="band" id="out" hidden><div class="wrap">
-  <h2 id="otitle">Your next 90 days</h2>
-  <p class="mute" id="osub"></p>
-  <div class="sum" id="sum"></div>
-  <table class="ledger stack" id="ledger"><thead><tr><th>When</th><th>What</th><th>Do this</th><th>Why</th><th>Remind me</th></tr></thead><tbody></tbody></table>
-  <div class="row" style="margin:14px 0 28px"><button type="button" id="copy">Copy plan to share</button><button type="button" class="ghost" id="ics" hidden>Download all reminders (.ics)</button><span id="cmsg" class="small mute" role="status"></span></div>
-  <h2>Booking briefs</h2>
-  <p class="mute small">For anything marked "Book a pro". Use the app or person you trust. HomeLoop does not book for you.</p>
-  <div class="briefs" id="briefs"></div>
-  <details style="margin-top:22px" class="card"><summary><b>How the agent decided</b> (tool trace)</summary><ol id="trace" class="small"></ol></details>
-</div></section>
-
-<style>
-.chat{display:grid;gap:12px}.msgs{display:grid;gap:10px;max-height:460px;overflow:auto;padding:4px}
-.m{padding:12px 14px;border-radius:10px;max-width:85%;white-space:pre-wrap}.m.u{justify-self:end;background:var(--ink);color:#fff}.m.a{background:var(--panel);border:1px solid var(--line)}
-</style>
-<section class="band" style="padding-top:0"><div class="wrap card chat">
-  <h2>Something just broke or feels off? Ask.</h2>
-  <p class="mute small">Describe it in your words. The agent decides whether it's a safety call, a DIY fix, something to add to your next visit, or nothing to worry about.</p>
-  <div class="msgs" id="msgs" aria-live="polite"></div>
-  <form id="cf" class="row" style="display:flex"><input type="text" id="q" placeholder="e.g. AC cooling less since yesterday" style="flex:1 1 260px"><button>Ask</button></form>
-  <p class="small mute" id="mode"></p>
-</div></section>
-<footer class="band small mute" style="padding-top:0"><div class="wrap">General guidance compiled from public appliance-care advice. Not affiliated with any brand. HomeLoop stores nothing: your inputs stay in this page.</div></footer>
-
+<main class="main">
+  <div class="empty" id="empty"><h2>Your plan appears here</h2><p>Fill in your home on the left, or try the sample, to see every job for the next 90 days laid out month by month.</p></div>
+  <section id="out" hidden>
+    <div class="ph"><div><h2 id="otitle">Your next 90 days</h2><p id="osub"></p></div><div class="sum" id="sum"></div></div>
+    <div class="board" id="board"></div>
+    <div class="tools"><button type="button" id="copy">Copy plan</button><button type="button" id="ics" hidden>Download reminders (.ics)</button><span id="cmsg" style="font-size:13px;color:var(--ink2)" role="status"></span></div>
+    <h3 class="sh">Booking briefs</h3><p style="margin:0;color:var(--ink2);font-size:14px">For anything marked "Book a pro", with whoever you trust. HomeLoop never books for you.</p>
+    <div class="briefs" id="briefs"></div>
+    <details class="trace"><summary>How the agent decided (tool trace)</summary><ol id="trace"></ol></details>
+  </section>
+  <section class="chat"><h3>Something just broke?</h3><p class="s">Describe it in your own words. You'll get an honest call: safety first, do it yourself, add it to the next visit, or nothing to worry about.</p>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <form id="cf"><input type="text" id="q" placeholder="e.g. AC cooling less since yesterday" aria-label="Describe the problem"><button>Ask</button></form><p id="mode"></p></section>
+</main>
+</div>
+<footer class="foot"><span>General guidance compiled from public appliance-care advice. Check your appliance manual.</span><span>HomeLoop · independent project · not affiliated with Urban Company</span></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -161,7 +137,7 @@ const TINY=/bulb|tube light|filter|tub clean|curtain hook|loose screw|drip(s|pin
 
 // UI build
 $('#city').innerHTML=Object.keys(CITY).map(c=>`<option>${c}</option>`).join('');
-$('#items').innerHTML=Object.entries(KB).map(([k,v])=>`<div class="item"><input type="checkbox" id="h_${k}" aria-label="${esc(v.label)}"><label for="h_${k}">${esc(v.label)}</label><select id="a_${k}" aria-label="Last done for ${esc(v.label)}">${AGO.map(([x,y])=>`<option value="${x}">${y}</option>`).join('')}</select></div>`).join('');
+$('#items').innerHTML=Object.entries(KB).map(([k,v])=>`<div class="item"><label class="ck"><input type="checkbox" id="h_${k}"><span>${esc(v.label)}</span></label><select id="a_${k}" aria-label="Last done for ${esc(v.label)}">${AGO.map(([x,y])=>`<option value="${x}">${y}</option>`).join('')}</select></div>`).join('');
 
 // ---------- Tools (also exposed to the AI agent) ----------
 const trace=[];const log=(name,args,res)=>{trace.push({name,args,res});};
@@ -214,16 +190,20 @@ const CHIP={now:['c-now','▲ Safety: today'],book:['c-book','● Book a pro'],d
 const gcal=r=>{const d=r.date||addM(today,1);const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;const d2=new Date(d.getTime()+864e5);const de=`${d2.getFullYear()}${String(d2.getMonth()+1).padStart(2,'0')}${String(d2.getDate()).padStart(2,'0')}`;return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('HomeLoop: '+r.label)+'&dates='+ds+'/'+de+'&details='+encodeURIComponent(r.act+'. '+r.why);};
 let last=null;
 function render(p,inp,aiNote){
- last=p;$('#out').hidden=false;
+ last=p;$('#out').hidden=false;$('#empty').hidden=true;
  const c={now:0,book:0,diy:0,watch:0,no:0};p.rows.forEach(r=>c[r.status]++);
- $('#sum').innerHTML=[['book','to book'],['diy','to do yourself'],['watch','to watch'],['no','not needed now']].map(([k,l])=>`<div><b>${c[k]+(k==='book'?c.now:0)}</b>${l}</div>`).join('');
+ $('#sum').innerHTML=[['book','to book',c.book+c.now],['diy','do it yourself',c.diy],['watch','keep an eye',c.watch],['no','not needed',c.no]].map(([k,l,n])=>`<div class="s-${k}"><b>${n}</b><span>${l}</span></div>`).join('');
  const up=p.risk.upcoming_within_90_days.map(x=>x.season+' from '+x.starts).join(', ');
  $('#osub').textContent=`${inp.home} in ${inp.city}. ${up?'Coming up: '+up+'.':''} ${aiNote||''}`;
- $('#ledger tbody').innerHTML=p.rows.map(r=>`<tr><td class="when">${esc(r.when)}</td><td><b>${esc(r.label)}</b></td><td><span class="chip ${CHIP[r.status][0]}">${CHIP[r.status][1]}</span><div class="small" style="margin-top:6px">${esc(r.act)}</div>${r.diy&&r.status!=='diy'?`<div class="why">Meanwhile: ${esc(r.diy)}</div>`:''}</td><td class="why">${esc(r.why)}</td><td class="cal">${(r.status==='book'||r.status==='watch')&&!r.merged?`<a href="${gcal(r)}" target="_blank" rel="noopener">Add to Google Calendar</a>`:''}</td></tr>`).join('');
+ const ms=[0,1,2,3].map(i=>addM(today,i));const key=d=>d?MON[d.getMonth()]+' '+d.getFullYear():'';
+ const cols=[{id:'soon',t:'Now · '+MON[today.getMonth()],items:[]},...ms.slice(1).map(d=>({id:key(d),t:MON[d.getMonth()]+' ’'+String(d.getFullYear()).slice(2),items:[]})),{id:'later',t:'Whenever / not now',items:[]}];
+ const colOf=r=>{if(r.status==='no')return 'later';if(['Today','Now','This week','Within 2 weeks'].includes(r.when)||r.when===key(today))return 'soon';if(r.when==='Add to next visit'||r.when==='Ongoing')return 'later';const k=r.when;const f=cols.find(c=>c.id===k);return f?f.id:(r.date&&r.date<=addM(today,0.5)?'soon':'later');};
+ p.rows.forEach(r=>cols.find(c=>c.id===colOf(r)).items.push(r));
+ $('#board').innerHTML=cols.map(col=>`<div class="col"><div class="colh"><span>${esc(col.t)}</span><em>${col.items.length}</em></div>${col.items.length?col.items.map(r=>`<article class="job j-${r.status}"><div class="lab">${CHIP[r.status][1]}</div><h4>${esc(r.label)}</h4><p class="act">${esc(r.act)}</p><p class="why">${esc(r.why)}</p>${r.diy&&r.status!=='diy'?`<p class="why"><b>Meanwhile:</b> ${esc(r.diy)}</p>`:''}${(r.status==='book'||r.status==='watch')&&!r.merged?`<a class="cal" href="${gcal(r)}" target="_blank" rel="noopener">+ Add reminder</a>`:''}</article>`).join(''):'<p class="none">Nothing here.</p>'}</div>`).join('');
  const bk=p.rows.filter(r=>(r.status==='book'||r.status==='now')&&!r.merged);
- $('#briefs').innerHTML=bk.length?bk.map(r=>{const k=KB[r.item];const T=r.trade?TRADES[r.trade]:null;const ask=k?k.ask:['Can you look at all of these in one visit?','Share the price for each part before you fit it'];return `<div class="brief"><h3>${esc(r.label)}</h3><div class="small"><b>Search for:</b> ${esc(k?k.book:(T?T.book:'Handyman'))}</div>${r.jobs?`<div class="small"><b>Tell them upfront:</b> ${esc(r.jobs.join('; '))}</div>`:''}<ul class="small">${ask.map(a=>`<li>${esc(a)}</li>`).join('')}<li>Ask for the price of any part before it's fitted.</li></ul>${k&&k.flag?`<p class="why">Watch out: ${esc(k.flag)}</p>`:''}</div>`;}).join(''):'<p class="mute">Nothing needs a professional in the next 90 days. Good news.</p>';
+ $('#briefs').innerHTML=bk.length?bk.map(r=>{const k=KB[r.item];const T=r.trade?TRADES[r.trade]:null;const ask=k?k.ask:['Can you look at all of these in one visit?','Share the price for each part before you fit it'];return `<div class="brief"><h4>${esc(r.label)}</h4><dl><dt>Search for</dt><dd>${esc(k?k.book:(T?T.book:'Handyman'))}</dd>${r.jobs?`<dt>Tell them upfront</dt><dd>${esc(r.jobs.join('; '))}</dd>`:''}<dt>Ask</dt><dd><ul>${ask.map(a=>`<li>${esc(a)}</li>`).join('')}<li>The price of any part before it's fitted</li></ul></dd></dl>${k&&k.flag?`<p class="flag">${esc(k.flag)}</p>`:''}</div>`;}).join(''):'<p class="none">Nothing needs a professional in the next 90 days. Good news.</p>';
  $('#trace').innerHTML=trace.map(t=>`<li><b>${esc(t.name)}</b> ${esc(JSON.stringify(t.args))}</li>`).join('');
- $('#out').scrollIntoView({behavior:'smooth'});
+ $('#out').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function planText(){if(!last)return '';return 'My home plan, next 90 days (HomeLoop)\n'+last.rows.map(r=>`- ${r.when}: ${r.label} → ${CHIP[r.status][1].slice(2)}. ${r.act}`).join('\n');}
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(planText());$('#cmsg').textContent='Copied. Paste it to your family group or notes.';}catch(e){$('#cmsg').textContent='Copy was blocked here. Select the table and copy it instead.';}};
@@ -253,8 +233,9 @@ $('#cf').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!
  if(sample){try{const r=await sample([{role:'user',content:SYS+(last?'\nCurrent plan: '+planText():'')},{role:'assistant',content:'Understood.'},...msgs],{tools:TOOLDEFS,cache:false,onText:({text})=>{box.textContent=text;}});box.textContent=r.text;msgs.push({role:'assistant',content:r.text});$('#trace').innerHTML=trace.map(t=>`<li><b>${esc(t.name)}</b> ${esc(JSON.stringify(t.args))}</li>`).join('');return;}catch(err){if(err&&err.code==='rate_limited'){box.textContent='Too many requests just now. Here is the quick answer: '+ruleAnswer(q);return;}}}
  const a=ruleAnswer(q);box.textContent=a;msgs.push({role:'assistant',content:a});};
 $('#f').onsubmit=async e=>{e.preventDefault();const inp=readForm();if(!inp.have.length&&!inp.issues.length){$('#status').textContent='Tick at least one item or add a small issue.';return;}$('#status').textContent='Building your plan…';const p=plan(inp);render(p,inp,'');$('#status').textContent='';const note=await aiNote(inp);if(note){$('#osub').textContent+=' '+note;}};
+document.addEventListener('change',e=>{const m=e.target.id&&e.target.id.match(/^a_(.+)$/);if(m&&e.target.value)document.getElementById('h_'+m[1]).checked=true;});
 $('#sample').onclick=()=>{$('#city').value='Bengaluru';['ac','ro','chimney','geyser','pest','kitchen','bath','elec'].forEach(k=>$('#h_'+k).checked=true);$('#a_ac').value='9';$('#a_ro').value='9';$('#a_chimney').value='4';$('#a_geyser').value='18';$('#a_pest').value='9';$('#a_kitchen').value='4';$('#a_bath').value='1';$('#a_elec').value='18';$('#issues').value='bathroom tap drips\nbedroom fan makes noise\nswitch near bed is loose\nkitchen drawer hinge loose';$('#recent').value='Bathroom cleaning, 2 weeks ago';$('#status').textContent='Sample home filled. Press "Build my 90-day plan".';};
 }
 </script>
-<footer class="hl-foot"><div class="in"><span>HomeLoop · product discovery project, Dec 2026. Not affiliated with Urban Company.</span><span><a href="index.html">Overview</a> · <a href="homeloop.html">Product</a> · <a href="engine.html">Discovery engine</a> · <a href="evidence-log.html">Evidence log</a></span></div></footer></body>
+</body>
 </html>
