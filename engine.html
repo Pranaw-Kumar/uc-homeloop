@@ -189,6 +189,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .cq{margin:-4px 0 10px;font-size:13.5px;color:#D7E3E3}
 .onerev{display:inline-flex;align-items:center;gap:8px;color:#F8F6F3;font-size:15px;font-weight:600;cursor:pointer;margin-left:4px}.onerev input{width:18px;height:18px;accent-color:#E8B86C;cursor:pointer}
 .onenote{margin:0 0 10px;font:700 14px var(--sans);letter-spacing:.04em;color:#E8B86C;text-transform:uppercase}.onenote span{margin-right:6px}
+.onestar{color:#A84B43;font-weight:700;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="accents.css?v=2">
 <script src="ai.js?v=2"></script>
@@ -267,9 +268,8 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 </div></section>
 
 <section class="ch" id="c6"><div class="wrap">
-  <div class="chh up"><div class="no">6</div><div><small>Try it</small><h2>Run the engine on your own text.</h2><p>Paste a single review, a Reddit or WhatsApp-group message, or an interview note. Stage 1 runs right away. Stage 2 (AI coding) sends it to a live AI model, which labels it.</p></div></div>
+  <div class="chh up"><div class="no">6</div><div><small>Try it</small><h2>Run the engine on your own text.</h2><p>Paste a single review, a Reddit or WhatsApp-group message, or an interview note. <b class="onestar">★ One review at a time.</b> Stage 1 runs right away. Stage 2 (AI coding) sends it to a live AI model, which labels it.</p></div></div>
   <div class="console up">
-    <p class="onenote"><span aria-hidden="true">★</span> One review at a time</p>
     <textarea id="in" aria-label="Items to analyse" placeholder="Paste one review or message here. Line breaks are fine; it is read as a single review."></textarea>
     <div class="cbtn"><button type="button" id="run">Analyse</button><button type="button" id="ex">Load an example review</button><span id="st" role="status"></span></div>
     <p class="aimode" id="aimode">Checking for live AI…</p>
