@@ -1,327 +1,365 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Evidence Log</title><style>body{margin:0;font-size:16px;line-height:1.65}main{max-width:900px;margin:32px auto;padding:clamp(24px,4vw,56px);background:#fff;border:1px solid #e4e4e0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12)}h1{font-size:clamp(30px,4vw,40px);line-height:1.1;margin-top:0}h2{margin-top:2em;font-size:26px}table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{border-bottom:1px solid #cfcac3;padding:8px;text-align:left;vertical-align:top}th{color:#5b6474;background:#fafaf9;font-weight:600}a{color:#1f4e8c}</style><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="theme.css?v=navy1"><style>h1,h2{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.015em}h1{font-size:clamp(38px,5vw,64px)!important;line-height:1!important}h2{font-size:clamp(28px,3.4vw,42px)!important;line-height:1.05!important}h3{font-family:var(--sans)}.card,.brief{background:#fffdf8!important;border:1px solid #cfc9bc!important;border-radius:4px!important;box-shadow:none!important}button{border-radius:3px!important;font-family:var(--sans)!important}button:not(.ghost){background:var(--ink)!important;color:var(--cream)!important;border:1.5px solid var(--ink)!important}button.ghost{background:#fffdf8!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important}textarea{background:#fff!important;border:1px solid #cfc9bc!important;border-radius:3px!important}.pipe div{border-radius:3px!important;border-top:3px solid var(--forest)!important;background:#fffdf8!important}.kpis div{border-radius:3px!important;background:#fffdf8!important}.kpis b{font-family:var(--serif)!important;font-weight:400!important;font-size:44px!important}.bar i{background:var(--forest)!important}.bar i.r{background:var(--terra)!important}.bar i.b{background:var(--sky)!important}.opp{border-radius:3px!important;border:1px solid var(--ink)!important}.opp tr.top td{background:#fdebdc!important}main{border-radius:4px!important;border:1px solid var(--ink)!important;background:#fffdf8!important;box-shadow:6px 6px 0 var(--forest)!important}table th{background:var(--paper2)!important}</style></head><body><div style="background:var(--forest)"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#f07c22" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#f07c22" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#f7f4ee"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html">Research</a><a href="evidence-log.html" aria-current="page" style="color:#fff">Method</a></div></nav></div><main><h1>AI Evidence Log: Urban Company repeat-within-90-days discovery</h1>
-<p>Last updated 10 Dec 2026 · Companion to the discovery engine and the MVP</p>
-<h2>1. What this log covers</h2>
-<p>This log records what the AI discovery engine read, how it read it, how often it agreed with a human, and where its output was rejected or corrected. It backs the 10-slide deck.</p>
-<ul>
-<li><strong>Business metric:</strong> share of customers whose anchor booking (first completed core-category booking in a month, InstaHelp excluded) is followed by another completed booking in any category within 90 days. Redos, warranty claims and refunded bookings don't count.</li>
-<li><strong>Discovery engine (live):</strong> <a href="engine.html">engine.html</a></li>
-<li><strong>MVP (live):</strong> <a href="homeloop.html">homeloop.html</a></li>
-</ul>
-<h2>2. Sources and volume analysed</h2>
-<table>
-<thead>
-<tr>
-<th>Source</th>
-<th>How it was accessed</th>
-<th>Volume</th>
-<th>Used for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Google Play, Urban Company app (com.urbanclap.urbanclap)</td>
-<td>Public review dialog, read in a browser; two sort orders (Most relevant, Newest), then de-duplicated</td>
-<td><strong>1,740 reviews</strong> (1,080 + 660 new), mostly Jun–Dec 2026</td>
-<td>Stage-1 tagging of all items; stage-2 AI coding of 222</td>
-</tr>
-<tr>
-<td>Google Play rating summary</td>
-<td>Public app page</td>
-<td>4.8 average, about 21.5 lakh ratings</td>
-<td>Correcting negativity bias</td>
-</tr>
-<tr>
-<td>consumercomplaints.in, Urban Company page</td>
-<td>Public page</td>
-<td>1,562 complaints listed (570 resolved); latest page read</td>
-<td>Confirming complaint themes; not used for reach</td>
-</tr>
-<tr>
-<td>Trustpilot, UC listing</td>
-<td>Search-result snippets only (the site's bot check blocked direct reading, and we did not try to get around it)</td>
-<td>About 10 snippets</td>
-<td>Qualitative only</td>
-</tr>
-<tr>
-<td>UC shareholder letters Q3 FY26, Q4 FY26, Q2 FY27; Q3 FY26 and Q2 FY27 earnings calls (NSE filings)</td>
-<td>Public PDFs</td>
-<td>5 documents</td>
-<td>Repeat share of NTV, annual transacting users (ATUs), cohort NTV retention, InstaHelp crossover</td>
-</tr>
-<tr>
-<td>JM Financial initiating coverage on Urban Company (Feb 2026)</td>
-<td>Public PDF</td>
-<td>1 report</td>
-<td>Disintermediation channel check (4 of 10 pairs), InstaHelp survey (n=100), app opens 8–10 times a year, repeat share 84.2% (9M FY26)</td>
-</tr>
-<tr>
-<td>UC Engineering blog: "Enabling platform stickiness through rebooking"</td>
-<td>Public article</td>
-<td>1 article</td>
-<td>About half of near-term slots unavailable for rebooking; number exchange when rebooking fails</td>
-</tr>
-<tr>
-<td><strong>Not reachable:</strong> Reddit (blocked in this environment), App Store reviews (fetch failed), MouthShut (robots.txt disallows)</td>
-<td>—</td>
-<td>0</td>
-<td>The engine's live box takes pasted text from these, and interview notes</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Total:</strong> 1,740 customer reviews machine-tagged, 222 AI-coded in depth, 8 other public sources.</p>
-<h2>3. How the engine works</h2>
-<ol>
-<li><strong>Collect.</strong> Public text only. No logged-in UC pages, app traffic or scraping of UC.</li>
-<li><strong>Stage 1, tag at scale.</strong> A deterministic rules tagger gives every item 0–15 themes (for example support, no-show, price, offline switch, same professional, routine or reminder) and 0–9 categories. It is auditable, gives the same result every run, and is the same code that runs in the live engine.</li>
-<li><strong>Stage 2, AI coding.</strong> An LLM (Claude) codes a targeted sample of 222 reviews: every review with a repeat signal (offline switch, same professional, routine, loyalty, churn intent: 177), plus every 4–5 star review over 70 characters from the first sort (45). Each review gets a journey stage, a root driver, and a repeat signal (returned / one-and-done / went local / unclear).</li>
-<li><strong>Bias correction.</strong> Complaint volume is never read as reach. The silent non-returner is covered with filings and channel-check data.</li>
-<li><strong>Scoring.</strong> Each opportunity is scored on reach × metric link × solvable within the brief's constraints × evidence strength (1–5 each).</li>
-</ol>
-<h2>4. Key outputs</h2>
-<ul>
-<li>68% of collected text reviews are 1-star (1,185 of 1,740), against a 4.8 store average, so text reviews heavily over-sample bad experiences.</li>
-<li>Stage-1 themes, as a share of 1,740: support/resolution 26.3%, refunds and fees 14.5%, price 13.7%, no-shows and reschedules 12.7%, professional quality 10.7%, offline switch 2.0%, wants the same professional 1.2%, routine or reminder 0.7%.</li>
-<li>Stage-2 repeat signal (n=222): unclear 57%, returning or regular 30%, one-and-done 9.5%, switched to local 3.6%.</li>
-<li>All 8 "switched to local" reviews give the same driver: small jobs and spare parts cost less locally.</li>
-<li>Among 66 regular users, 10 (15%) complained mainly about losing the professional they trusted.</li>
-<li>Ranked opportunities: (1) the next need is invisible, nothing prompts the next booking: 375; (2) small jobs and parts go to the local person: 320; (3) losing the trusted professional: 120. Operational themes (no-shows, support, price) score 60–100 because the brief rules out fixing them.</li>
-</ul>
-<h2>5. Golden set: hand labels vs engine</h2>
-<p><strong>Method.</strong> 20 items were drawn from the 222 coded reviews to cover every repeat signal, star ratings 1–5, and both core and adjacent categories. A human labels each one blind, with the engine's labels hidden. Agreement is measured on journey stage, root driver and repeat signal.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>ID</th>
-<th>★</th>
-<th>Excerpt (shortened)</th>
-<th>Engine: stage / driver / repeat</th>
-<th>Human: stage / driver / repeat</th>
-<th>Agree?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>GP0013</td>
-<td>1</td>
-<td>can't rebook the salon professional I like; every time a new one</td>
-<td>Next need / Same pro / Returned</td>
-<td>Next need / Same pro / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>2</td>
-<td>GP0202</td>
-<td>1</td>
-<td>paid ~7000 for AC repair and gas, still not fine; better to reach local providers</td>
-<td>Service / Local cheaper / Went local</td>
-<td>Service / Local cheaper / Went local</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>3</td>
-<td>GP0387</td>
-<td>1</td>
-<td>inflated prices for replacement parts; hire a local technician instead</td>
-<td>Price / Local cheaper / Went local</td>
-<td>Price / Local cheaper / Went local</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>4</td>
-<td>GP0500</td>
-<td>1</td>
-<td>switch board installation cost 650; rely on local technician</td>
-<td>Price / Local cheaper / Went local</td>
-<td>Price / Price &amp; fees / Went local</td>
-<td>No: driver</td>
-</tr>
-<tr>
-<td>5</td>
-<td>GP0173</td>
-<td>1</td>
-<td>some helpers excellent, others slow; I'd love to retain the good ones</td>
-<td>Next need / Same pro / Returned</td>
-<td>Next need / Same pro / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>6</td>
-<td>GP0210</td>
-<td>1</td>
-<td>regular customer for years, now bookings cancelled last minute</td>
-<td>Booking / Availability / Returned</td>
-<td>Booking / Availability / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>7</td>
-<td>GP0238</td>
-<td>1</td>
-<td>installed, no value, deleted; WhatsApp offer, reinstalled, coupon didn't apply</td>
-<td>General / Price &amp; fees / One-and-done</td>
-<td>General / Price &amp; fees / One-and-done</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>8</td>
-<td>GP0336</td>
-<td>5</td>
-<td>a little higher than local, but trained staff and support make up for it</td>
-<td>General / Positive / Returned</td>
-<td>Price / Positive / Returned</td>
-<td>No: stage</td>
-</tr>
-<tr>
-<td>9</td>
-<td>GP0448</td>
-<td>4</td>
-<td>more costly than a local technician; buy replacement parts yourself</td>
-<td>Price / Local cheaper / Returned</td>
-<td>Price / Local cheaper / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>10</td>
-<td>GP0525</td>
-<td>5</td>
-<td>using UC on and off; every time I need it, it's there</td>
-<td>General / Positive / Returned</td>
-<td>General / Positive / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>11</td>
-<td>GP0689</td>
-<td>5</td>
-<td>used to rely on local providers; after the first UC service, very satisfied</td>
-<td>General / Positive / Returned</td>
-<td>General / Positive / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>12</td>
-<td>GP0707</td>
-<td>3</td>
-<td>rebooking a partner I rated 5 stars costs more</td>
-<td>Next need / Same pro / Returned</td>
-<td>Next need / Price &amp; fees / Returned</td>
-<td>No: driver</td>
-</tr>
-<tr>
-<td>13</td>
-<td>GP0801</td>
-<td>5</td>
-<td>InstaHelp keeps me stress-free when my regular maid is off</td>
-<td>General / Positive / Returned</td>
-<td>General / Positive / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>14</td>
-<td>GP1075</td>
-<td>1</td>
-<td>₹50 cancellation fee; I stopped using UC and explored others</td>
-<td>Price / Price &amp; fees / One-and-done</td>
-<td>Price / Price &amp; fees / One-and-done</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>15</td>
-<td>GN0046</td>
-<td>1</td>
-<td>one AC still not working after service; the other was done at a local shop</td>
-<td>Service / Local cheaper / Went local</td>
-<td>Service / Service failure / Went local</td>
-<td>No: driver</td>
-</tr>
-<tr>
-<td>16</td>
-<td>GN0271</td>
-<td>1</td>
-<td>charging me more because I use it more; will switch apps</td>
-<td>Price / Price &amp; fees / One-and-done</td>
-<td>Price / Price &amp; fees / One-and-done</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>17</td>
-<td>GN0303</td>
-<td>1</td>
-<td>loyal for two years; repairs last just until the 30-day warranty ends</td>
-<td>After-service / Service failure / One-and-done</td>
-<td>After-service / Service failure / One-and-done</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>18</td>
-<td>GN0322</td>
-<td>1</td>
-<td>good for bathroom cleaning only; for repairs, contact the brand directly</td>
-<td>General / Local cheaper / Went local</td>
-<td>Service / Local cheaper / Went local</td>
-<td>No: stage</td>
-</tr>
-<tr>
-<td>19</td>
-<td>GP0259</td>
-<td>5</td>
-<td>the plumber was truly professional; I'd prefer him for future plumbing work</td>
-<td>Next need / Same pro / Returned</td>
-<td>Next need / Same pro / Returned</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>20</td>
-<td>GP0029</td>
-<td>1</td>
-<td>never available, slots always full, a week with no slots</td>
-<td>Booking / Availability / Unclear</td>
-<td>Booking / Availability / Unclear</td>
-<td>Yes</td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Agreement (of 20)</th>
-<th>Main disagreement pattern</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Journey stage</td>
-<td>18 / 20</td>
-<td>AI filed two reviews under &quot;General&quot; that were really about price (#8) and about which jobs UC is good for (#18).</td>
-</tr>
-<tr>
-<td>Root driver</td>
-<td>17 / 20</td>
-<td>AI leans toward the drivers the project expected: &quot;Local cheaper&quot; when the real reason was the fee (#4) or a failed job (#15), and &quot;Same pro&quot; when the complaint was the cost of rebooking (#12).</td>
-</tr>
-<tr>
-<td>Repeat signal</td>
-<td>20 / 20</td>
-<td>No disagreements. But only 1 of 20 items is &quot;Unclear&quot;, against 57% of all 222 coded reviews, so the hardest cases are under-tested.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Note on item 13 (GP0801):</strong> this is an InstaHelp review, which the metric excludes. It was kept in the golden set only to test labelling, and it is left out of every finding.</p>
-<h2>6. Places where AI output was rejected or corrected</h2>
-<ol>
-<li><strong>Stage-1 "positive experience" tag rejected as a sentiment measure.</strong> The rule fired on polite words inside complaints ("Thank you. Bye." while uninstalling), so 58 one-star reviews were tagged positive. Correction: sentiment now comes from the star rating only.</li>
-<li><strong>The engine was not allowed to force a repeat label.</strong> A 1-star review does not show that the person never booked again (several 1-star authors say they have used UC for years). Correction: 127 of 222 (57%) are coded "unclear", and reach comes from filings, not reviews.</li>
-<li><strong>Category leakage from InstaHelp corrected.</strong> The "cleaning" rule matches "maid", which is mostly InstaHelp vocabulary. Correction: InstaHelp-tagged items (266) are shown separately and never used as anchor-category evidence.</li>
-<li><strong>Sort-order bias checked, not assumed away.</strong> "Most relevant" was 69.5% one-star; "Newest" was 66%. The skew belongs to text reviews themselves, so the engine reports themes by star and uses the 4.8 store average as the baseline.</li>
-<li><strong>Stage 1 can't see absence.</strong> "I only open the app when something breaks" gets no stage-1 theme, which is why stage-2 coding and interviews are needed for the next-need hypothesis.</li>
-</ol>
-<h2>7. Limits</h2>
-<ul>
-<li>Public reviews say little about people who quietly stopped booking. The top opportunity rests partly on missing evidence plus analyst data.</li>
-<li>No city or acquisition-channel field exists in public reviews.</li>
-<li>The disintermediation figure (4 of 10 pairs) is a broker channel check, not a census.</li>
-<li>Reddit, the App Store and MouthShut could not be read from the build environment.</li>
-</ul></main><footer class="foot"><span>HomeLoop · a product discovery project, December 2026</span><span>Independent project · not affiliated with Urban Company</span></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Evidence Log · HomeLoop</title>
+<meta name="description" content="What the AI discovery engine read, how it read it, how often it agreed with a human, and where its output was rejected or corrected.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=navy1">
+<style>
+:root{--card:#fffdf8;--ok:#2b5ea7;--bad:#c2410c}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mustard);z-index:60;transition:width .1s linear}
+/* hero */
+.hero{background:var(--forest);color:var(--cream);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(240,124,34,.13);pointer-events:none}
+.hero .in{max-width:1240px;margin:0 auto;padding:36px max(5vw,18px) 64px;position:relative;z-index:1}
+.kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mustard)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.2vw,84px);line-height:.98;margin:14px 0 18px;max-width:15ch;letter-spacing:-.02em}
+.hero h1 em{color:var(--mustard)}
+.hero p.lede{max-width:62ch;color:#c9d1e3;font-size:18px;margin:0 0 36px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(247,244,238,.18);border:1px solid rgba(247,244,238,.18);border-radius:4px;overflow:hidden}
+.stats div{background:var(--forest);padding:22px 22px 20px}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(42px,5vw,64px);line-height:1;color:var(--cream)}
+.stats span{font-size:14px;color:#aeb8cf}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+/* layout */
+.layout{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:24px;align-self:start;padding-top:64px}
+.toc b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 0 7px 12px;border-left:2px solid var(--rule);color:var(--ink2);text-decoration:none;font-size:14px;transition:color .2s,border-color .2s}
+.toc a i{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.toc a.on{border-left-color:var(--mustard);color:var(--ink);font-weight:600}
+@media(max-width:980px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+section.s{padding:64px 0 8px;scroll-margin-top:16px}
+.num{font-family:var(--serif);font-size:20px;color:var(--terra)}
+section.s h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.02;margin:6px 0 14px;letter-spacing:-.015em;max-width:22ch}
+section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.shown{opacity:1;transform:none}
+.stag>*{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.stag.shown>*{opacity:1;transform:none}
+.stag.shown>*:nth-child(2){transition-delay:.07s}.stag.shown>*:nth-child(3){transition-delay:.14s}.stag.shown>*:nth-child(4){transition-delay:.21s}.stag.shown>*:nth-child(5){transition-delay:.28s}.stag.shown>*:nth-child(6){transition-delay:.35s}.stag.shown>*:nth-child(7){transition-delay:.42s}.stag.shown>*:nth-child(8){transition-delay:.49s}
+/* 01 */
+.defn{background:var(--card);border:1px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--forest);padding:26px 28px;display:grid;gap:18px}
+.defn q{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.2;quotes:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:500;padding:6px 12px;border-radius:99px;background:var(--paper2);color:var(--ink2)}
+.chip.x{background:#fdebdc;color:#8a2c07}
+.links2{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.links2 a{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--forest);text-decoration:none;border-bottom:2px solid var(--mustard);padding-bottom:2px}
+/* 02 sources */
+.funnel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.fn{background:var(--forest);color:var(--cream);border-radius:4px;padding:20px 22px;position:relative}
+.fn b{font-family:var(--serif);font-weight:400;font-size:48px;line-height:1;display:block}
+.fn span{font-size:14px;color:#b7c0d6}
+.fn .bar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;margin-top:14px;overflow:hidden}
+.fn .bar i{display:block;height:100%;width:0;background:var(--mustard);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:760px){.funnel{grid-template-columns:1fr}}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.src{background:var(--card);border:1px solid #cfc9bc;border-radius:4px;padding:18px 18px 16px;display:grid;gap:8px;align-content:start;transition:transform .2s,box-shadow .2s}
+.src:hover{transform:translateY(-3px);box-shadow:4px 6px 0 var(--forest)}
+.src .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.badge.full{background:#e4ecf6;color:#1e4687}.badge.part{background:#fdebdc;color:#8a2c07}.badge.none{background:var(--paper2);color:var(--mute)}
+.src h4{margin:0;font-size:16px;line-height:1.3}
+.src .vol{font-family:var(--serif);font-size:28px;line-height:1.05}
+.src p{margin:0;font-size:13.5px;color:var(--ink2)}
+.src p b{color:var(--ink);font-weight:600}
+/* 03 steps */
+.steps{position:relative;display:grid;gap:0}
+.steps .rail{position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--rule)}
+.steps .rail i{display:block;width:100%;height:0;background:var(--mustard);transition:height .2s linear}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:12px 0 22px;position:relative}
+.step .dot{width:48px;height:48px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:24px;z-index:1;transition:background .4s,color .4s,border-color .4s}
+.step.lit .dot{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.step h3{margin:8px 0 6px;font-size:20px}
+.step p{margin:0;color:var(--ink2);max-width:66ch}
+.step .tagline{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--sky);background:#e4ecf6;border-radius:3px;padding:3px 8px}
+/* 04 outputs */
+.out2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.out2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid #cfc9bc;border-radius:4px;padding:22px}
+.panel h3{margin:0 0 4px;font-size:17px}.panel .sub{margin:0 0 16px;font-size:13.5px;color:var(--mute)}
+.hb{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.hb i{display:block;height:14px;width:0;border-radius:2px;background:var(--forest);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.hb i.r{background:var(--terra)}.hb i.b{background:var(--sky)}.hb i.m{background:var(--mustard)}
+.hb span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.split{display:flex;height:44px;border-radius:3px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--ink)}
+.split div{width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.big1{display:flex;align-items:flex-end;gap:16px;margin:4px 0 10px}
+.big1 b{flex:none;font-family:var(--serif);font-weight:400;font-size:72px;line-height:.9;color:var(--terra)}
+.big1 span{font-size:14px;color:var(--ink2);max-width:30ch;padding-bottom:6px}
+.callout{margin-top:16px;background:var(--forest);color:var(--cream);border-radius:4px;padding:18px 22px;font-size:15px}
+.callout b{color:var(--mustard)}
+/* 05 golden */
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+@media(max-width:760px){.gauges{grid-template-columns:1fr}}
+.gauge{background:var(--card);border:1px solid #cfc9bc;border-radius:4px;padding:20px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
+.gauge svg{width:110px;height:110px;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:11}
+.gauge .bg{stroke:var(--paper2)}
+.gauge .fg{stroke:var(--sky);stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.gauge .lbl{position:relative}
+.gauge .score{font-family:var(--serif);font-size:44px;line-height:1}
+.gauge .score small{font-size:22px;color:var(--mute)}
+.gauge h4{margin:2px 0 6px;font-size:16px}
+.gauge p{margin:0;font-size:13px;color:var(--ink2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink);background:var(--card);font:600 14px var(--sans);cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid #cfc9bc;border-radius:4px;padding:15px 16px;display:grid;gap:8px;align-content:start;transition:opacity .3s,transform .3s}
+.tile.dis{border-left:4px solid var(--bad)}
+.tile.hide{display:none}
+.tile .tt{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tile .stars{color:var(--mustard);letter-spacing:1px}
+.tile blockquote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.25}
+.cmp{display:grid;grid-template-columns:62px repeat(3,minmax(0,1fr));gap:4px;font-size:12px;align-items:center}
+.cmp .h{color:var(--mute);font-weight:600}
+.cmp span.v{background:var(--paper2);border-radius:3px;padding:3px 6px;line-height:1.25}
+.cmp span.v.x{background:#fdebdc;color:#8a2c07;font-weight:600}
+.verdict{font-size:12.5px;font-weight:600}.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.patterns{display:grid;gap:10px;margin-top:20px}
+.pat{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+.pat b{font-size:15px}.pat p{margin:0;color:var(--ink2);font-size:15px}
+.note{margin-top:14px;font-size:14px;color:var(--ink2);background:#fdebdc;border-left:3px solid var(--mustard);padding:10px 14px}
+/* 06 corrections */
+.fixes{display:grid;gap:14px}
+.fix{background:var(--card);border:1px solid #cfc9bc;border-radius:4px;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.fix .n{background:var(--forest);color:var(--mustard);font-family:var(--serif);font-size:34px;display:grid;place-items:center}
+.fix>div{padding:16px 18px}
+.fix h4{margin:0 0 6px;font-size:16px}
+.fix p{margin:0;font-size:14px;color:var(--ink2)}
+.fix .was{border-right:1px dashed #cfc9bc}
+.fix .lab{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.fix .was .lab{color:var(--terra)}.fix .now .lab{color:var(--sky)}
+@media(max-width:760px){.fix{grid-template-columns:48px minmax(0,1fr)}.fix .now{grid-column:2}.fix .was{border-right:0;border-bottom:1px dashed #cfc9bc}}
+/* 07 interviews + 08 limits */
+.hyp{display:grid;gap:10px}
+.hy{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:14px;align-items:center;background:var(--card);border:1px solid #cfc9bc;border-radius:4px;padding:14px 16px}
+.hy i{font-style:normal;font-family:var(--serif);font-size:26px;color:var(--mute)}
+.hy p{margin:0;font-size:15px}.hy p span{display:block;font-size:13.5px;color:var(--ink2)}
+.vd{font-size:13px;font-weight:600;text-align:center;border-radius:99px;padding:6px 10px}
+.vd.v{background:#e4ecf6;color:#1e4687}.vd.p{background:#fdebdc;color:#8a2c07}
+@media(max-width:640px){.hy{grid-template-columns:36px minmax(0,1fr)}.vd{grid-column:2;justify-self:start}}
+.limits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lim{border-top:3px solid var(--ink);padding:14px 2px 0;font-size:15px;color:var(--ink2)}
+.lim b{display:block;color:var(--ink);margin-bottom:4px;font-size:16px}
+.endcta{margin:72px 0 40px;background:var(--forest);color:var(--cream);border-radius:4px;padding:34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.endcta h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:0}
+.endcta div{display:flex;gap:12px;flex-wrap:wrap}
+.endcta a.ghostl{color:var(--cream);font-weight:600;text-decoration:none;border-bottom:2px solid var(--mustard);align-self:center}
+@media (prefers-reduced-motion:reduce){.rv,.stag>*{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="hero">
+  <nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#f07c22" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#f07c22" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#f7f4ee"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html">Research</a><a href="evidence-log.html" aria-current="page" style="color:#fff">Method</a></div></nav>
+  <div class="in">
+    <div class="kick">AI Evidence Log · Urban Company repeat within 90 days</div>
+    <h1>How we checked the AI <em>before we believed it.</em></h1>
+    <p class="lede">What the discovery engine read, how it read it, how often it agreed with a human, and every place we rejected or corrected what it said. Updated 13 Dec 2026.</p>
+    <div class="stats">
+      <div><b data-count="1740" data-sep="1">0</b><span>Play Store reviews tagged by rules</span></div>
+      <div><b data-count="222">0</b><span>reviews coded in depth by AI</span></div>
+      <div><b data-count="17" data-suf="/20">0</b><span>hand labels matched on root driver</span></div>
+      <div><b data-count="5">0</b><span>AI outputs rejected or corrected</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b>
+  <a href="#covers"><i>01</i>What it covers</a><a href="#sources"><i>02</i>Sources and volume</a><a href="#how"><i>03</i>How the engine works</a><a href="#outputs"><i>04</i>What it found</a><a href="#golden"><i>05</i>Golden set</a><a href="#fixes"><i>06</i>Corrections</a><a href="#interviews"><i>07</i>Interview check</a><a href="#limits"><i>08</i>Limits</a>
+</nav>
+<main>
+
+<section class="s" id="covers">
+  <div class="num">01</div><h2 class="rv">One metric, read through public evidence only.</h2>
+  <p class="intro rv">This log backs the 10-slide deck. Every number in it can be traced to a public source, and every AI step was checked by a person.</p>
+  <div class="defn rv">
+    <q>Share of customers whose anchor booking is followed by another completed booking, in any category, within 90 days.</q>
+    <div class="chips"><span class="chip">Anchor = first completed core-category booking in the month</span><span class="chip">Any category counts</span><span class="chip x">InstaHelp excluded</span><span class="chip x">Redos, warranty claims and refunds don't count</span></div>
+  </div>
+  <div class="links2 rv"><a href="engine.html">Open the discovery engine →</a><a href="homeloop.html">Open the MVP, HomeLoop →</a></div>
+</section>
+
+<section class="s" id="sources">
+  <div class="num">02</div><h2 class="rv">What the engine read, and how much.</h2>
+  <p class="intro rv">Public pages only. No logged-in Urban Company pages, no app traffic, and no scraping of Urban Company.</p>
+  <div class="funnel rv" id="funnel">
+    <div class="fn"><b data-count="1740" data-sep="1">0</b><span>reviews tagged by stage-1 rules</span><div class="bar"><i data-w="100"></i></div></div>
+    <div class="fn"><b data-count="222">0</b><span>picked for stage-2 AI coding</span><div class="bar"><i data-w="12.8"></i></div></div>
+    <div class="fn"><b data-count="20">0</b><span>hand-labelled as the golden set</span><div class="bar"><i data-w="1.2"></i></div></div>
+  </div>
+  <div class="srcs stag" id="srcs"></div>
+</section>
+
+<section class="s" id="how">
+  <div class="num">03</div><h2 class="rv">Five stages, each one checkable.</h2>
+  <p class="intro rv">Rules do the counting, so it's the same every run. AI does the reading, where judgement is needed. People check both.</p>
+  <div class="steps" id="steps"><div class="rail"><i id="rail"></i></div></div>
+</section>
+
+<section class="s" id="outputs">
+  <div class="num">04</div><h2 class="rv">What it found.</h2>
+  <p class="intro rv">Complaints are loud but operational. The repeat gap is quieter: what happens to the next need.</p>
+  <div class="out2">
+    <div class="panel rv">
+      <h3>Reviews over-sample anger</h3><p class="sub">Share of the 1,740 text reviews that are 1-star, against the store average</p>
+      <div class="big1"><b data-count="68" data-suf="%">0</b><span>of text reviews are 1-star, yet the app averages 4.8 from about 21.5 lakh ratings.</span></div>
+      <p class="sub" style="margin:0">So complaint volume is never read as reach. Themes are reported by star rating.</p>
+    </div>
+    <div class="panel rv">
+      <h3>Did they come back? (n = 222)</h3><p class="sub">Stage-2 AI coding of the repeat signal</p>
+      <div class="split" id="split"></div>
+      <div class="legend"><span><i style="background:#7a776c"></i>Unclear 57%</span><span><i style="background:#2b5ea7"></i>Returning 30%</span><span><i style="background:#c2410c"></i>One-and-done 9.5%</span><span><i style="background:#f07c22"></i>Went local 3.6%</span></div>
+    </div>
+    <div class="panel rv">
+      <h3>What reviews talk about</h3><p class="sub">Stage-1 themes, share of 1,740 reviews. <span style="color:var(--terra)">■</span> outside the brief's constraints · <span style="color:var(--sky)">■</span> customer-side repeat signal</p>
+      <div id="themes"></div>
+    </div>
+    <div class="panel rv">
+      <h3>Ranked opportunities</h3><p class="sub">Reach × metric link × solvable within constraints × evidence (1–5 each)</p>
+      <div id="opps"></div>
+    </div>
+  </div>
+  <div class="callout rv">All <b>8 of 8</b> customers who said they switched to a local provider gave the same reason: small jobs and spare parts cost less locally. Among 66 regular users, <b>10 (15%)</b> complained mainly about losing the professional they trusted.</div>
+</section>
+
+<section class="s" id="golden">
+  <div class="num">05</div><h2 class="rv">The golden set: 20 reviews, labelled by hand, blind.</h2>
+  <p class="intro rv">20 items were drawn from the 222 coded reviews to cover every repeat signal, star ratings 1–5, and core and adjacent categories. A person labelled each one with the engine's answer hidden, then we compared.</p>
+  <div class="gauges" id="gauges"></div>
+  <div class="filters rv" role="group" aria-label="Filter the golden set"><button type="button" data-f="all" aria-pressed="true">All 20</button><button type="button" data-f="ok" aria-pressed="false">Agreed (15)</button><button type="button" data-f="no" aria-pressed="false">Disagreed (5)</button></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="patterns rv">
+    <div class="pat"><b>Root driver · 17/20</b><p>The AI leaned toward the drivers the project expected. It said "local is cheaper" when the real reason was the fee (#4) or a failed job (#15), and "same pro" when the complaint was the cost of rebooking (#12). Hand labels caught it, so drivers are never reported from AI codes alone.</p></div>
+    <div class="pat"><b>Journey stage · 18/20</b><p>Two reviews were filed under "General" that were really about price (#8) and about which jobs UC is good for (#18).</p></div>
+    <div class="pat"><b>Repeat signal · 20/20</b><p>No disagreements, but only 1 of the 20 items is "Unclear", against 57% of all 222 coded reviews. The hardest cases are under-tested here.</p></div>
+  </div>
+  <p class="note rv"><b>Item 13 (GP0801)</b> is an InstaHelp review, which the metric excludes. It was kept only to test labelling and is left out of every finding.</p>
+</section>
+
+<section class="s" id="fixes">
+  <div class="num">06</div><h2 class="rv">Five places we rejected or corrected the AI.</h2>
+  <p class="intro rv">Each one changed how a number in the deck is calculated.</p>
+  <div class="fixes stag" id="fixlist"></div>
+</section>
+
+<section class="s" id="interviews">
+  <div class="num">07</div><h2 class="rv">Then we checked the engine against six customers.</h2>
+  <p class="intro rv">Six story-based interviews in six metro cities: three people who booked again within 90 days and three who didn't. Between them they had about 36 new home needs since their last booking; about 3 went to Urban Company.</p>
+  <div class="hyp stag">
+    <div class="hy"><i>H1</i><p>Nothing prompts the next need<span>No useful prompt for anyone, but people did notice their needs. The gap is who they call.</span></p><span class="vd p">Partly</span></div>
+    <div class="hy"><i>H2</i><p>Small jobs go to the local person<span>6 of 6: faster, no visiting fee, already knows the house.</span></p><span class="vd v">Validated</span></div>
+    <div class="hy"><i>H3</i><p>They want the same pro, and take the number<span>2 of 6, both non-returners; the professional offered his number.</span></p><span class="vd v">Validated</span></div>
+    <div class="hy"><i>H4</i><p>Returners had a natural trigger<span>3 of 3: guests, a festival, a job no local person could do.</span></p><span class="vd v">Validated</span></div>
+  </div>
+</section>
+
+<section class="s" id="limits">
+  <div class="num">08</div><h2 class="rv">What this evidence can't tell you.</h2>
+  <div class="limits stag">
+    <div class="lim"><b>Silent leavers</b>Public reviews say little about people who quietly stopped booking. The top opportunity rests partly on missing evidence plus analyst data.</div>
+    <div class="lim"><b>No city or channel field</b>Public reviews don't say where the customer lives or how they found Urban Company.</div>
+    <div class="lim"><b>A channel check, not a census</b>The "4 of 10 pairs dealt directly" figure comes from one broker's channel check.</div>
+    <div class="lim"><b>Sources we couldn't read</b>Reddit, the App Store and MouthShut were not reachable from the build environment.</div>
+  </div>
+  <div class="endcta rv"><h3>See the engine run on your own text.</h3><div><a class="btn mustard" href="engine.html">Open the discovery engine</a><a class="ghostl" href="homeloop.html">Try HomeLoop →</a></div></div>
+</section>
+</main>
+</div>
+<footer class="foot"><span>HomeLoop · a product discovery project, December 2026</span><span>Independent project · not affiliated with Urban Company</span></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// sources
+const SRC=[
+ ['full','Google Play reviews','1,740 reviews','Public review dialog, two sort orders (Most relevant, Newest), de-duplicated. Mostly Jun–Dec 2026.','Stage-1 tagging of all; AI coding of 222'],
+ ['full','Google Play rating summary','4.8 ★ · 21.5 lakh','Public app page.','Correcting the negativity bias'],
+ ['full','consumercomplaints.in','1,562 complaints','Public page; 570 resolved; latest page read.','Confirming complaint themes, not reach'],
+ ['part','Trustpilot','~10 snippets','Search-result snippets only. The bot check blocked direct reading, and we did not get around it.','Qualitative only'],
+ ['full','UC shareholder letters and earnings calls','5 documents','Q3 FY26, Q4 FY26, Q2 FY27 letters; two call transcripts (NSE).','Repeat share of NTV, users, cohort retention'],
+ ['full','JM Financial coverage (Feb 2026)','1 report','Public PDF.','Channel check (4 of 10 pairs), app opens 8–10×/yr, repeat share 84.2%'],
+ ['full','UC Engineering blog','1 article','"Enabling platform stickiness through rebooking".','~half of near-term rebooking slots unavailable'],
+ ['none','Reddit, App Store, MouthShut','0','Blocked, fetch failed, or disallowed by robots.txt.','The live engine accepts pasted text from these']];
+const BL={full:'Read',part:'Partial',none:'Not reachable'};
+$('#srcs').innerHTML=SRC.map(s=>`<article class="src"><div class="top"><h4>${esc(s[1])}</h4><span class="badge ${s[0]}">${BL[s[0]]}</span></div><div class="vol">${esc(s[2])}</div><p>${esc(s[3])}</p><p><b>Used for:</b> ${esc(s[4])}</p></article>`).join('');
+// steps
+const ST=[['Collect','Public text only: Play Store reviews, complaint forums, filings, broker research, UC\'s engineering blog.','Public sources only'],
+ ['Tag at scale (rules)','A deterministic tagger gives every item 0–15 themes (support, no-show, price, offline switch, same professional, routine…) and 0–9 categories. Same result every run; same code as the live engine.','Auditable · 1,740 items'],
+ ['Code with AI (Claude)','A targeted sample of 222: every review with a repeat signal (177) plus every 4–5 star review over 70 characters (45). Each gets a journey stage, a root driver and a repeat signal.','Checked against 20 hand labels'],
+ ['Correct for bias','Complaint volume is never read as reach. Silent non-returners are covered with filings and channel-check data.','Two biases handled'],
+ ['Score','Each opportunity: reach × metric link × solvable within the brief\'s constraints × evidence strength, 1–5 each.','Next-need gap ranks first: 375']];
+$('#steps').insertAdjacentHTML('beforeend',ST.map((s,i)=>`<div class="step"><div class="dot">${i+1}</div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><span class="tagline">${esc(s[2])}</span></div></div>`).join(''));
+// outputs
+const TH=[['Support & resolution',26.3,'r'],['Refunds & fees',14.5,'r'],['Price',13.7,'r'],['No-shows & reschedules',12.7,'r'],['Professional quality',10.7,'r'],['Went to a local provider',2.0,'b'],['Wants the same professional',1.2,'b'],['Routine or reminder',0.7,'b']];
+$('#themes').innerHTML=TH.map(t=>`<div class="hb"><span>${t[0]}</span><i class="${t[2]}" data-w="${(t[1]/26.3*100).toFixed(1)}"></i><span data-count="${t[1]}" data-dec="1" data-suf="%">0</span></div>`).join('');
+const OP=[['Next need is invisible',375,'m'],['Small jobs go local',320,'b'],['Losing the trusted pro',120,''],['No-shows, support, price',100,'r']];
+$('#opps').innerHTML=OP.map(t=>`<div class="hb"><span>${t[0]}</span><i class="${t[2]}" data-w="${(t[1]/375*100).toFixed(1)}"></i><span data-count="${t[1]}">0</span></div>`).join('')+'<p class="sub" style="margin:10px 0 0">Operational themes score 60–100 because the brief rules out fixing them.</p>';
+const SP=[['Unclear',57,'#7a776c'],['Returning',30,'#2b5ea7'],['One-and-done',9.5,'#c2410c'],['Local',3.6,'#f07c22']];
+$('#split').innerHTML=SP.map(s=>`<div data-w="${s[1]}" style="background:${s[2]}" title="${s[0]} ${s[1]}%">${s[1]>=9?s[1]+'%':''}</div>`).join('');
+// gauges
+const G=[['Repeat signal',20,'returned / one-and-done / went local / unclear'],['Journey stage',18,'booking, service, price, after-service, next need, general'],['Root driver',17,'the main reason, in the customer\'s words']];
+const C=2*Math.PI*48;
+$('#gauges').innerHTML=G.map(g=>`<div class="gauge rv"><svg viewBox="0 0 110 110" aria-hidden="true"><circle class="bg" cx="55" cy="55" r="48"/><circle class="fg" cx="55" cy="55" r="48" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" data-off="${(C*(1-g[1]/20)).toFixed(1)}"/></svg><div class="lbl"><div class="score"><span data-count="${g[1]}">0</span><small>/20</small></div><h4>${g[0]}</h4><p>${g[2]}</p></div></div>`).join('');
+// golden tiles
+const GS=[['GP0013',1,"can't rebook the salon professional I like; every time a new one",'Next need/Same pro/Returned','Next need/Same pro/Returned'],
+['GP0202',1,'paid ~7000 for AC repair and gas, still not fine; better to reach local providers','Service/Local cheaper/Went local','Service/Local cheaper/Went local'],
+['GP0387',1,'inflated prices for replacement parts; hire a local technician instead','Price/Local cheaper/Went local','Price/Local cheaper/Went local'],
+['GP0500',1,'switch board installation cost 650; rely on local technician','Price/Local cheaper/Went local','Price/Price & fees/Went local'],
+['GP0173',1,"some helpers excellent, others slow; I'd love to retain the good ones",'Next need/Same pro/Returned','Next need/Same pro/Returned'],
+['GP0210',1,'regular customer for years, now bookings cancelled last minute','Booking/Availability/Returned','Booking/Availability/Returned'],
+['GP0238',1,"installed, no value, deleted; WhatsApp offer, reinstalled, coupon didn't apply",'General/Price & fees/One-and-done','General/Price & fees/One-and-done'],
+['GP0336',5,'a little higher than local, but trained staff and support make up for it','General/Positive/Returned','Price/Positive/Returned'],
+['GP0448',4,'more costly than a local technician; buy replacement parts yourself','Price/Local cheaper/Returned','Price/Local cheaper/Returned'],
+['GP0525',5,"using UC on and off; every time I need it, it's there",'General/Positive/Returned','General/Positive/Returned'],
+['GP0689',5,'used to rely on local providers; after the first UC service, very satisfied','General/Positive/Returned','General/Positive/Returned'],
+['GP0707',3,'rebooking a partner I rated 5 stars costs more','Next need/Same pro/Returned','Next need/Price & fees/Returned'],
+['GP0801',5,'InstaHelp keeps me stress-free when my regular maid is off','General/Positive/Returned','General/Positive/Returned'],
+['GP1075',1,'₹50 cancellation fee; I stopped using UC and explored others','Price/Price & fees/One-and-done','Price/Price & fees/One-and-done'],
+['GN0046',1,'one AC still not working after service; the other was done at a local shop','Service/Local cheaper/Went local','Service/Service failure/Went local'],
+['GN0271',1,'charging me more because I use it more; will switch apps','Price/Price & fees/One-and-done','Price/Price & fees/One-and-done'],
+['GN0303',1,'loyal for two years; repairs last just until the 30-day warranty ends','After-service/Service failure/One-and-done','After-service/Service failure/One-and-done'],
+['GN0322',1,'good for bathroom cleaning only; for repairs, contact the brand directly','General/Local cheaper/Went local','Service/Local cheaper/Went local'],
+['GP0259',5,"the plumber was truly professional; I'd prefer him for future plumbing work",'Next need/Same pro/Returned','Next need/Same pro/Returned'],
+['GP0029',1,'never available, slots always full, a week with no slots','Booking/Availability/Unclear','Booking/Availability/Unclear']];
+$('#tiles').innerHTML=GS.map((g,i)=>{const e=g[3].split('/'),h=g[4].split('/');const diff=e.map((x,k)=>x!==h[k]);const ok=!diff.some(Boolean);const what=['stage','driver','repeat'].filter((x,k)=>diff[k]).join(', ');
+ return `<article class="tile${ok?'':' dis'}" data-ok="${ok?'ok':'no'}"><div class="tt"><span>#${i+1} · ${g[0]}</span><span class="stars" aria-label="${g[1]} star">${'★'.repeat(g[1])}<span style="color:#d8d0c2">${'★'.repeat(5-g[1])}</span></span></div><blockquote>“${esc(g[2])}”</blockquote><div class="cmp"><span class="h"></span><span class="h">Stage</span><span class="h">Driver</span><span class="h">Repeat</span><span class="h">AI</span>${e.map((x,k)=>`<span class="v${diff[k]?' x':''}">${esc(x)}</span>`).join('')}<span class="h">Human</span>${h.map((x,k)=>`<span class="v${diff[k]?' x':''}">${esc(x)}</span>`).join('')}</div><div class="verdict ${ok?'ok':'no'}">${ok?'✓ Agreed on all three':'✗ Disagreed on '+what}</div></article>`;}).join('');
+$$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.tile').forEach(t=>t.classList.toggle('hide',f!=='all'&&t.dataset.ok!==f));});
+// fixes
+const FX=[['"Positive experience" rejected as a sentiment measure','The stage-1 rule fired on polite words inside complaints ("Thank you. Bye." while uninstalling): 58 one-star reviews tagged positive.','Sentiment now comes from the star rating only.'],
+['No forced repeat labels','A 1-star review doesn\'t prove the person never booked again; several 1-star authors say they have used UC for years.','127 of 222 (57%) are coded "unclear", and reach comes from filings, not reviews.'],
+['InstaHelp leakage removed','The cleaning rule matched "maid", which is mostly InstaHelp vocabulary, and InstaHelp is excluded from the metric.','266 InstaHelp items are shown separately and never used as anchor-category evidence.'],
+['Sort-order bias checked, not assumed away','"Most relevant" was 69.5% one-star; "Newest" was 66%. The skew belongs to text reviews themselves.','Themes are reported by star, with the 4.8 store average as the baseline.'],
+['Stage 1 can\'t see absence','"I only open the app when something breaks" gets no stage-1 theme at all.','The next-need hypothesis went to stage-2 coding and then to interviews, which supported it in part.']];
+$('#fixlist').innerHTML=FX.map((f,i)=>`<article class="fix"><div class="n">${i+1}</div><div class="was"><span class="lab">What the AI did</span><h4>${esc(f[0])}</h4><p>${esc(f[1])}</p></div><div class="now"><span class="lab">What we changed</span><p>${esc(f[2])}</p></div></article>`).join('');
+
+// ---------- motion ----------
+const fmt=(v,dec,sep)=>{let s=v.toFixed(dec);if(sep)s=Number(s).toLocaleString('en-IN');return s;};
+function count(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',sep=el.dataset.sep;if(RM){el.textContent=fmt(to,dec,sep)+suf;return;}const t0=performance.now(),d=1300;const step=t=>{const k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(v,dec,sep)+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+function play(root){root.classList.add('shown');
+ root.querySelectorAll('[data-count]').forEach((el,i)=>{if(!el.dataset.done){el.dataset.done=1;setTimeout(()=>count(el),i*60);}});
+ root.querySelectorAll('[data-w]').forEach((el,i)=>setTimeout(()=>{el.style.width=el.dataset.w+'%';},RM?0:120+i*80));
+ root.querySelectorAll('[data-off]').forEach((el,i)=>setTimeout(()=>{el.style.strokeDashoffset=el.dataset.off;},RM?0:150+i*120));}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target);}}),{threshold:.18});
+$$('.rv,.stag,.panel,.funnel,.gauge,.stats').forEach(el=>io.observe(el));
+// timeline rail + steps light up
+function onScroll(){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);$('#prog').style.width=(p*100).toFixed(2)+'%';
+ const st=$('#steps').getBoundingClientRect();const mid=innerHeight*.6;const k=Math.max(0,Math.min(1,(mid-st.top)/st.height));$('#rail').style.height=(k*100)+'%';
+ $$('.step').forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('lit',r.top+24<mid);});
+ let cur=null;$$('section.s').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s.id;});$$('.toc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

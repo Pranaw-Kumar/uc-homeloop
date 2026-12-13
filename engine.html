@@ -124,5 +124,63 @@ $('#run').onclick=async()=>{const items=$('#in').value.split('\n').map(s=>s.trim
  $('#st').textContent='AI coding…';try{const r=await sample(PROMPT+'\n\n'+items.map((t,i)=>`${i+1}. ${t}`).join('\n'),{modelTier:'default'});const m=r.text.match(/\[[\s\S]*\]/);const arr=JSON.parse(m?m[0]:r.text);const rc={};arr.forEach(a=>{rc[a.repeat]=(rc[a.repeat]||0)+1;const el=document.getElementById('c'+(a.i-1));if(el)el.textContent=`AI: ${a.stage} · ${a.repeat} · ${a.driver}${a.customer_side_fixable?' · fixable from customer side':''}`;});$('#t2').innerHTML=bar(Object.entries(rc).map(([k,v])=>[k.replace(/_/g,' '),v,k==='went_local'||k==='returned'?'b':'']),arr.length);$('#st').textContent='';}catch(e){$('#st').textContent='AI coding failed this time. Stage 1 results stand.';}};
 }
 </script>
+<style>
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mustard);z-index:70}
+.subnav{position:sticky;top:0;z-index:60;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.subnav .in{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;font-size:14px;font-weight:500;color:var(--ink2);text-decoration:none;padding:13px 12px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.subnav a.on{color:var(--ink);border-bottom-color:var(--mustard)}
+section.band{scroll-margin-top:52px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.bars .bar i{transform:scaleX(0);transform-origin:left center;transition:transform 1.15s cubic-bezier(.2,.8,.2,1)}
+.bars.on .bar i{transform:scaleX(1)}
+.bars .bar span:first-child{transition:opacity .5s}.bars:not(.on) .bar span:first-child{opacity:.35}
+.pipe{position:relative}
+.pipe div{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pipe.on div{opacity:1;transform:none}
+.pipe div:hover{box-shadow:4px 5px 0 var(--forest)}
+.pipe div b{position:relative}
+.kpis div{transition:transform .3s,box-shadow .3s}.kpis div:hover{transform:translateY(-3px);box-shadow:4px 5px 0 var(--forest)}
+#ot tbody tr{opacity:0;transform:translateX(-18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+#ot.on tbody tr{opacity:1;transform:none}
+.pb{display:block;height:6px;background:var(--paper2);border-radius:3px;margin-top:6px;overflow:hidden;min-width:70px}
+.pb i{display:block;height:100%;width:0;background:var(--forest);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+tr.top .pb i{background:var(--mustard)}
+.bias .card{transition:transform .3s,box-shadow .3s}.bias .card:hover{transform:translateY(-4px);box-shadow:4px 6px 0 var(--forest)!important}
+@media (prefers-reduced-motion:reduce){.rv,.pipe div,#ot tbody tr{opacity:1!important;transform:none!important}.bars .bar i{transform:none!important}}
+</style>
+<div class="progress" id="prog"></div>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$=s=>[...document.querySelectorAll(s)];
+// sticky section nav
+const hdrNav=document.querySelector('header .nav');
+if(hdrNav){const sn=document.createElement('nav');sn.className='subnav';sn.setAttribute('aria-label','Sections');sn.innerHTML='<div class="in">'+hdrNav.innerHTML+'</div>';document.querySelector('header.band').after(sn);hdrNav.remove();}
+// count-up helper
+function countTo(el,to,dec,suf,sep){if(RM){el.textContent=(sep?Number(to.toFixed(dec)).toLocaleString('en-IN'):to.toFixed(dec))+suf;return;}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-k,3));el.textContent=(sep?Math.round(v).toLocaleString('en-IN'):v.toFixed(dec))+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+// bars: stagger + percentage count-up
+function playBars(b){b.querySelectorAll('.bar').forEach((r,i)=>{const bar=r.querySelector('i');if(bar)bar.style.transitionDelay=(RM?0:i*70)+'ms';const lab=r.querySelector('span:last-child');const m=lab&&lab.textContent.match(/([\d.]+)%/);if(m){setTimeout(()=>countTo(lab,parseFloat(m[1]),1,'%'),RM?0:i*70);}});requestAnimationFrame(()=>b.classList.add('on'));}
+// priority bars in the table
+const ot=document.getElementById('ot');
+if(ot){const rows=[...ot.querySelectorAll('tbody tr')];const vals=rows.map(r=>+r.lastElementChild.textContent);const mx=Math.max(...vals);rows.forEach((r,i)=>{r.style.transitionDelay=(i*90)+'ms';r.lastElementChild.insertAdjacentHTML('beforeend',`<span class="pb"><i data-w="${(vals[i]/mx*100).toFixed(1)}"></i></span>`);});}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+ if(t.classList.contains('bars')){playBars(t);return;}
+ if(t.classList.contains('pipe')){t.querySelectorAll('div').forEach((d,i)=>d.style.transitionDelay=(RM?0:i*110)+'ms');t.classList.add('on');return;}
+ if(t.classList.contains('kpis')){t.querySelectorAll('b').forEach(b=>{const m=b.textContent.replace(/,/g,'').match(/([\d.]+)(%?)/);if(m)countTo(b,parseFloat(m[1]),m[1].includes('.')?1:0,m[2],!m[1].includes('.')&&parseFloat(m[1])>999);});return;}
+ if(t.id==='ot'){t.classList.add('on');t.querySelectorAll('.pb i').forEach((x,i)=>setTimeout(()=>x.style.width=x.dataset.w+'%',RM?0:300+i*90));return;}
+ t.classList.add('in');}),{threshold:.2});
+$$('.bars').forEach(b=>io.observe(b));
+['.pipe','.kpis','#ot'].forEach(s=>{const el=document.querySelector(s);if(el)io.observe(el);});
+$$('section.band h2, section.band .card, .bias .card, section.band>.wrap>p').forEach(el=>{if(el.closest('#try'))return;el.classList.add('rv');io.observe(el);});
+// re-animate live bars after "Analyse"
+const run=document.getElementById('run');if(run)run.addEventListener('click',()=>setTimeout(()=>['t1','t2'].forEach(id=>{const b=document.getElementById(id);if(b&&b.classList.contains('bars')){b.classList.remove('on');playBars(b);}}),50));
+// progress + scrollspy
+const links=$$('.subnav a');
+function onScroll(){const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100).toFixed(2)+'%';let cur=null;links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=a;});links.forEach(a=>a.classList.toggle('on',a===cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
 <footer class="foot"><span>HomeLoop · a product discovery project, December 2026</span><span>Independent project · not affiliated with Urban Company</span></footer></body>
 </html>

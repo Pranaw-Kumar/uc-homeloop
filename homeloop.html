@@ -73,6 +73,54 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
 .m{padding:10px 13px;border-radius:3px;max-width:85%;white-space:pre-wrap;font-size:14.5px}.m.u{justify-self:end;background:var(--mustard);color:var(--forest2)}.m.a{background:#22335c;color:var(--cream)}
 #cf{display:flex;gap:8px}#cf input{flex:1;background:#fffdf8;border:0}#cf button{height:42px;padding:0 18px;border:0;border-radius:3px;background:var(--mustard);color:var(--forest2);font:600 15px var(--sans);cursor:pointer}
 #mode{font-size:12px;color:#9aa6c2;margin:10px 0 0}
+
+/* ---- home map ---- */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin:8px 0 28px}
+.mapcol{position:sticky;top:14px;background:#fffdf8;border:1px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--forest);padding:18px 18px 14px}
+.maphead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.maphead p{margin:0;font-size:13px;color:var(--ink2)}
+.mtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.mtabs button{height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--ink);background:#fffdf8;font:600 13px var(--sans);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.mtabs button em{font-style:normal;font-size:11.5px;background:var(--paper2);border-radius:99px;padding:0 7px;line-height:18px}
+.mtabs button[aria-pressed=true]{background:var(--ink);color:var(--cream)}.mtabs button[aria-pressed=true] em{background:var(--mustard);color:var(--forest2)}
+#house{width:100%;height:auto;display:block}
+#house .room{fill:transparent;transition:fill .5s}
+#house .room.lit{fill:rgba(240,124,34,.09)}
+#house .rl{font:600 12px var(--sans);fill:#7a776c;letter-spacing:.06em;text-transform:uppercase}
+#house .ap{transition:opacity .5s,filter .5s}
+#house .ap.off{opacity:.22;filter:grayscale(1)}
+#house .ap.lit{opacity:1}
+#house .ap.sel *{stroke:var(--mustard)!important}
+.spot{cursor:pointer;outline:none}
+.spot .pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.spot .halo{transform-box:fill-box;transform-origin:center;opacity:.25}
+.spot.st-now .halo,.spot.st-book .halo{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.6);opacity:0}}
+.spot .ring{fill:#fffdf8;stroke:var(--ink);stroke-width:2}
+.spot.sel .ring{stroke:var(--mustard);stroke-width:4}
+.spot:focus-visible .ring{stroke:var(--mustard);stroke-width:4}
+.spot.dim{opacity:.18;pointer-events:none}
+.spot .bt{font:700 10px var(--sans);fill:#fffdf8}
+.spotcard{border-top:1px solid var(--rule);margin-top:6px;padding-top:12px;min-height:92px}
+.spotcard h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.spotcard .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:8px 0;border-top:1px dashed var(--rule);font-size:13.5px}
+.spotcard .row:first-of-type{border-top:0}
+.spotcard .row b{font-size:14px}
+.spotcard .row .w{grid-column:2;color:var(--ink2)}
+.spotcard .row button{grid-column:2;justify-self:start;background:none;border:0;padding:0;color:var(--sky);font:600 13px var(--sans);cursor:pointer;text-decoration:underline}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;align-self:start}
+.pill.now{background:#fde2dc;color:#9b1c1c}.pill.book{background:#fde9dc;color:#9a3412}.pill.diy{background:#e4ecf6;color:#1e4687}.pill.watch{background:#eceef2;color:#4a5568}.pill.no{background:var(--paper2);color:var(--mute)}
+.mlegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-top:10px}
+.mlegend svg{vertical-align:-3px;margin-right:4px}
+.briefcol .briefs{grid-template-columns:1fr;margin-top:12px}
+.brief,.job{transition:box-shadow .3s,transform .3s,border-color .3s}
+.brief.hl,.job.hl{box-shadow:0 0 0 3px var(--mustard),4px 4px 0 var(--forest);transform:translateY(-2px)}
+.job{cursor:pointer}
+.brief .goto{background:none;border:0;padding:0;margin-top:10px;color:var(--sky);font:600 13px var(--sans);cursor:pointer;text-decoration:underline}
+@media(max-width:1100px){.mapwrap{grid-template-columns:1fr}.mapcol{position:static}}
+@media (prefers-reduced-motion:reduce){.spot .pop,.spot .halo{animation:none!important}}
+
 @media(max-width:980px){.app{grid-template-columns:1fr}.side{position:static;max-height:none}.acts{position:static}.board{grid-template-columns:repeat(5,minmax(240px,82vw))}}
 </style>
 </head>
@@ -97,8 +145,42 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
     <div class="ph"><div><h2 id="otitle">Your next 90 days</h2><p id="osub"></p></div><div class="sum" id="sum"></div></div>
     <div class="board" id="board"></div>
     <div class="tools"><button type="button" id="copy">Copy plan</button><button type="button" id="ics" hidden>Download reminders (.ics)</button><span id="cmsg" style="font-size:13px;color:var(--ink2)" role="status"></span></div>
-    <h3 class="sh">Booking briefs</h3><p style="margin:0;color:var(--ink2);font-size:14px">For anything marked "Book a pro", with whoever you trust. HomeLoop never books for you.</p>
-    <div class="briefs" id="briefs"></div>
+    <div class="mapwrap">
+    <div class="mapcol" id="mapcol"><div class="maphead"><h3 class="sh" style="margin:0">Your home, mapped</h3><p>Pick a month, then tap a spot.</p></div>
+      <div class="mtabs" id="mtabs" role="group" aria-label="Show jobs for"></div>
+      <svg id="house" viewBox="0 0 640 500" role="img" aria-labelledby="htitle"><title id="htitle">Your home, with each job in your plan marked where it happens</title>
+ <defs><linearGradient id="hw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7f4ee"/><stop offset="1" stop-color="#ece6db"/></linearGradient></defs>
+ <path d="M40 486V180L320 40l280 140v306z" fill="url(#hw)"/>
+ <g class="ap" data-ap="roof"><path d="M22 192 320 28l298 164" fill="none" stroke="#f07c22" stroke-width="9" stroke-linecap="round"/></g>
+ <path d="M40 180 320 40l280 140" fill="none" stroke="#0b1530" stroke-width="3"/>
+ <rect class="room" data-room="bed" x="40" y="180" width="280" height="150"/><rect class="room" data-room="kit" x="320" y="180" width="280" height="150"/>
+ <rect class="room" data-room="bath" x="40" y="330" width="280" height="156"/><rect class="room" data-room="liv" x="320" y="330" width="280" height="156"/>
+ <g stroke="#0b1530" stroke-width="3" fill="none"><path d="M40 180h560M40 330h560M320 180v306M40 486h560M40 180v306M600 180v306"/></g>
+ <text class="rl" x="54" y="200">Bedroom</text><text class="rl" x="334" y="200">Kitchen</text><text class="rl" x="54" y="350">Bathroom</text><text class="rl" x="334" y="350">Living</text>
+ <g class="ap" data-ap="ac"><rect x="72" y="214" width="118" height="30" rx="6" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><path d="M84 236h94" stroke="#0b1530" stroke-width="2"/></g>
+ <g class="ap" data-ap="fan"><path d="M228 182v12M196 198h64" stroke="#0b1530" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="228" cy="199" rx="7" ry="4" fill="#0b1530"/></g>
+ <g class="ap" data-ap="switch"><rect x="98" y="262" width="26" height="30" rx="3" fill="#fff" stroke="#0b1530" stroke-width="2"/><rect x="104" y="268" width="6" height="8" fill="#0b1530"/><rect x="113" y="268" width="6" height="8" fill="#0b1530"/></g>
+ <g class="ap" data-ap="wardrobe"><rect x="250" y="226" width="54" height="100" rx="2" fill="#e3d6c0" stroke="#0b1530" stroke-width="2.5"/><path d="M277 226v100M271 270v10M283 270v10" stroke="#0b1530" stroke-width="2"/></g>
+ <rect x="60" y="298" width="150" height="30" rx="4" fill="#d9cfbd"/><rect x="60" y="286" width="40" height="18" rx="4" fill="#fff" stroke="#0b1530" stroke-width="2"/>
+ <g class="ap" data-ap="chimney"><path d="M440 182h76l-12 40h-52z" fill="#fff" stroke="#0b1530" stroke-width="2.5"/></g>
+ <g class="ap" data-ap="ro"><rect x="350" y="222" width="30" height="50" rx="5" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><circle cx="365" cy="238" r="5" fill="#2b5ea7"/><path d="M365 272v8" stroke="#0b1530" stroke-width="2.5"/></g>
+ <g class="ap" data-ap="fridge"><rect x="546" y="214" width="42" height="112" rx="5" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><path d="M546 252h42M552 228v14M552 262v20" stroke="#0b1530" stroke-width="2"/></g>
+ <g class="ap" data-ap="counter"><rect x="336" y="290" width="204" height="36" fill="#d9cfbd"/><rect x="452" y="281" width="56" height="9" rx="2" fill="#0b1530"/><path d="M372 290v-10h18" fill="none" stroke="#0b1530" stroke-width="2.5"/></g>
+ <g class="ap" data-ap="roach"><ellipse cx="520" cy="318" rx="7" ry="4" fill="#6b3a1f"/><path d="M514 315l-5-3M514 321l-5 3M526 315l5-3M526 321l5 3" stroke="#6b3a1f" stroke-width="1.5"/></g>
+ <g class="ap" data-ap="geyser"><rect x="66" y="356" width="46" height="66" rx="12" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><circle cx="89" cy="380" r="5" fill="#c2410c"/></g>
+ <g class="ap" data-ap="shower"><path d="M138 352v18h22" fill="none" stroke="#0b1530" stroke-width="2.5"/><path d="M152 374l-6 14M160 374v14M168 374l6 14" stroke="#2b5ea7" stroke-width="2" stroke-linecap="round"/></g>
+ <g class="ap" data-ap="sink"><path d="M170 404h54l-6 18h-42z" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><path d="M197 404v-14h10" fill="none" stroke="#0b1530" stroke-width="2.5" stroke-linecap="round"/><circle cx="207" cy="396" r="2.5" fill="#2b5ea7"/></g>
+ <g class="ap" data-ap="wm"><rect x="244" y="396" width="58" height="72" rx="4" fill="#fff" stroke="#0b1530" stroke-width="2.5"/><circle cx="273" cy="438" r="18" fill="none" stroke="#0b1530" stroke-width="2.5"/><path d="M252 406h18" stroke="#0b1530" stroke-width="2"/></g>
+ <g class="ap" data-ap="window"><rect x="530" y="352" width="54" height="54" fill="#e4ecf6" stroke="#0b1530" stroke-width="2.5"/><path d="M557 352v54M530 379h54" stroke="#0b1530" stroke-width="2"/><path d="M584 412c-8 4-6 12-14 14" fill="none" stroke="#7a6a50" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>
+ <g class="ap" data-ap="sofa"><rect x="370" y="430" width="160" height="40" rx="10" fill="#c2410c"/><rect x="360" y="416" width="24" height="56" rx="8" fill="#9a3412"/><rect x="516" y="416" width="24" height="56" rx="8" fill="#9a3412"/></g>
+ <g id="spots"></g>
+</svg>
+      <div class="spotcard" id="spotcard" aria-live="polite"></div>
+      <div class="mlegend" aria-hidden="true"><span><svg width="14" height="14"><path d="M7 1l6 12H1z" fill="#9b1c1c"/></svg>Safety today</span><span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#c2410c"/></svg>Book a pro</span><span><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" fill="#2b5ea7"/></svg>Do it yourself</span><span><svg width="14" height="14"><path d="M7 0l7 7-7 7-7-7z" fill="#7a8699"/></svg>Keep an eye</span><span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#7a776c" stroke-width="2" stroke-dasharray="3 2"/></svg>Not needed</span></div>
+    </div>
+    <div class="briefcol"><h3 class="sh">Booking briefs</h3><p style="margin:0;color:var(--ink2);font-size:14px">For anything marked "Book a pro", with whoever you trust. HomeLoop never books for you.</p>
+    <div class="briefs" id="briefs"></div></div>
+    </div>
     <details class="trace"><summary>How the agent decided (tool trace)</summary><ol id="trace"></ol></details>
   </section>
   <section class="chat"><h3>Something just broke?</h3><p class="s">Describe it in your own words. You'll get an honest call: safety first, do it yourself, add it to the next visit, or nothing to worry about.</p>
@@ -176,12 +258,12 @@ function plan(inp){
  // small issues
  const jobs=inp.issues.map(t=>({text:t,...tools.triage_issue({text:t})}));
  const bundles=tools.bundle_jobs({jobs:jobs.filter(j=>j.verdict==='add_to_visit')});
- jobs.filter(j=>j.verdict==='safety_now').forEach(j=>rows.unshift({when:'Today',label:j.text,status:'now',act:'Switch off at the source. Get a professional today.',why:j.why,item:'issue'}));
- jobs.filter(j=>j.verdict==='diy').forEach(j=>rows.push({when:'This week',label:j.text,status:'diy',act:'Try it yourself first',why:j.why,item:'issue'}));
- bundles.forEach(b=>{const T=TRADES[b.trade]||{label:'Handyman',book:'Handyman'};rows.push({when:b.worth_a_visit?'Within 2 weeks':'Add to next visit',date:addM(today,0.5),label:`${T.label}: ${b.jobs.join('; ')}`,status:b.worth_a_visit?'book':'watch',act:b.worth_a_visit?`Book one ${T.book} visit for all ${b.jobs.length}`:`Hold until you have another ${T.label.toLowerCase()} job, or it gets worse`,why:b.worth_a_visit?'One visit covers several small jobs, so it is worth the call-out.':'A single small job alone rarely justifies a visit.',item:'bundle',trade:b.trade,jobs:b.jobs});});
+ jobs.filter(j=>j.verdict==='safety_now').forEach(j=>rows.unshift({when:'Today',label:j.text,status:'now',act:'Switch off at the source. Get a professional today.',why:j.why,item:'issue',trade:j.trade,jobs:[j.text]}));
+ jobs.filter(j=>j.verdict==='diy').forEach(j=>rows.push({when:'This week',label:j.text,status:'diy',act:'Try it yourself first',why:j.why,item:'issue',trade:j.trade,jobs:[j.text]}));
+ bundles.forEach(b=>{const T=TRADES[b.trade]||{label:'Handyman',book:'Handyman'};rows.push({when:b.worth_a_visit?'Within 2 weeks':'Add to next visit',date:addM(today,0.5),label:`${T.label}: ${b.jobs.join('; ')}`,status:b.worth_a_visit?'book':'watch',act:b.worth_a_visit?`Book one ${T.book} visit for ${b.jobs.length===2?'both jobs':'all '+b.jobs.length+' jobs'}`:`Hold until you have another ${T.label.toLowerCase()} job, or it gets worse`,why:b.worth_a_visit?'One visit covers several small jobs, so it is worth the call-out.':'A single small job alone rarely justifies a visit.',item:'bundle',trade:b.trade,jobs:b.jobs});});
  // merge routine checks into an already-worthwhile visit of the same trade
  const visits=rows.filter(r=>r.item==='bundle'&&r.status==='book').map(r=>r.trade);
- rows.forEach(r=>{const k=KB[r.item];if(k&&visits.includes(k.trade)&&r.status!=='no'){r.status='book';r.act=`Add to the ${TRADES[k.trade].label.toLowerCase()} visit above, no separate call-out.`;r.why=`You already need a ${TRADES[k.trade].label.toLowerCase()}, so this check costs no extra call-out.`;r.merged=true;}});
+ rows.forEach(r=>{const k=KB[r.item];if(k&&visits.includes(k.trade)&&r.status!=='no'){r.status='book';r.act=`Add to the ${TRADES[k.trade].label.toLowerCase()} visit above, no separate call-out.`;r.why=`You already need ${/^[aeiou]/i.test(TRADES[k.trade].label)?'an':'a'} ${TRADES[k.trade].label.toLowerCase()}, so this check costs no extra call-out.`;r.merged=true;}});
  const order={now:0,book:1,diy:2,watch:3,no:4};rows.sort((a,b)=>order[a.status]-order[b.status]||(a.date||0)-(b.date||0));
  rows.filter(r=>(r.status==='book'||r.status==='watch')&&!r.merged).forEach(r=>tools.create_reminder({title:(r.status==='book'?'Book: ':'Check: ')+r.label,date:r.date||addM(today,1),notes:r.why}));
  return {rows,risk,jobs};
@@ -198,13 +280,50 @@ function render(p,inp,aiNote){
  const ms=[0,1,2,3].map(i=>addM(today,i));const key=d=>d?MON[d.getMonth()]+' '+d.getFullYear():'';
  const cols=[{id:'soon',t:'Now · '+MON[today.getMonth()],items:[]},...ms.slice(1).map(d=>({id:key(d),t:MON[d.getMonth()]+' ’'+String(d.getFullYear()).slice(2),items:[]})),{id:'later',t:'Whenever / not now',items:[]}];
  const colOf=r=>{if(r.status==='no')return 'later';if(['Today','Now','This week','Within 2 weeks'].includes(r.when)||r.when===key(today))return 'soon';if(r.when==='Add to next visit'||r.when==='Ongoing')return 'later';const k=r.when;const f=cols.find(c=>c.id===k);return f?f.id:(r.date&&r.date<=addM(today,0.5)?'soon':'later');};
- p.rows.forEach(r=>cols.find(c=>c.id===colOf(r)).items.push(r));
- $('#board').innerHTML=cols.map(col=>`<div class="col"><div class="colh"><span>${esc(col.t)}</span><em>${col.items.length}</em></div>${col.items.length?col.items.map(r=>`<article class="job j-${r.status}"><div class="lab">${CHIP[r.status][1]}</div><h4>${esc(r.label)}</h4><p class="act">${esc(r.act)}</p><p class="why">${esc(r.why)}</p>${r.diy&&r.status!=='diy'?`<p class="why"><b>Meanwhile:</b> ${esc(r.diy)}</p>`:''}${(r.status==='book'||r.status==='watch')&&!r.merged?`<a class="cal" href="${gcal(r)}" target="_blank" rel="noopener">+ Add reminder</a>`:''}</article>`).join(''):'<p class="none">Nothing here.</p>'}</div>`).join('');
+ p.rows.forEach((r,ix)=>{r._ix=ix;r._col=colOf(r);cols.find(c=>c.id===r._col).items.push(r);});
+ $('#board').innerHTML=cols.map(col=>`<div class="col"><div class="colh"><span>${esc(col.t)}</span><em>${col.items.length}</em></div>${col.items.length?col.items.map(r=>`<article class="job j-${r.status}" data-ix="${r._ix}" tabindex="0"><div class="lab">${CHIP[r.status][1]}</div><h4>${esc(r.label)}</h4><p class="act">${esc(r.act)}</p><p class="why">${esc(r.why)}</p>${r.diy&&r.status!=='diy'?`<p class="why"><b>Meanwhile:</b> ${esc(r.diy)}</p>`:''}${(r.status==='book'||r.status==='watch')&&!r.merged?`<a class="cal" href="${gcal(r)}" target="_blank" rel="noopener">+ Add reminder</a>`:''}</article>`).join(''):'<p class="none">Nothing here.</p>'}</div>`).join('');
  const bk=p.rows.filter(r=>(r.status==='book'||r.status==='now')&&!r.merged);
- $('#briefs').innerHTML=bk.length?bk.map(r=>{const k=KB[r.item];const T=r.trade?TRADES[r.trade]:null;const ask=k?k.ask:['Can you look at all of these in one visit?','Share the price for each part before you fit it'];return `<div class="brief"><h4>${esc(r.label)}</h4><dl><dt>Search for</dt><dd>${esc(k?k.book:(T?T.book:'Handyman'))}</dd>${r.jobs?`<dt>Tell them upfront</dt><dd>${esc(r.jobs.join('; '))}</dd>`:''}<dt>Ask</dt><dd><ul>${ask.map(a=>`<li>${esc(a)}</li>`).join('')}<li>The price of any part before it's fitted</li></ul></dd></dl>${k&&k.flag?`<p class="flag">${esc(k.flag)}</p>`:''}</div>`;}).join(''):'<p class="none">Nothing needs a professional in the next 90 days. Good news.</p>';
+ $('#briefs').innerHTML=bk.length?bk.map(r=>{const k=KB[r.item];const T=r.trade?TRADES[r.trade]:null;const ask=k?k.ask:['Can you look at all of these in one visit?','Share the price for each part before you fit it'];return `<div class="brief" data-ix="${r._ix}"><h4>${esc(r.label)}</h4><dl><dt>Search for</dt><dd>${esc(k?k.book:(T?T.book:'Handyman'))}</dd>${r.jobs?`<dt>Tell them upfront</dt><dd>${esc(r.jobs.join('; '))}</dd>`:''}<dt>Ask</dt><dd><ul>${ask.map(a=>`<li>${esc(a)}</li>`).join('')}<li>The price of any part before it's fitted</li></ul></dd></dl>${k&&k.flag?`<p class="flag">${esc(k.flag)}</p>`:''}<button type="button" class="goto" data-ix="${r._ix}">Show it on the house</button></div>`;}).join(''):'<p class="none">Nothing needs a professional in the next 90 days. Good news.</p>';
  $('#trace').innerHTML=trace.map(t=>`<li><b>${esc(t.name)}</b> ${esc(JSON.stringify(t.args))}</li>`).join('');
+ drawMap(p,cols);
  $('#out').scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+// ---------- Home map ----------
+const SPOT={ac:[131,229,'bed','ac','Air conditioner'],elec:[111,277,'bed','switch','Switchboard'],electrician:[228,206,'bed','fan','Fan, lights and switches'],carpenter:[277,250,'bed','wardrobe','Doors and furniture'],
+ chimney:[478,200,'kit','chimney','Kitchen chimney'],ro:[365,247,'kit','ro','Water purifier'],fridge:[567,262,'kit','fridge','Refrigerator'],kitchen:[420,308,'kit','counter','Kitchen'],pest:[520,302,'kit','roach','Pests'],ksink:[381,281,'kit','counter','Kitchen sink'],
+ geyser:[89,389,'bath','geyser','Geyser'],bath:[150,366,'bath','shower','Bathroom'],plumber:[197,412,'bath','sink','Taps and pipes'],wm:[273,438,'bath','wm','Washing machine'],
+ sofa:[450,450,'liv','sofa','Sofa and carpet'],walls:[557,379,'liv','window','Walls and seepage'],home:[320,112,null,'roof','Whole home'],cleaning:[410,400,'liv','sofa','Cleaning'],general:[370,400,'liv',null,'Odd jobs']};
+const KW=[[/\bac\b|air ?con|cool/i,'ac'],[/fridge|refrigerator/i,'fridge'],[/washing|washer/i,'wm'],[/geyser|water heater|heater/i,'geyser'],[/chimney/i,'chimney'],[/purifier|\bro\b/i,'ro'],[/kitchen.*(sink|tap)|(sink|tap).*kitchen|sink/i,'ksink'],[/cockroach|termite|ant|rat|mice|pest|mosquito|bed ?bug/i,'pest'],[/seepage|damp|wall|leak.*(ceiling|wall)/i,'walls'],[/sofa|carpet/i,'sofa']];
+function anchorOf(r){if(r.item&&SPOT[r.item]&&KB[r.item])return r.item;const txt=(r.jobs||[r.label]).join(' ');if(r.item==='issue'||r.item==='bundle'){for(const [re,k] of KW)if(re.test(txt))return k;if(r.trade&&SPOT[r.trade])return r.trade;return 'general';}return 'general';}
+const RANK={now:0,book:1,diy:2,watch:3,no:4};
+const SNAME={now:'Safety: today',book:'Book a pro',diy:'Do it yourself',watch:'Keep an eye',no:'Not needed'};
+const SCOL={now:'#9b1c1c',book:'#c2410c',diy:'#2b5ea7',watch:'#7a8699',no:'#7a776c'};
+function shape(st){const c=SCOL[st];if(st==='now')return `<path d="M0 -9 9 7 -9 7z" fill="${c}"/>`;if(st==='diy')return `<rect x="-7" y="-7" width="14" height="14" fill="${c}"/>`;if(st==='watch')return `<path d="M0 -9 9 0 0 9 -9 0z" fill="${c}"/>`;if(st==='no')return `<circle r="6.5" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 3"/>`;return `<circle r="7.5" fill="${c}"/>`;}
+let MAP={groups:{},cols:[],sel:null,tab:'all'};
+function drawMap(p,cols){const groups={};p.rows.forEach(r=>{const a=anchorOf(r);(groups[a]=groups[a]||[]).push(r);});
+ Object.values(groups).forEach(g=>g.sort((x,y)=>RANK[x.status]-RANK[y.status]));MAP={groups,cols,sel:null,tab:'all'};
+ const tabs=[{id:'all',t:'All 90 days',n:p.rows.length},...cols.filter(c=>c.items.length).map(c=>({id:c.id,t:c.id==='later'?'Later / not now':c.t,n:c.items.length}))];
+ $('#mtabs').innerHTML=tabs.map(t=>`<button type="button" data-tab="${esc(t.id)}" aria-pressed="${t.id==='all'}">${esc(t.t)}<em>${t.n}</em></button>`).join('');
+ $('#mtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{MAP.tab=b.dataset.tab;$('#mtabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));paintMap();const first=Object.keys(MAP.groups).find(a=>visRows(a).length);if(first)selectSpot(first,false);else $('#spotcard').innerHTML='<p class="none">Nothing in your plan for this month.</p>';});
+ const keys=Object.keys(groups).sort((a,b)=>RANK[groups[a][0].status]-RANK[groups[b][0].status]);
+ $('#spots').innerHTML=keys.map((a,i)=>{const [x,y]=SPOT[a];const g=groups[a];const st=g[0].status;return `<g class="spot st-${st}" data-a="${a}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc(SPOT[a][4])}: ${g.length} item${g.length>1?'s':''}, ${SNAME[st]}"><g class="pop" style="animation-delay:${i*90}ms"><circle class="halo" r="16" fill="${SCOL[st]}"/><circle class="ring" r="14"/>${shape(st)}${g.length>1?`<circle cx="11" cy="-11" r="7.5" fill="#0b1530"/><text class="bt" x="11" y="-7.5" text-anchor="middle">${g.length}</text>`:''}</g></g>`;}).join('');
+ $('#spots').querySelectorAll('.spot').forEach(el=>{const go=()=>selectSpot(el.dataset.a,true);el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});
+ paintMap();if(keys.length)selectSpot(keys[0],false);}
+function visRows(a){return (MAP.groups[a]||[]).filter(r=>MAP.tab==='all'||r._col===MAP.tab);}
+function paintMap(){const lit=new Set(),rooms=new Set();Object.keys(MAP.groups).forEach(a=>{const v=visRows(a);const el=document.querySelector(`.spot[data-a="${a}"]`);if(el)el.classList.toggle('dim',!v.length);if(v.length){lit.add(SPOT[a][3]);if(SPOT[a][2]&&v.some(r=>r.status!=='no'))rooms.add(SPOT[a][2]);}});
+ document.querySelectorAll('#house .ap').forEach(g=>{const on=lit.has(g.dataset.ap);g.classList.toggle('lit',on);g.classList.toggle('off',!on);});
+ document.querySelectorAll('#house .room').forEach(r=>r.classList.toggle('lit',rooms.has(r.dataset.room)));}
+function flash(ix){document.querySelectorAll('.job.hl,.brief.hl').forEach(e=>e.classList.remove('hl'));document.querySelectorAll(`.job[data-ix="${ix}"],.brief[data-ix="${ix}"]`).forEach(e=>e.classList.add('hl'));}
+function selectSpot(a,fromUser){MAP.sel=a;document.querySelectorAll('.spot').forEach(s=>s.classList.toggle('sel',s.dataset.a===a));document.querySelectorAll('#house .ap').forEach(g=>g.classList.toggle('sel',g.dataset.ap===SPOT[a][3]));
+ const rows=visRows(a).length?visRows(a):MAP.groups[a];
+ $('#spotcard').innerHTML=`<h4>${esc(SPOT[a][4])}</h4>`+rows.map(r=>`<div class="row"><span class="pill ${r.status}">${SNAME[r.status]}</span><b>${esc(r.label)}</b><span class="w">${esc(r.when)} · ${esc(r.act)}</span>${document.querySelector(`.brief[data-ix="${r._ix}"]`)?`<button type="button" data-brief="${r._ix}">See the booking brief →</button>`:''}</div>`).join('');
+ $('#spotcard').querySelectorAll('[data-brief]').forEach(b=>b.onclick=()=>{const el=document.querySelector(`.brief[data-ix="${b.dataset.brief}"]`);flash(b.dataset.brief);el.scrollIntoView({behavior:'smooth',block:'center'});});
+ if(fromUser&&rows[0])flash(rows[0]._ix);}
+function spotOfIx(ix){return Object.keys(MAP.groups).find(a=>MAP.groups[a].some(r=>String(r._ix)===String(ix)));}
+document.addEventListener('click',e=>{const g=e.target.closest('.goto');const j=e.target.closest('.job');const t=g||j;if(!t||e.target.closest('a'))return;const a=spotOfIx(t.dataset.ix);if(!a)return;if(MAP.tab!=='all'&&!visRows(a).length){const all=$('#mtabs').querySelector('[data-tab="all"]');if(all)all.click();}selectSpot(a,false);flash(t.dataset.ix);$('#mapcol').scrollIntoView({behavior:'smooth',block:'nearest'});});
+document.addEventListener('keydown',e=>{if((e.key==='Enter')&&e.target.classList&&e.target.classList.contains('job'))e.target.click();});
+
 function planText(){if(!last)return '';return 'My home plan, next 90 days (HomeLoop)\n'+last.rows.map(r=>`- ${r.when}: ${r.label} → ${CHIP[r.status][1].slice(2)}. ${r.act}`).join('\n');}
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(planText());$('#cmsg').textContent='Copied. Paste it to your family group or notes.';}catch(e){$('#cmsg').textContent='Copy was blocked here. Select the table and copy it instead.';}};
 function ics(){const f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HomeLoop//EN',...reminders.flatMap((r,i)=>{const d=r.date instanceof Date?r.date:new Date(r.date);return ['BEGIN:VEVENT','UID:homeloop-'+i+'-'+f(d)+'@homeloop','DTSTAMP:'+f(today)+'T000000Z','DTSTART;VALUE=DATE:'+f(d),'SUMMARY:'+r.title.replace(/[,;]/g,' '),'DESCRIPTION:'+String(r.notes).replace(/[,;\n]/g,' '),'END:VEVENT']}),'END:VCALENDAR'].join('\r\n');}
