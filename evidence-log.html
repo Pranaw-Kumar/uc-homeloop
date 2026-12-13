@@ -7,13 +7,13 @@
 <meta name="description" content="What the AI discovery engine read, how it read it, how often it agreed with a human, and where its output was rejected or corrected.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=sea1">
+<link rel="stylesheet" href="theme.css?v=sea2">
 <style>
 :root{--card:#FFFFFF;--ok:#619394;--bad:#A84B43}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--mustard);z-index:60;transition:width .1s linear}
 /* hero */
 .hero{background:var(--forest);color:var(--cream);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(232,184,108,.13);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(253,173,164,.13);pointer-events:none}
 .hero .in{max-width:1240px;margin:0 auto;padding:36px max(5vw,18px) 64px;position:relative;z-index:1}
 .kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mustard)}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.2vw,84px);line-height:.98;margin:14px 0 18px;max-width:15ch;letter-spacing:-.02em}
@@ -193,10 +193,11 @@ section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17p
 .audit.shown .stamp{opacity:.92;transform:rotate(-14deg) scale(1)}
 @media(max-width:640px){.stamp{right:-4px;top:-40px;width:96px;height:96px}}
 </style>
+<link rel="stylesheet" href="accents.css?v=1">
 </head>
 <body>
 <div class="progress" id="prog"></div>
-<div class="navstrip"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#E8B86C" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#E8B86C" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html">Research</a><a href="evidence-log.html" aria-current="page" style="color:#fff">Method</a></div></nav></div>
+<div class="navstrip"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#FDADA4" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#FDADA4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html">Research</a><a href="evidence-log.html" aria-current="page" style="color:#fff">Method</a></div></nav></div>
 <header class="audithero">
   <div class="ahin">
     <div class="aleft">
@@ -265,7 +266,7 @@ section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17p
     <div class="panel rv">
       <h3>Did they come back? (n = 222)</h3><p class="sub">Stage-2 AI coding of the repeat signal</p>
       <div class="split" id="split"></div>
-      <div class="legend"><span><i style="background:#6C7A7A"></i>Unclear 57%</span><span><i style="background:#619394"></i>Returning 30%</span><span><i style="background:#A84B43"></i>One-and-done 9.5%</span><span><i style="background:#E8B86C"></i>Went local 3.6%</span></div>
+      <div class="legend"><span><i style="background:#6C7A7A"></i>Unclear 57%</span><span><i style="background:#619394"></i>Returning 30%</span><span><i style="background:#A84B43"></i>One-and-done 9.5%</span><span><i style="background:#FDADA4"></i>Went local 3.6%</span></div>
     </div>
     <div class="panel rv">
       <h3>What reviews talk about</h3><p class="sub">Stage-1 themes, share of 1,740 reviews. <span style="color:var(--terra)">■</span> outside the brief's constraints · <span style="color:var(--sky)">■</span> customer-side repeat signal</p>
@@ -352,7 +353,7 @@ const TH=[['Support & resolution',26.3,'r'],['Refunds & fees',14.5,'r'],['Price'
 $('#themes').innerHTML=TH.map(t=>`<div class="hb"><span>${t[0]}</span><i class="${t[2]}" data-w="${(t[1]/26.3*100).toFixed(1)}"></i><span data-count="${t[1]}" data-dec="1" data-suf="%">0</span></div>`).join('');
 const OP=[['Next need is invisible',375,'m'],['Small jobs go local',320,'b'],['Losing the trusted pro',120,''],['No-shows, support, price',100,'r']];
 $('#opps').innerHTML=OP.map(t=>`<div class="hb"><span>${t[0]}</span><i class="${t[2]}" data-w="${(t[1]/375*100).toFixed(1)}"></i><span data-count="${t[1]}">0</span></div>`).join('')+'<p class="sub" style="margin:10px 0 0">Operational themes score 60–100 because the brief rules out fixing them.</p>';
-const SP=[['Unclear',57,'#6C7A7A'],['Returning',30,'#619394'],['One-and-done',9.5,'#A84B43'],['Local',3.6,'#E8B86C']];
+const SP=[['Unclear',57,'#6C7A7A'],['Returning',30,'#619394'],['One-and-done',9.5,'#A84B43'],['Local',3.6,'#FDADA4']];
 $('#split').innerHTML=SP.map(s=>`<div data-w="${s[1]}" style="background:${s[2]}" title="${s[0]} ${s[1]}%">${s[1]>=9?s[1]+'%':''}</div>`).join('');
 // gauges
 const G=[['Repeat signal',20,'returned / one-and-done / went local / unclear'],['Journey stage',18,'booking, service, price, after-service, next need, general'],['Root driver',17,'the main reason, in the customer\'s words']];

@@ -7,7 +7,7 @@
 <meta name="description" content="Build an honest 90-day plan for your home: what to book, what to do yourself, what to watch and what you can skip.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=sea1">
+<link rel="stylesheet" href="theme.css?v=sea2">
 <style>
 .appbar{background:var(--forest)}
 .app{max-width:1360px;margin:0 auto;padding:0 max(3vw,14px) 40px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:start}
@@ -85,7 +85,7 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
 .mtabs button[aria-pressed=true]{background:var(--ink);color:var(--cream)}.mtabs button[aria-pressed=true] em{background:var(--mustard);color:var(--forest2)}
 #house{width:100%;height:auto;display:block}
 #house .room{fill:transparent;transition:fill .5s}
-#house .room.lit{fill:rgba(232,184,108,.09)}
+#house .room.lit{fill:rgba(253,173,164,.09)}
 #house .rl{font:600 12px var(--sans);fill:#6C7A7A;letter-spacing:.06em;text-transform:uppercase}
 #house .ap{transition:opacity .5s,filter .5s}
 #house .ap.off{opacity:.22;filter:grayscale(1)}
@@ -121,11 +121,84 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
 @media(max-width:1100px){.mapwrap{grid-template-columns:1fr}.mapcol{position:static}}
 @media (prefers-reduced-motion:reduce){.spot .pop,.spot .halo{animation:none!important}}
 
+
+/* ---------- product hero ---------- */
+.phero{position:relative;overflow:hidden;background:linear-gradient(135deg,#FDD8CF 0%,#FDE8E2 45%,#F8F6F3 100%)}
+.phero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-140px;top:-180px;background:radial-gradient(circle at 35% 35%,rgba(195,209,209,.9),rgba(195,209,209,0) 70%)}
+.phero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;left:-90px;bottom:-120px;border:28px solid rgba(253,173,164,.45)}
+.phin{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:52px max(3vw,14px) 44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+@media(max-width:980px){.phin{grid-template-columns:1fr;gap:32px}}
+.ppill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--forest);background:#fff;border-radius:99px;padding:7px 14px;box-shadow:0 2px 8px rgba(68,114,115,.12)}
+.ppill i{width:8px;height:8px;border-radius:50%;background:#E8B86C;box-shadow:0 0 0 0 rgba(232,184,108,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(232,184,108,0)}100%{box-shadow:0 0 0 0 rgba(232,184,108,0)}}
+.phero h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5.4vw,74px);line-height:.98;letter-spacing:-.02em;color:#1F3334;margin:18px 0 18px;max-width:14ch}
+.phero h1 em{font-style:italic;color:var(--forest);background:linear-gradient(transparent 82%,#E8B86C 82%,#E8B86C 92%,transparent 92%)}
+.phero p.pl{font-size:18px;color:#4A5859;max-width:54ch;margin:0 0 24px}
+.pcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pcta .btn{height:50px}
+.pghost{height:50px;padding:0 20px;border-radius:3px;border:1.5px solid var(--forest);background:#fff;color:var(--forest);font:600 15px var(--sans);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pghost:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--forest)}
+.ptrust{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#4A5859}
+.ptrust li::before{content:"✓";color:var(--forest);font-weight:700;margin-right:6px}
+.pcal{background:#fff;border:1.5px solid var(--forest);border-radius:6px;box-shadow:10px 10px 0 var(--forest);padding:18px;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-6px)}}
+.pcalh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #C3D1D1;padding-bottom:10px;margin-bottom:12px;font-size:13px}
+.pcalh b{letter-spacing:.06em;text-transform:uppercase;color:var(--forest)}.pcalh span{color:#6C7A7A}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pcol h5{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6C7A7A;display:flex;justify-content:space-between}
+.pcol h5 i{font-style:normal;background:#E8B86C;color:#1F3334;border-radius:99px;padding:0 7px;font-size:11px}
+.pchip{background:#F8F6F3;border:1px solid #C3D1D1;border-left:4px solid var(--forest);border-radius:3px;padding:8px 9px;margin-bottom:8px;font-size:12.5px;line-height:1.3;opacity:0;transform:translateY(-10px);animation:drop .5s cubic-bezier(.2,1.3,.4,1) forwards}
+.pchip b{display:block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.pchip.k{border-left-color:#A84B43}.pchip.k b{color:#A84B43}
+.pchip.d{border-left-color:#447273}.pchip.d b{color:#447273}
+.pchip.w{border-left-color:#7A8699}.pchip.w b{color:#4A5568}
+.pchip.n{border-left-style:dashed;border-left-color:#6C7A7A;opacity:.85}.pchip.n b{color:#6C7A7A}
+@keyframes drop{to{opacity:1;transform:none}}
+.pfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12.5px}
+.pfoot span{background:#FDD8CF;border-radius:99px;padding:3px 10px;color:#1F3334;font-weight:600}
+.pfoot span.g{background:#DDE8E8}.pfoot span.y{background:#F6E3BF}
+.psteps{position:relative;z-index:1;background:var(--forest);color:#F8F6F3}
+.psteps ol{list-style:none;margin:0 auto;max-width:1360px;padding:16px max(3vw,14px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.psteps li{display:flex;gap:12px;align-items:center;font-size:15px}
+.psteps li b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#E8B86C;color:#1F3334;font-family:var(--serif);font-weight:400;font-size:20px}
+.psteps li span small{display:block;color:#D7E3E3;font-size:12.5px}
+@media(max-width:760px){.psteps ol{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pcal,.pchip,.ppill i{animation:none!important;opacity:1!important;transform:none!important}}
+
 @media(max-width:980px){.app{grid-template-columns:1fr}.side{position:static;max-height:none}.acts{position:static}.board{grid-template-columns:repeat(5,minmax(240px,82vw))}}
 </style>
+<link rel="stylesheet" href="accents.css?v=1">
 </head>
 <body>
-<div class="appbar"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#E8B86C" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#E8B86C" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html" aria-current="page" style="color:#fff">Product</a><a href="engine.html">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
+<div class="appbar"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#FDADA4" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#FDADA4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html" aria-current="page" style="color:#fff">Product</a><a href="engine.html">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
+<header class="phero">
+ <div class="phin">
+  <div>
+   <span class="ppill"><i></i>HomeLoop · the product</span>
+   <h1>Your home's next 90 days, <em>planned in two minutes.</em></h1>
+   <p class="pl">Tell it what you own and what's bugging you. Get a dated plan that says what to book, what to do yourself, and what you can honestly skip.</p>
+   <div class="pcta"><a class="btn mustard" href="#f">Start planning ↓</a><button type="button" class="pghost" id="heroSample">Try a sample home</button></div>
+   <ul class="ptrust"><li>Free</li><li>No sign-up</li><li>Never books or pays for you</li></ul>
+  </div>
+  <div class="pcal" aria-label="Example of a 90-day plan">
+   <div class="pcalh"><b>Sample plan · Bengaluru 2BHK</b><span>Dec → Feb</span></div>
+   <div class="pcols">
+    <div class="pcol"><h5>Now <i>3</i></h5>
+     <div class="pchip k" style="animation-delay:.3s"><b>● Book a pro</b>Electrician: fan + loose switch, one visit</div>
+     <div class="pchip d" style="animation-delay:.5s"><b>■ Do it yourself</b>Soak the chimney filter</div>
+     <div class="pchip k" style="animation-delay:.7s"><b>● Book a pro</b>Plumber: dripping tap</div></div>
+    <div class="pcol"><h5>Jan <i>2</i></h5>
+     <div class="pchip w" style="animation-delay:.9s"><b>◆ Keep an eye</b>Geyser: check before booking</div>
+     <div class="pchip n" style="animation-delay:1.1s"><b>○ Not needed</b>Sofa clean: skip it</div></div>
+    <div class="pcol"><h5>Feb <i>2</i></h5>
+     <div class="pchip k" style="animation-delay:1.3s"><b>● Book a pro</b>AC service, before summer</div>
+     <div class="pchip d" style="animation-delay:1.5s"><b>■ Do it yourself</b>Rinse AC filters</div></div>
+   </div>
+   <div class="pfoot"><span>3 to book</span><span class="g">2 do it yourself</span><span class="y">1 keep an eye</span><span class="g">1 skip</span></div>
+  </div>
+ </div>
+ <div class="psteps"><ol><li><b>1</b><span>Tell us your home<small>What you own, when it was last done</small></span></li><li><b>2</b><span>Get a dated plan<small>Timed to your city's seasons</small></span></li><li><b>3</b><span>Book only what's needed<small>With a brief, from whoever you trust</small></span></li></ol></div>
+</header>
 <div class="app" style="margin-top:22px">
 <form id="f" class="side">
   <header><h1>Plan my home</h1><p>Takes about a minute. Nothing is stored or sent anywhere.</p></header>
@@ -151,7 +224,7 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
       <svg id="house" viewBox="0 0 640 500" role="img" aria-labelledby="htitle"><title id="htitle">Your home, with each job in your plan marked where it happens</title>
  <defs><linearGradient id="hw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F8F6F3"/><stop offset="1" stop-color="#E5ECEC"/></linearGradient></defs>
  <path d="M40 486V180L320 40l280 140v306z" fill="url(#hw)"/>
- <g class="ap" data-ap="roof"><path d="M22 192 320 28l298 164" fill="none" stroke="#E8B86C" stroke-width="9" stroke-linecap="round"/></g>
+ <g class="ap" data-ap="roof"><path d="M22 192 320 28l298 164" fill="none" stroke="#FDADA4" stroke-width="9" stroke-linecap="round"/></g>
  <path d="M40 180 320 40l280 140" fill="none" stroke="#36595A" stroke-width="3"/>
  <rect class="room" data-room="bed" x="40" y="180" width="280" height="150"/><rect class="room" data-room="kit" x="320" y="180" width="280" height="150"/>
  <rect class="room" data-room="bath" x="40" y="330" width="280" height="156"/><rect class="room" data-room="liv" x="320" y="330" width="280" height="156"/>
@@ -355,6 +428,9 @@ $('#f').onsubmit=async e=>{e.preventDefault();const inp=readForm();if(!inp.have.
 document.addEventListener('change',e=>{const m=e.target.id&&e.target.id.match(/^a_(.+)$/);if(m&&e.target.value)document.getElementById('h_'+m[1]).checked=true;});
 $('#sample').onclick=()=>{$('#city').value='Bengaluru';['ac','ro','chimney','geyser','pest','kitchen','bath','elec'].forEach(k=>$('#h_'+k).checked=true);$('#a_ac').value='9';$('#a_ro').value='9';$('#a_chimney').value='4';$('#a_geyser').value='18';$('#a_pest').value='9';$('#a_kitchen').value='4';$('#a_bath').value='1';$('#a_elec').value='18';$('#issues').value='bathroom tap drips\nbedroom fan makes noise\nswitch near bed is loose\nkitchen drawer hinge loose';$('#recent').value='Bathroom cleaning, 2 weeks ago';$('#status').textContent='Sample home filled. Press "Build my 90-day plan".';};
 }
+</script>
+<script>
+{const b=document.getElementById('heroSample');if(b)b.onclick=()=>{const s=document.getElementById('sample');if(s)s.click();document.getElementById('f').scrollIntoView({behavior:'smooth',block:'start'});};}
 </script>
 <script src="nav.js?v=sea1" defer></script>
 </body>

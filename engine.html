@@ -7,7 +7,7 @@
 <meta name="description" content="A discovery engine that reads public customer feedback about a home-services app and finds why customers do or do not book again within 90 days. Paste your own reviews to run the same two-stage analysis live.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=sea1">
+<link rel="stylesheet" href="theme.css?v=sea2">
 <style>
 :root{--card:#FFFFFF;--grid:rgba(68,114,115,.06)}
 body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
@@ -80,7 +80,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .seg button:focus-visible{outline:2px solid var(--mustard)}
 .lolli{display:grid;gap:2px}
 .lp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:7px 8px;border-radius:4px;transition:opacity .4s,background .2s;font-size:14.5px}
-.lp:hover{background:rgba(232,184,108,.08)}
+.lp:hover{background:rgba(253,173,164,.08)}
 .lp.fade{opacity:.18}
 .lp .track{position:relative;height:18px}
 .lp .track::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--rule)}
@@ -174,9 +174,10 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .striphint{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.up{opacity:1!important;transform:none!important}.flip .in{transition:none}}
 </style>
+<link rel="stylesheet" href="accents.css?v=1">
 </head>
 <body>
-<div class="navstrip"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#E8B86C" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#E8B86C" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html" aria-current="page" style="color:#fff">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
+<div class="navstrip"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#FDADA4" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#FDADA4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html" aria-current="page" style="color:#fff">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
 
 <header class="hero"><div class="wrap herogrid">
   <div>
@@ -314,7 +315,7 @@ $$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAt
 $('#drv').innerHTML=lolli([['Slot availability / reschedules',46,'r'],['Service failure',45,'r'],['Positive, no issue',39,''],['Price hikes & fees',29,'r'],['Support / resolution',15,'r'],['Losing the trusted professional',13,'b'],['Local cheaper for small jobs or parts',13,'b'],['App / language',12,''],['Native product',10,'']],222,46);
 
 // ---------- 3 · donut ----------
-const DON=[['Unclear',127,'#6C7A7A','57% never say whether they came back, so a review can\'t be read as churn. Reach comes from filings instead.'],['Returning',66,'#619394','Among these 66 regular users, 1 in 7 complained mainly about losing the professional they trusted.'],['One-and-done',21,'#A84B43','Mostly price hikes, fees and service failures: fixes the brief rules out.'],['Went local',8,'#E8B86C','All 8 gave the same reason: small jobs and spare parts cost less locally.']];
+const DON=[['Unclear',127,'#6C7A7A','57% never say whether they came back, so a review can\'t be read as churn. Reach comes from filings instead.'],['Returning',66,'#619394','Among these 66 regular users, 1 in 7 complained mainly about losing the professional they trusted.'],['One-and-done',21,'#A84B43','Mostly price hikes, fees and service failures: fixes the brief rules out.'],['Went local',8,'#FDADA4','All 8 gave the same reason: small jobs and spare parts cost less locally.']];
 (function(){const tot=222;let a0=-Math.PI/2;const R=100,r=60,cx=110,cy=110;let h='';
  DON.forEach((d,i)=>{const a1=a0+d[1]/tot*2*Math.PI;const lg=a1-a0>Math.PI?1:0;const p=(rr,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(r,a1),[x3,y3]=p(r,a0);
   h+=`<path data-i="${i}" fill="${d[2]}" d="M${x0} ${y0}A${R} ${R} 0 ${lg} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${lg} 0 ${x3} ${y3}Z"><title>${esc(d[0])}: ${d[1]}</title></path>`;a0=a1;});

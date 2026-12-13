@@ -1,0 +1,44 @@
+/* Seaglass Kiss: every colour has a job.
+   teal #619394/#447273 = structure · salmon #FDADA4 = action · blush #FDD8CF = soft highlight
+   seaglass #C3D1D1 = lines · gold #E8B86C = thin underlines and small details only */
+:root{--gold:#E8B86C;--blush:#FDD8CF;--salmon:#FDADA4;--glass:#C3D1D1}
+/* gold: underlines, progress and "you are here" markers */
+.topnav .links a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--gold)!important}
+.snavbar .snl a[aria-current=page]::after,.snavbar .snp,.progress{background:var(--gold)!important}
+.chapters a i,.stepper .fill,.steps .rail i,.subnav a.on{background:var(--gold)!important}
+.chapters a.on b{color:#A84B43!important}
+.toc a.on{border-left-color:var(--gold)!important}
+.mark2{background-image:linear-gradient(var(--gold),var(--gold))!important}
+.links2 a,.ajump a:hover,.job .cal{border-bottom-color:var(--gold)!important}
+.demo .dots i.on,.kick i{background:var(--gold)!important}
+.tg.o{background:var(--gold)!important;color:#1F3334!important}
+.mtabs button[aria-pressed=true] em,.colh em{background:var(--gold)!important;color:#1F3334!important}
+.flag,p.note{border-left-color:var(--gold)!important}
+/* blush: soft highlights and gentle backgrounds */
+.hero .wrap h1 span{background:linear-gradient(transparent 60%,var(--blush) 60%)!important}
+.hero h1 em{color:var(--salmon)!important}
+.audithero{background-color:#FFF7F4!important;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(195,209,209,.55) 31px 32px)!important}
+.audithero::before{background:rgba(253,173,164,.7)!important}
+.empty,.flag,p.note,.pill.book,.chip.x,.badge.part,.bd.part{background:var(--blush)!important}
+.lp:hover,.dlist button:hover,.dlist button.on{background:rgba(253,216,207,.45)!important}
+.brief.hl,.job.hl{box-shadow:0 0 0 3px var(--salmon),4px 4px 0 var(--forest)!important}
+/* seaglass grey: lines, rules and quiet surfaces */
+.chapters{border-color:var(--glass)!important}
+.figs{border-top-color:var(--glass)!important}
+.lp .track::before,.stepper::before{background:var(--glass)!important}
+.alist li{border-bottom-color:var(--glass)!important}
+.ahead{border-bottom-color:var(--glass)!important}
+.steps .rail{background:var(--glass)!important}
+/* salmon: actions and offset shadows */
+.demo,.console{box-shadow:10px 10px 0 var(--salmon)!important}
+.tryp,.defn,.side,.mapcol,.opp.top{box-shadow:6px 6px 0 var(--salmon)!important}
+.stamp circle,.stamp text{stroke-opacity:1}
+/* ---- Home: gold italic headline ---- */
+.hero h1 em{color:#F0C27A!important}
+/* ---- Top menu: the current page is a filled blush pill ---- */
+.topnav .links a{border-radius:99px!important;transition:background .2s,color .2s}
+.topnav .links a[aria-current=page]{background:#FDD8CF!important;color:#1F3334!important;box-shadow:none!important;font-weight:600!important}
+.topnav .links a[aria-current=page]:hover{background:#FDADA4!important}
+.snavbar .snl a{border-radius:99px!important}
+.snavbar .snl a[aria-current=page]{background:#FDD8CF!important;color:#1F3334!important;font-weight:600}
+.snavbar .snl a[aria-current=page]::after{display:none!important}

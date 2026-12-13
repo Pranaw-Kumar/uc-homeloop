@@ -1,5 +1,5 @@
 /* HomeLoop brand: navy, off-white, orange accent; Instrument Serif + Geist */
-:root{--forest:#447273;--forest2:#36595A;--cream:#F8F6F3;--paper:#F8F6F3;--paper2:#E7EDED;--ink:#1F3334;--ink2:#4A5859;--mute:#6C7A7A;--rule:#D3DDDD;--mustard:#E8B86C;--terra:#A84B43;--sky:#619394;
+:root{--forest:#447273;--forest2:#36595A;--cream:#F8F6F3;--paper:#F8F6F3;--paper2:#E7EDED;--ink:#1F3334;--ink2:#4A5859;--mute:#6C7A7A;--rule:#D3DDDD;--mustard:#FDADA4;--terra:#A84B43;--sky:#619394;
 --serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
 /* legacy tokens used by older page code */
 --bg:#F8F6F3;--panel:#FFFFFF;--line:#D3DDDD;--acc:#A84B43;--accbg:#FDE3DD;--blue:#619394;--bluebg:#DDE8E8;color-scheme:light}
@@ -19,7 +19,7 @@ a{color:var(--sky)}
 .topnav.onDark .links a.pill{color:var(--mustard)}
 @media(max-width:640px){.topnav{flex-wrap:wrap;gap:8px}.topnav .links{margin-left:0}.topnav .links a{padding:6px 8px;font-size:13px}.topnav .mark{font-size:24px}}
 .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:3px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;transition:transform .12s,box-shadow .12s}
-.btn.mustard{background:var(--mustard);border-color:var(--mustard);color:var(--forest2);box-shadow:4px 4px 0 var(--forest2)}
+.btn.mustard{background:var(--mustard);border-color:var(--mustard);color:#1F3334;box-shadow:4px 4px 0 var(--forest2)}
 .btn:hover{transform:translate(-1px,-1px)}.btn.mustard:hover{box-shadow:6px 6px 0 #22393A}
 .foot{max-width:1240px;margin:0 auto;padding:28px max(5vw,18px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
 :focus-visible{outline:2px solid var(--mustard)!important;outline-offset:2px}
