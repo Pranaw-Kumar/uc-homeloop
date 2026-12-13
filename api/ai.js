@@ -1,6 +1,6 @@
 // HomeLoop AI proxy: keeps the Gemini key on the server and forwards small requests.
 // Set GEMINI_API_KEY in Vercel > Project > Settings > Environment Variables (Production).
-const MODELS = () => [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.0-flash'].filter(Boolean);
+const MODELS = () => [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'].filter(Boolean);
 const okOrigin = o => !o || /^https:\/\/homeloop-uc[a-z0-9-]*\.vercel\.app$/.test(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
 
 module.exports = async (req, res) => {
@@ -34,13 +34,13 @@ module.exports = async (req, res) => {
           return res.status(200).json({ model: m, parts: (c && c.content && c.content.parts) || [] });
         }
         last = { status: r.status, message: d.error && d.error.message };
-        if (r.status === 429) return res.status(429).json({ error: 'rate_limited' });
-        if (r.status === 404) continue outer;
+        if (r.status === 429 || r.status === 404) continue outer; // daily limit is per model: try the next one
         if (r.status === 400 && /think/i.test(last.message || '')) continue;
         break outer;
       } catch (e) { last = { status: 0, message: String(e) }; break outer; }
     }
   }
+  if (last && last.status === 429) return res.status(429).json({ error: 'rate_limited' });
   return res.status(502).json({ error: 'upstream', detail: last });
 };
 
