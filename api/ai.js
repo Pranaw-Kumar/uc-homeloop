@@ -1,5 +1,5 @@
 // HomeLoop AI proxy: keeps the Gemini key on the server and forwards small requests.
-// Set GEMINI_API_KEY in Vercel > Project > Settings > Environment Variables.
+// Set GEMINI_API_KEY in Vercel > Project > Settings > Environment Variables (Production).
 const MODELS = () => [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.0-flash'].filter(Boolean);
 const okOrigin = o => !o || /^https:\/\/homeloop-uc[a-z0-9-]*\.vercel\.app$/.test(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
 
