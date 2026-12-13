@@ -261,7 +261,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
   <div class="chh up"><div class="no">6</div><div><small>Try it</small><h2>Run the engine on your own text.</h2><p>Paste reviews, Reddit or WhatsApp-group messages, or interview notes, one per line. Stage 1 runs right away. Stage 2 (AI coding) sends the lines to a live AI model, which labels each one.</p></div></div>
   <div class="console up">
     <textarea id="in" aria-label="Items to analyse" placeholder="One review or message per line"></textarea>
-    <div class="cbtn"><button type="button" id="run">Analyse</button><button type="button" id="ex">Load 6 invented example lines</button><span id="st" role="status"></span></div>
+    <div class="cbtn"><button type="button" id="run">Analyse</button><button type="button" id="ex">Load 6 example lines</button><span id="st" role="status"></span></div>
     <p class="aimode" id="aimode">Checking for live AI…</p>
     <div class="cout"><div><h3>Stage 1 · rule themes</h3><div id="t1"><p class="muted">Not run yet.</p></div></div><div><h3>Stage 2 · AI coding</h3><div id="t2"><p class="muted">Not run yet.</p></div></div></div>
     <div class="cres" id="res"></div>
@@ -393,7 +393,7 @@ function onScroll(){let cur=null;tabs.forEach(a=>{const s=$(a.getAttribute('href
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
-<script src="nav.js?v=sea1" defer></script>
+<script src="nav.js?v=sea2" defer></script>
 <script>{const b=document.getElementById('tryBtn');if(b)b.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById('c6');if(!t)return;t.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const i=document.getElementById('in');if(i)i.focus({preventScroll:true});},700);});}</script>
 </body>
 </html>
