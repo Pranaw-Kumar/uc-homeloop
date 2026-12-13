@@ -221,7 +221,7 @@ section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17p
         <li><i></i><span>Reviews tagged by rules</span><b data-count="1740" data-sep="1">0</b></li>
         <li><i></i><span>Reviews coded in depth by AI</span><b data-count="222">0</b></li>
         <li><i></i><span>Hand labels matched on root driver</span><b data-count="17" data-suf="/20">0</b></li>
-        <li><i></i><span>AI outputs rejected or corrected</span><b data-count="5">0</b></li>
+        <li><i></i><span>Engine outputs rejected or corrected</span><b data-count="6">0</b></li>
         <li><i></i><span>Customer interviews to test it</span><b data-count="6">0</b></li>
       </ol>
       <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true"><defs><path id="stc" d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><circle cx="70" cy="70" r="66" fill="none" stroke="#A84B43" stroke-width="3"/><circle cx="70" cy="70" r="40" fill="none" stroke="#A84B43" stroke-width="1.5"/><text font-size="12.5" font-weight="700" letter-spacing="2.6" fill="#A84B43"><textPath href="#stc">CHECKED BY A HUMAN · BLIND LABELS ·</textPath></text><text x="70" y="78" text-anchor="middle" font-size="24" font-weight="800" fill="#A84B43">17/20</text></svg>
@@ -303,7 +303,7 @@ section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17p
 </section>
 
 <section class="s" id="fixes">
-  <div class="num">06</div><h2 class="rv">Five places we rejected or corrected the AI.</h2>
+  <div class="num">06</div><h2 class="rv">Six places we rejected or corrected the engine, two of them in the AI's own coding.</h2>
   <p class="intro rv">Each one changed how a number in the deck is calculated.</p>
   <div class="fixes stag" id="fixlist"></div>
 </section>
@@ -326,6 +326,7 @@ section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17p
     <div class="lim"><b>No city or channel field</b>Public reviews don't say where the customer lives or how they found Urban Company.</div>
     <div class="lim"><b>A channel check, not a census</b>The "4 of 10 pairs dealt directly" figure comes from one broker's channel check.</div>
     <div class="lim"><b>Sources we couldn't read</b>Reddit, the App Store and MouthShut were not reachable from the build environment.</div>
+    <div class="lim"><b>Live AI has a daily cap</b>The live engine and HomeLoop's agent use Gemini's free tier. If the day's quota runs out, they fall back to the rules until it resets.</div>
   </div>
   <div class="endcta rv"><h3>See the engine run on your own text.</h3><div><a class="btn mustard" href="engine.html">Open the discovery engine</a><a class="ghostl" href="homeloop.html">Try HomeLoop →</a></div></div>
 </section>
@@ -352,7 +353,7 @@ $('#srcs').innerHTML=SRC.map(s=>`<article class="src"><div class="top"><h4>${esc
 // steps
 const ST=[['Collect','Public text only: Play Store reviews, complaint forums, filings, broker research, UC\'s engineering blog.','Public sources only'],
  ['Tag at scale (rules)','A deterministic tagger gives every item 0–15 themes (support, no-show, price, offline switch, same professional, routine…) and 0–9 categories. Same result every run; same code as the live engine.','Auditable · 1,740 items'],
- ['Code with AI (Claude)','A targeted sample of 222: every review with a repeat signal (177) plus every 4–5 star review over 70 characters (45). Each gets a journey stage, a root driver and a repeat signal.','Checked against 20 hand labels'],
+ ['Code with AI','A targeted sample of 222: every review with a repeat signal (177) plus every 4–5 star review over 70 characters (45), coded by Claude. Each gets a journey stage, a root driver and a repeat signal. The live engine runs the same coding on pasted text with Gemini.','Checked against 20 hand labels'],
  ['Correct for bias','Complaint volume is never read as reach. Silent non-returners are covered with filings and channel-check data.','Two biases handled'],
  ['Score','Each opportunity: reach × metric link × solvable within the brief\'s constraints × evidence strength, 1–5 each.','Next-need gap ranks first: 375']];
 $('#steps').insertAdjacentHTML('beforeend',ST.map((s,i)=>`<div class="step"><div class="dot">${i+1}</div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><span class="tagline">${esc(s[2])}</span></div></div>`).join(''));
@@ -392,12 +393,13 @@ $('#tiles').innerHTML=GS.map((g,i)=>{const e=g[3].split('/'),h=g[4].split('/');c
  return `<article class="tile${ok?'':' dis'}" data-ok="${ok?'ok':'no'}"><div class="tt"><span>#${i+1} · ${g[0]}</span><span class="stars" aria-label="${g[1]} star">${'★'.repeat(g[1])}<span style="color:#C3D1D1">${'★'.repeat(5-g[1])}</span></span></div><blockquote>“${esc(g[2])}”</blockquote><div class="cmp"><span class="h"></span><span class="h">Stage</span><span class="h">Driver</span><span class="h">Repeat</span><span class="h">AI</span>${e.map((x,k)=>`<span class="v${diff[k]?' x':''}">${esc(x)}</span>`).join('')}<span class="h">Human</span>${h.map((x,k)=>`<span class="v${diff[k]?' x':''}">${esc(x)}</span>`).join('')}</div><div class="verdict ${ok?'ok':'no'}">${ok?'✓ Agreed on all three':'✗ Disagreed on '+what}</div></article>`;}).join('');
 $$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.tile').forEach(t=>t.classList.toggle('hide',f!=='all'&&t.dataset.ok!==f));});
 // fixes
-const FX=[['"Positive experience" rejected as a sentiment measure','The stage-1 rule fired on polite words inside complaints ("Thank you. Bye." while uninstalling): 58 one-star reviews tagged positive.','Sentiment now comes from the star rating only.'],
-['No forced repeat labels','A 1-star review doesn\'t prove the person never booked again; several 1-star authors say they have used UC for years.','127 of 222 (57%) are coded "unclear", and reach comes from filings, not reviews.'],
-['InstaHelp leakage removed','The cleaning rule matched "maid", which is mostly InstaHelp vocabulary, and InstaHelp is excluded from the metric.','266 InstaHelp items are shown separately and never used as anchor-category evidence.'],
-['Sort-order bias checked, not assumed away','"Most relevant" was 69.5% one-star; "Newest" was 66%. The skew belongs to text reviews themselves.','Themes are reported by star, with the 4.8 store average as the baseline.'],
-['Stage 1 can\'t see absence','"I only open the app when something breaks" gets no stage-1 theme at all.','The next-need hypothesis went to stage-2 coding and then to interviews, which supported it in part.']];
-$('#fixlist').innerHTML=FX.map((f,i)=>`<article class="fix"><div class="n">${i+1}</div><div class="was"><span class="lab">What the AI did</span><h4>${esc(f[0])}</h4><p>${esc(f[1])}</p></div><div class="now"><span class="lab">What we changed</span><p>${esc(f[2])}</p></div></article>`).join('');
+const FX=[['Stage 2 · AI','5 AI labels overruled by the hand labels','On the golden set the AI picked the reason the project expected: "local is cheaper" when the real reason was the fee (#4) or a failed job (#15), "same pro" when the complaint was the cost of rebooking (#12), and "general" for two reviews about price (#8) and which jobs UC is good for (#18).','The hand label wins. Root drivers are never reported from AI codes alone, and driver shares are read as a direction, not a precise count.'],
+['Stage 2 · AI','No forced repeat labels','A 1-star review doesn\'t prove the person never booked again; several 1-star authors say they have used UC for years.','127 of 222 (57%) are coded "unclear", and reach comes from filings, not reviews.'],
+['Stage 1 · rules','"Positive experience" rejected as a sentiment measure','The stage-1 rule fired on polite words inside complaints ("Thank you. Bye." while uninstalling): 58 one-star reviews tagged positive.','Sentiment now comes from the star rating only.'],
+['Stage 1 · rules','InstaHelp leakage removed','The cleaning rule matched "maid", which is mostly InstaHelp vocabulary, and InstaHelp is excluded from the metric.','266 InstaHelp items are shown separately and never used as anchor-category evidence.'],
+['Collection','Sort-order bias checked, not assumed away','"Most relevant" was 69.5% one-star; "Newest" was 66%. The skew belongs to text reviews themselves.','Themes are reported by star, with the 4.8 store average as the baseline.'],
+['Stage 1 · rules','Stage 1 can\'t see absence','"I only open the app when something breaks" gets no stage-1 theme at all.','The next-need hypothesis went to stage-2 coding and then to interviews, which supported it in part.']];
+$('#fixlist').innerHTML=FX.map((f,i)=>`<article class="fix"><div class="n">${i+1}</div><div class="was"><span class="lab">What went wrong · ${esc(f[0])}</span><h4>${esc(f[1])}</h4><p>${esc(f[2])}</p></div><div class="now"><span class="lab">What we changed</span><p>${esc(f[3])}</p></div></article>`).join('');
 
 // ---------- motion ----------
 const fmt=(v,dec,sep)=>{let s=v.toFixed(dec);if(sep)s=Number(s).toLocaleString('en-IN');return s;};
