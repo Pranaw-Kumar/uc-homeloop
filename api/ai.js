@@ -18,20 +18,30 @@ module.exports = async (req, res) => {
   if (b.system) body.systemInstruction = { parts: [{ text: String(b.system).slice(0, 8000) }] };
   if (Array.isArray(b.tools) && b.tools.length) body.tools = [{ functionDeclarations: b.tools.slice(0, 12) }];
   let last = null;
-  for (const m of MODELS()) {
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
-      });
-      const d = await r.json().catch(() => ({}));
-      if (r.ok) {
-        const c = d.candidates && d.candidates[0];
-        return res.status(200).json({ model: m, parts: (c && c.content && c.content.parts) || [] });
-      }
-      last = { status: r.status, message: d.error && d.error.message };
-      if (r.status === 429) return res.status(429).json({ error: 'rate_limited' });
-      if (r.status !== 404) break;
-    } catch (e) { last = { status: 0, message: String(e) }; }
+  // Keep answers fast: ask for little or no "thinking". Each model family names this differently, so try each form.
+  const THINK = [{ thinkingLevel: 'low' }, { thinkingBudget: 0 }, null];
+  outer: for (const m of MODELS()) {
+    for (const t of THINK) {
+      const gen = Object.assign({}, body.generationConfig);
+      if (t) gen.thinkingConfig = t;
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(Object.assign({}, body, { generationConfig: gen }))
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) {
+          const c = d.candidates && d.candidates[0];
+          return res.status(200).json({ model: m, parts: (c && c.content && c.content.parts) || [] });
+        }
+        last = { status: r.status, message: d.error && d.error.message };
+        if (r.status === 429) return res.status(429).json({ error: 'rate_limited' });
+        if (r.status === 404) continue outer;
+        if (r.status === 400 && /think/i.test(last.message || '')) continue;
+        break outer;
+      } catch (e) { last = { status: 0, message: String(e) }; break outer; }
+    }
   }
   return res.status(502).json({ error: 'upstream', detail: last });
 };
+
+module.exports.config = { maxDuration: 60 };
