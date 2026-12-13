@@ -179,6 +179,7 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
 @media(max-width:980px){.app{grid-template-columns:1fr}.side{position:static;max-height:none}.acts{position:static}.board{grid-template-columns:repeat(5,minmax(240px,82vw))}}
 </style>
 <link rel="stylesheet" href="accents.css?v=2">
+<script src="ai.js?v=1"></script>
 </head>
 <body>
 <div class="appbar"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#FDADA4" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#FDADA4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html" aria-current="page" style="color:#fff">Product</a><a href="engine.html">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
@@ -417,8 +418,9 @@ function ics(){const f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2
 // ---------- AI agent (when the viewer can use Claude) ----------
 let sample=null,dl=null;
 $('#mode').textContent='Connecting to the AI agent…';
-(async()=>{if(window.claude){try{sample=await claude.use('sample');}catch(e){}try{dl=await claude.use('downloads');}catch(e){}}
- $('#mode').textContent=sample?'AI agent on: answers use Claude with HomeLoop\'s tools.':'Answers come from HomeLoop\'s maintenance knowledge base.';
+let aiName='Claude';(async()=>{if(window.claude){try{sample=await claude.use('sample');}catch(e){}try{dl=await claude.use('downloads');}catch(e){}}
+ if(!sample&&window.HLAI&&await HLAI.check()){sample=HLAI.sample;aiName='Gemini';}
+ $('#mode').textContent=sample?'AI agent on: answers use '+aiName+' with HomeLoop\'s tools.':'Answers come from HomeLoop\'s maintenance knowledge base.';
  $('#ics').hidden=false;})();
 $('#ics').onclick=async()=>{if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics()],{type:'text/calendar'}));a.download='homeloop-reminders.ics';document.body.append(a);a.click();a.remove();$('#cmsg').textContent='Reminders downloaded. Open the file to add them to your calendar.';return;}try{await dl.save({filename:'homeloop-reminders.ics',data:ics()});$('#cmsg').textContent='Reminders saved.';}catch(e){$('#cmsg').textContent='Download was not saved. Use the calendar links instead.';}};
 const TOOLDEFS=[

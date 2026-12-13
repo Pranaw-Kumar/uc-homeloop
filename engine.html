@@ -173,8 +173,10 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .sc2 h4{margin:4px 0 0;font-size:16px}.sc2 b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}.sc2 p{margin:0;font-size:13.5px;color:var(--ink2)}
 .striphint{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.up{opacity:1!important;transform:none!important}.flip .in{transition:none}}
+.aimode{margin:10px 0 0;font-size:14px;color:#3C5456}.aimode b{color:#36595A;margin-right:6px}
 </style>
 <link rel="stylesheet" href="accents.css?v=2">
+<script src="ai.js?v=1"></script>
 </head>
 <body>
 <div class="navstrip"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#FDADA4" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#FDADA4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html" aria-current="page" style="color:#fff">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
@@ -249,10 +251,11 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 </div></section>
 
 <section class="ch" id="c6"><div class="wrap">
-  <div class="chh up"><div class="no">6</div><div><small>Try it</small><h2>Run the engine on your own text.</h2><p>Paste reviews, Reddit or WhatsApp-group messages, or interview notes, one per line. Stage 1 runs right away. Stage 2 (AI coding) runs if your viewer can use Claude.</p></div></div>
+  <div class="chh up"><div class="no">6</div><div><small>Try it</small><h2>Run the engine on your own text.</h2><p>Paste reviews, Reddit or WhatsApp-group messages, or interview notes, one per line. Stage 1 runs right away. Stage 2 (AI coding) sends the lines to a live AI model, which labels each one.</p></div></div>
   <div class="console up">
     <textarea id="in" aria-label="Items to analyse" placeholder="One review or message per line"></textarea>
     <div class="cbtn"><button type="button" id="run">Analyse</button><button type="button" id="ex">Load 6 invented example lines</button><span id="st" role="status"></span></div>
+    <p class="aimode" id="aimode">Checking for live AI…</p>
     <div class="cout"><div><h3>Stage 1 · rule themes</h3><div id="t1"><p class="muted">Not run yet.</p></div></div><div><h3>Stage 2 · AI coding</h3><div id="t2"><p class="muted">Not run yet.</p></div></div></div>
     <div class="cres" id="res"></div>
   </div>
@@ -352,14 +355,14 @@ const TH={price_value:/price|expensive|costly|overpriced|hike|increase|charges|t
 $('#ex').onclick=()=>{$('#in').value=DEMO.map(d=>d[0]).join('\n');};
 const cbars=(rows,tot)=>rows.map(([l,v,c])=>`<div class="cbar"><span>${esc(l)}</span><i class="${c||''}" data-w="${(v/tot*100).toFixed(1)}"></i><span>${(v/tot*100).toFixed(0)}%</span></div>`).join('');
 const grow=root=>root.querySelectorAll('[data-w]').forEach((el,i)=>setTimeout(()=>el.style.width=el.dataset.w+'%',RM?0:60+i*80));
-let sample=null;(async()=>{if(window.claude){try{sample=await claude.use('sample');}catch(e){}}})();
+let sample=null,aiName='';(async()=>{if(window.claude){try{sample=await claude.use('sample');aiName='Claude';}catch(e){}}if(!sample&&window.HLAI&&await HLAI.check()){sample=HLAI.sample;aiName='Gemini';}const m=document.getElementById('aimode');if(m)m.innerHTML=sample?'<b>● Live AI on</b> Stage 2 is coded by '+aiName+' as you press Analyse.':'Live AI is off right now, so only Stage 1 runs. Section 3 shows the 222 reviews already coded by AI.';})();
 const PROMPT=`You code customer feedback about a home-services app for a study of why customers do or do not book another service within 90 days. For each numbered item return JSON array items {"i":n,"stage":"booking|service|payment|after_service|next_need|general","repeat":"returned|one_and_done|went_local|unclear","driver":"short phrase in the customer's words","customer_side_fixable":true|false,"quote":"<=12 words from the item"}. Return only JSON.`;
 $('#run').onclick=async()=>{const items=$('#in').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,60);if(!items.length){$('#st').textContent='Paste at least one line.';return;}
  const cnt={};const tagged=items.map(t=>{const th=Object.keys(TH).filter(k=>TH[k].test(t));th.forEach(k=>cnt[k]=(cnt[k]||0)+1);return {t,th};});
  const rows=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k.replace(/_/g,' '),v,/offline|same_pro|routine|loyal/.test(k)?'b':'']);
  $('#t1').innerHTML=rows.length?cbars(rows,items.length):'<p class="muted">No themes matched.</p>';grow($('#t1'));
  $('#res').innerHTML=tagged.map((x,i)=>`<div class="it" style="animation-delay:${i*60}ms"><b>${i+1}.</b> ${esc(x.t)}<div class="tags">${x.th.length?x.th.map(t=>`<span class="tg">${esc(t.replace(/_/g,' '))}</span>`).join(''):'<span class="tg" style="opacity:.6">no theme</span>'}</div><div class="ai" id="c${i}"></div></div>`).join('');
- if(!sample){$('#t2').innerHTML='<p class="muted">AI coding is unavailable in this viewer. Stage 1 ran in full.</p>';return;}
+ if(!sample){$('#t2').innerHTML='<p class="muted">Live AI is not available right now. Stage 1 ran in full; section 3 shows the 222 reviews already coded by AI.</p>';return;}
  $('#st').textContent='AI coding…';try{const r=await sample(PROMPT+'\n\n'+items.map((t,i)=>`${i+1}. ${t}`).join('\n'),{modelTier:'default'});const m=r.text.match(/\[[\s\S]*\]/);const arr=JSON.parse(m?m[0]:r.text);const rc={};arr.forEach(a=>{rc[a.repeat]=(rc[a.repeat]||0)+1;const el=document.getElementById('c'+(a.i-1));if(el)el.textContent=`AI: ${a.stage} · ${a.repeat} · ${a.driver}${a.customer_side_fixable?' · fixable from customer side':''}`;});$('#t2').innerHTML=cbars(Object.entries(rc).map(([k,v])=>[k.replace(/_/g,' '),v,k==='went_local'||k==='returned'?'b':'']),arr.length);grow($('#t2'));$('#st').textContent='';}catch(e){$('#st').textContent='AI coding failed this time. Stage 1 results stand.';}};
 
 // ---------- 7 · sources ----------
