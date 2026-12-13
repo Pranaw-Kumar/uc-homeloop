@@ -205,6 +205,30 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 @keyframes ctashine{0%{left:-40%}45%,100%{left:130%}}
 @keyframes ctanudge{0%,70%,100%{transform:translateX(0)}35%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.trycta a::after,.trycta a .arr{animation:none}}
+.trycta a .geo{position:absolute;right:-34px;top:50%;width:150px;height:150px;transform:translateY(-50%);z-index:0;pointer-events:none;opacity:.9;transition:opacity .3s}
+.trycta a .ttl,.trycta a .arr{position:relative;z-index:1}
+.trycta a .geo polygon{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.trycta a .geo .p1{stroke:#E8B86C;stroke-width:1.6;opacity:.75}
+.trycta a .geo .p2{stroke:#C3D1D1;stroke-width:1.2;opacity:.45;stroke-dasharray:60 300;animation:geodraw 5s linear infinite}
+.trycta a .geo .p3{stroke:#FDADA4;stroke-width:1.2;opacity:.45}
+.trycta a .geo .c1{fill:#E8B86C;opacity:.8;animation:geodot 2.4s ease-in-out infinite;transform-box:view-box;transform-origin:80px 80px}
+.trycta a .geo .g1,.trycta a .geo .g2,.trycta a .geo .g3{transform-box:view-box;transform-origin:80px 80px}
+.trycta a .geo .g1{animation:geospin 18s linear infinite}
+.trycta a .geo .g2{animation:geospin 26s linear infinite reverse}
+.trycta a .geo .g3{animation:geospin3 12s linear infinite}
+.trycta a:hover .geo .p1,.trycta a:focus-visible .geo .p1{stroke:#1F3334;opacity:.6}
+.trycta a:hover .geo .p2{stroke:#1F3334;opacity:.35}
+.trycta a:hover .geo .p3{stroke:#A84B43;opacity:.5}
+.trycta a:hover .geo .c1{fill:#1F3334}
+.trycta a:hover .geo .g1{animation-duration:4s}
+.trycta a:hover .geo .g2{animation-duration:6s}
+.trycta a:hover .geo .g3{animation-duration:3s}
+.trycta a:hover .geo .p2{animation-duration:1.6s}
+@keyframes geospin{to{transform:rotate(360deg)}}
+@keyframes geospin3{from{transform:rotate(0) scale(.62)}to{transform:rotate(360deg) scale(.62)}}
+@keyframes geodraw{to{stroke-dashoffset:-360}}
+@keyframes geodot{0%,100%{transform:scale(1)}50%{transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.trycta a .geo{display:none}}
 </style>
 <link rel="stylesheet" href="accents.css?v=2">
 <script src="ai.js?v=2"></script>
@@ -225,7 +249,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
     <div class="lane"><span>Stage 2</span><div id="dt2"></div></div>
     <div class="dots" id="ddots"></div>
   </div>
-  <div class="trycta"><a href="#c6" id="tryBtn"><span class="ttl"><b>Try the engine on your own text</b><small>Paste one review · live AI labels it</small></span><span class="arr" aria-hidden="true">→</span></a></div></div>
+  <div class="trycta"><a href="#c6" id="tryBtn"><svg class="geo" viewBox="0 0 160 160" aria-hidden="true"><g class="g1"><polygon class="p1" points="80,20 106,65 132,110 80,110 28,110 54,65"><animate attributeName="points" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".6 0 .4 1;.6 0 .4 1;.6 0 .4 1" values="80,20 106,65 132,110 80,110 28,110 54,65;80,18 142,80 111,111 80,142 18,80 49,49;140,80 110,132 50,132 20,80 50,28 110,28;80,20 106,65 132,110 80,110 28,110 54,65"/></polygon></g><g class="g2"><polygon class="p2" points="140,80 110,132 50,132 20,80 50,28 110,28"/></g><g class="g3"><polygon class="p3" points="80,18 142,80 111,111 80,142 18,80 49,49"><animate attributeName="points" dur="9s" begin="-4.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".6 0 .4 1;.6 0 .4 1;.6 0 .4 1" values="140,80 110,132 50,132 20,80 50,28 110,28;80,20 106,65 132,110 80,110 28,110 54,65;80,18 142,80 111,111 80,142 18,80 49,49;140,80 110,132 50,132 20,80 50,28 110,28"/></polygon></g><circle class="c1" cx="80" cy="80" r="4"/></svg><span class="ttl"><b>Try the engine on your own text</b><small>Paste one review · live AI labels it</small></span><span class="arr" aria-hidden="true">→</span></a></div></div>
 </div>
 <div class="wrap"><div class="figs up">
   <div><b data-count="1740" data-sep="1">0</b><span>Play Store reviews tagged by rules</span></div>
