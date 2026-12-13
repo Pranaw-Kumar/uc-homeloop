@@ -174,6 +174,12 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .striphint{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.up{opacity:1!important;transform:none!important}.flip .in{transition:none}}
 .aimode{margin:10px 0 0;font-size:14px;color:#3C5456}.aimode b{color:#36595A;margin-right:6px}
+.trycta{margin-top:34px;margin-left:4px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.trycta a{display:inline-flex;align-items:center;gap:10px;background:#FDADA4;color:#1F3334;font:700 16px var(--sans);text-decoration:none;padding:13px 22px;border-radius:999px;border:1.5px solid #1F3334;box-shadow:0 3px 0 #1F3334;transition:transform .15s,box-shadow .15s,background .2s}
+.trycta a:hover{background:#FDD8CF;transform:translateY(-1px);box-shadow:0 4px 0 #1F3334}
+.trycta a:active{transform:translateY(2px);box-shadow:0 1px 0 #1F3334}
+.trycta a:focus-visible{outline:3px solid #E8B86C;outline-offset:3px}
+.trycta small{font-size:14px;color:#3C5456}
 </style>
 <link rel="stylesheet" href="accents.css?v=2">
 <script src="ai.js?v=2"></script>
@@ -187,13 +193,14 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
     <h1>Reviews tell you why people leave angry. <span>Not why happy ones never return.</span></h1>
     <p class="lede">68% of the text reviews we pulled are 1-star, yet the app averages 4.8 across 21.5 lakh ratings. The loud signal is service failure, which operations must fix. The quiet signal, which decides the 90-day metric, is what happens to the <b>next</b> need.</p>
   </div>
-  <div class="demo" aria-label="Animated example of the engine tagging a review">
+  <div class="democol"><div class="demo" aria-label="Animated example of the engine tagging a review">
     <header><span>Engine at work</span><b id="dcount">Review 1 of 6</b></header>
     <div class="rev" id="drev"></div>
     <div class="lane"><span>Stage 1</span><div id="dt1"></div></div>
     <div class="lane"><span>Stage 2</span><div id="dt2"></div></div>
     <div class="dots" id="ddots"></div>
   </div>
+  <div class="trycta"><a href="#c6" id="tryBtn">Try the engine on your own text <span aria-hidden="true">→</span></a><small>Paste a review or message. Live AI labels it in seconds.</small></div></div>
 </div>
 <div class="wrap"><div class="figs up">
   <div><b data-count="1740" data-sep="1">0</b><span>Play Store reviews tagged by rules</span></div>
@@ -387,5 +394,6 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
 <script src="nav.js?v=sea1" defer></script>
+<script>{const b=document.getElementById('tryBtn');if(b)b.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById('c6');if(!t)return;t.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const i=document.getElementById('in');if(i)i.focus({preventScroll:true});},700);});}</script>
 </body>
 </html>
