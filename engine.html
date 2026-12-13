@@ -187,10 +187,10 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .onenote{margin:0 0 10px;font:700 14px var(--sans);letter-spacing:.04em;color:#E8B86C;text-transform:uppercase}.onenote span{margin-right:6px}
 .onestar{color:#A84B43;font-weight:700;white-space:nowrap}
 .trycta{align-items:stretch!important}
-.trycta a{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;padding:24px 30px;border-radius:16px;border:0;text-decoration:none;white-space:nowrap;font:800 21px/1.1 var(--sans);letter-spacing:-.01em;color:#FFFFFF;background:linear-gradient(115deg,#2F4F50 0%,#447273 30%,#A84B43 65%,#2F4F50 100%);background-size:260% 100%;animation:ctaflow 7s ease-in-out infinite;box-shadow:0 14px 28px -14px rgba(47,79,80,.85),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,color .25s}
+
 .trycta a::after{content:"";position:absolute;top:0;left:-50%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-20deg);animation:ctashine 3.4s ease-in-out infinite;pointer-events:none}
-.trycta a .arr{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);font-size:22px;animation:ctanudge 1.8s ease-in-out infinite;transition:background .25s}
-.trycta a:hover,.trycta a:focus-visible{color:#1F3334;background:linear-gradient(115deg,#E8B86C 0%,#FDADA4 35%,#FDD8CF 55%,#E8B86C 100%);background-size:220% 100%;animation:ctaflow 1.6s linear infinite;transform:translateY(-4px) scale(1.02);box-shadow:0 22px 34px -16px rgba(168,75,67,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+
+
 .trycta a:hover::after{animation-duration:1.1s}
 .trycta a:hover .arr{background:rgba(31,51,52,.12);animation-duration:.6s}
 .trycta a:active{transform:translateY(0) scale(.99)}
@@ -198,6 +198,16 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 @keyframes ctaflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes ctashine{0%{left:-50%}55%,100%{left:130%}}
 @keyframes ctanudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.trycta a,.trycta a::after,}
+.trycta a{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;padding:30px 30px 28px;border-radius:18px;border:0;text-decoration:none;color:#FFFFFF;background:linear-gradient(120deg,#2B1F7A 0%,#6A3FE0 35%,#E2557A 70%,#2B1F7A 100%);background-size:280% 100%;animation:ctaflow 5s ease-in-out infinite,ctapulse 2.2s ease-out infinite,ctabreathe 2.2s ease-in-out infinite;transition:transform .25s cubic-bezier(.2,.8,.2,1),color .25s}
+.trycta a .ttl{display:flex;flex-direction:column;gap:8px;white-space:nowrap}
+.trycta a .ttl b{font:800 21px/1.1 var(--sans);letter-spacing:-.01em}
+.trycta a .ttl small{font:600 14.5px/1.2 var(--sans);opacity:.9;color:inherit}
+.trycta a .arr{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);font-size:24px;animation:ctanudge 1.4s ease-in-out infinite;transition:background .25s}
+.trycta a:hover,.trycta a:focus-visible{color:#1F3334;background:linear-gradient(115deg,#E8B86C 0%,#FDADA4 35%,#FDD8CF 55%,#E8B86C 100%);background-size:220% 100%;animation:ctaflow 1.6s linear infinite;transform:translateY(-4px) scale(1.03);box-shadow:0 24px 36px -16px rgba(168,75,67,.75),0 0 0 4px rgba(232,184,108,.35)}
+.trycta a:hover .arr{background:rgba(31,51,52,.12);animation-duration:.5s}
+@keyframes ctapulse{0%{box-shadow:0 14px 30px -14px rgba(43,31,122,.8),0 0 0 0 rgba(106,63,224,.55)}70%{box-shadow:0 14px 30px -14px rgba(43,31,122,.8),0 0 0 16px rgba(106,63,224,0)}100%{box-shadow:0 14px 30px -14px rgba(43,31,122,.8),0 0 0 0 rgba(106,63,224,0)}}
+@keyframes ctabreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 @media (prefers-reduced-motion:reduce){.trycta a,.trycta a::after,.trycta a .arr{animation:none}}
 </style>
 <link rel="stylesheet" href="accents.css?v=2">
@@ -219,7 +229,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
     <div class="lane"><span>Stage 2</span><div id="dt2"></div></div>
     <div class="dots" id="ddots"></div>
   </div>
-  <div class="trycta"><a href="#c6" id="tryBtn">Try the engine on your own text <span class="arr" aria-hidden="true">→</span></a><small>Paste one review or message, and live AI labels it.</small></div></div>
+  <div class="trycta"><a href="#c6" id="tryBtn"><span class="ttl"><b>Try the engine on your own text</b><small>Paste one review · live AI labels it</small></span><span class="arr" aria-hidden="true">→</span></a></div></div>
 </div>
 <div class="wrap"><div class="figs up">
   <div><b data-count="1740" data-sep="1">0</b><span>Play Store reviews tagged by rules</span></div>
