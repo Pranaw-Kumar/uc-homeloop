@@ -174,7 +174,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .striphint{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.up{opacity:1!important;transform:none!important}.flip .in{transition:none}}
 </style>
-<link rel="stylesheet" href="accents.css?v=1">
+<link rel="stylesheet" href="accents.css?v=2">
 </head>
 <body>
 <div class="navstrip"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#FDADA4" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#FDADA4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html">Product</a><a href="engine.html" aria-current="page" style="color:#fff">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
@@ -289,7 +289,7 @@ function demo(){const [t,s1,s2]=DEMO[di];$('#dcount').textContent=`Review ${di+1
  const type=()=>{n+=2;rv.innerHTML='“'+esc(t.slice(0,n))+(n<t.length?'<span class="cur"></span>':'”');if(n<t.length)setTimeout(type,22);else fin();};type();
  function fin(){setTimeout(()=>{$('#dt1').innerHTML=s1.length?s1.map((x,k)=>`<span class="tg" style="animation-delay:${k*120}ms">${esc(x)}</span>`).join(' '):'<span class="tg" style="opacity:.6">no theme</span>';},300);
   setTimeout(()=>{$('#dt2').innerHTML=`<span class="tg ${s2[0]==='went local'||s2[0]==='returned'?'s':'o'}">${esc(s2[0])}</span> <span class="tg">${esc(s2[1])}</span>`;},1000);
-  setTimeout(()=>{di=(di+1)%DEMO.length;demo();},RM?6000:3600);}}
+  setTimeout(()=>{di=(di+1)%DEMO.length;demo();},RM?9000:6600);}}
 demo();
 
 // ---------- 1 · step explorer ----------

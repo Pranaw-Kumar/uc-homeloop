@@ -57,9 +57,20 @@ textarea{min-height:92px;resize:vertical}
 .j-watch{border-left-color:#7a8699}.j-watch .lab{color:#4a5568}
 .j-no{border-left-style:dashed;border-left-color:var(--mute);opacity:.85}.j-no .lab{color:var(--mute)}
 .none{font-size:13px;color:var(--mute);padding:4px}
+@keyframes ff{0%{box-shadow:0 0 0 0 rgba(253,173,164,.9)}100%{box-shadow:0 0 0 14px rgba(253,173,164,0)}}
+#f.flashfill{animation:ff .8s ease-out}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 34px}
 .tools button{height:42px;padding:0 16px;border-radius:3px;border:1.5px solid var(--ink);background:#FFFFFF;font:600 14px var(--sans);cursor:pointer}
 .tools button:first-child{background:var(--ink);color:var(--cream)}
+.tools button.gc{background:#FDD8CF;border-color:#36595A;color:#1F3334}
+.gcp{border:1.5px solid #36595A;border-radius:10px;background:#FFFDFB;padding:18px 20px;margin:-22px 0 34px;box-shadow:0 10px 30px -18px rgba(31,51,52,.45)}
+.gcp h4{margin:0 0 4px;font:700 16px var(--sans);color:#1F3334}.gcp>p{margin:0 0 12px;font-size:14px;color:#3C5456}
+.gcp ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gcp li{display:flex;align-items:center;gap:12px;justify-content:space-between;border:1px solid #C3D1D1;border-radius:8px;padding:9px 12px;background:#fff}
+.gcp li span{font-size:14px;color:#1F3334}.gcp li small{display:block;color:#557071;font-size:12.5px}
+.gcp li a{flex:none;font:700 13px var(--sans);color:#1F3334;background:#FDADA4;border-radius:999px;padding:7px 13px;text-decoration:none;white-space:nowrap}
+.gcp li a:hover{background:#FDD8CF}
+.gcp .all{margin-top:12px;font-size:13.5px;color:#3C5456}.gcp .all button{font:600 13.5px var(--sans);background:none;border:0;border-bottom:2px solid #E8B86C;padding:0;cursor:pointer;color:#1F3334}
 h3.sh{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 4px}
 .briefs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 28px}
 .brief{background:#FFFFFF;border:1px solid #C3D1D1;border-radius:3px;padding:16px}
@@ -167,7 +178,7 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
 
 @media(max-width:980px){.app{grid-template-columns:1fr}.side{position:static;max-height:none}.acts{position:static}.board{grid-template-columns:repeat(5,minmax(240px,82vw))}}
 </style>
-<link rel="stylesheet" href="accents.css?v=1">
+<link rel="stylesheet" href="accents.css?v=2">
 </head>
 <body>
 <div class="appbar"><nav class="topnav onDark"><a class="mark" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12" fill="none" stroke="#FDADA4" stroke-width="3" stroke-linecap="round"/><path d="M28 16l-4-4m4 4 4-4" stroke="#FDADA4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10 17l6-5 6 5v6h-12z" fill="#F8F6F3"/></svg>HomeLoop</a><div class="links"><a href="homeloop.html" aria-current="page" style="color:#fff">Product</a><a href="engine.html">Research</a><a href="evidence-log.html">Method</a></div></nav></div>
@@ -177,7 +188,7 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
    <span class="ppill"><i></i>HomeLoop · the product</span>
    <h1>Your home's next 90 days, <em>planned in two minutes.</em></h1>
    <p class="pl">Tell it what you own and what's bugging you. Get a dated plan that says what to book, what to do yourself, and what you can honestly skip.</p>
-   <div class="pcta"><a class="btn mustard" href="#f">Start planning ↓</a><button type="button" class="pghost" id="heroSample">Try a sample home</button></div>
+   <div class="pcta"><a class="btn mustard" href="#f" id="heroStart">Start planning ↓</a><button type="button" class="pghost" id="heroSample">Try a sample home</button></div>
    <ul class="ptrust"><li>Free</li><li>No sign-up</li><li>Never books or pays for you</li></ul>
   </div>
   <div class="pcal" aria-label="Example of a 90-day plan">
@@ -217,7 +228,8 @@ details.trace{font-size:13px;color:var(--ink2);margin-bottom:28px}
   <section id="out" hidden>
     <div class="ph"><div><h2 id="otitle">Your next 90 days</h2><p id="osub"></p></div><div class="sum" id="sum"></div></div>
     <div class="board" id="board"></div>
-    <div class="tools"><button type="button" id="copy">Copy plan</button><button type="button" id="ics" hidden>Download reminders (.ics)</button><span id="cmsg" style="font-size:13px;color:var(--ink2)" role="status"></span></div>
+    <div class="tools"><button type="button" id="copy">Copy plan</button><button type="button" class="gc" id="gcalBtn" aria-expanded="false" aria-controls="gcalPanel">Add to Google Calendar ▾</button><button type="button" id="ics" hidden>Download reminders (.ics)</button><span id="cmsg" style="font-size:13px;color:var(--ink2)" role="status"></span></div>
+    <div class="gcp" id="gcalPanel" hidden></div>
     <div class="mapwrap">
     <div class="mapcol" id="mapcol"><div class="maphead"><h3 class="sh" style="margin:0">Your home, mapped</h3><p>Pick a month, then tap a spot.</p></div>
       <div class="mtabs" id="mtabs" role="group" aria-label="Show jobs for"></div>
@@ -354,11 +366,12 @@ function render(p,inp,aiNote){
  const cols=[{id:'soon',t:'Now · '+MON[today.getMonth()],items:[]},...ms.slice(1).map(d=>({id:key(d),t:MON[d.getMonth()]+' ’'+String(d.getFullYear()).slice(2),items:[]})),{id:'later',t:'Whenever / not now',items:[]}];
  const colOf=r=>{if(r.status==='no')return 'later';if(['Today','Now','This week','Within 2 weeks'].includes(r.when)||r.when===key(today))return 'soon';if(r.when==='Add to next visit'||r.when==='Ongoing')return 'later';const k=r.when;const f=cols.find(c=>c.id===k);return f?f.id:(r.date&&r.date<=addM(today,0.5)?'soon':'later');};
  p.rows.forEach((r,ix)=>{r._ix=ix;r._col=colOf(r);cols.find(c=>c.id===r._col).items.push(r);});
- $('#board').innerHTML=cols.map(col=>`<div class="col"><div class="colh"><span>${esc(col.t)}</span><em>${col.items.length}</em></div>${col.items.length?col.items.map(r=>`<article class="job j-${r.status}" data-ix="${r._ix}" tabindex="0"><div class="lab">${CHIP[r.status][1]}</div><h4>${esc(r.label)}</h4><p class="act">${esc(r.act)}</p><p class="why">${esc(r.why)}</p>${r.diy&&r.status!=='diy'?`<p class="why"><b>Meanwhile:</b> ${esc(r.diy)}</p>`:''}${(r.status==='book'||r.status==='watch')&&!r.merged?`<a class="cal" href="${gcal(r)}" target="_blank" rel="noopener">+ Add reminder</a>`:''}</article>`).join(''):'<p class="none">Nothing here.</p>'}</div>`).join('');
+ $('#board').innerHTML=cols.map(col=>`<div class="col"><div class="colh"><span>${esc(col.t)}</span><em>${col.items.length}</em></div>${col.items.length?col.items.map(r=>`<article class="job j-${r.status}" data-ix="${r._ix}" tabindex="0"><div class="lab">${CHIP[r.status][1]}</div><h4>${esc(r.label)}</h4><p class="act">${esc(r.act)}</p><p class="why">${esc(r.why)}</p>${r.diy&&r.status!=='diy'?`<p class="why"><b>Meanwhile:</b> ${esc(r.diy)}</p>`:''}${(r.status==='book'||r.status==='watch')&&!r.merged?`<a class="cal" href="${gcal(r)}" target="_blank" rel="noopener">+ Add to Google Calendar</a>`:''}</article>`).join(''):'<p class="none">Nothing here.</p>'}</div>`).join('');
  const bk=p.rows.filter(r=>(r.status==='book'||r.status==='now')&&!r.merged);
  $('#briefs').innerHTML=bk.length?bk.map(r=>{const k=KB[r.item];const T=r.trade?TRADES[r.trade]:null;const ask=k?k.ask:['Can you look at all of these in one visit?','Share the price for each part before you fit it'];return `<div class="brief" data-ix="${r._ix}"><h4>${esc(r.label)}</h4><dl><dt>Search for</dt><dd>${esc(k?k.book:(T?T.book:'Handyman'))}</dd>${r.jobs?`<dt>Tell them upfront</dt><dd>${esc(r.jobs.join('; '))}</dd>`:''}<dt>Ask</dt><dd><ul>${ask.map(a=>`<li>${esc(a)}</li>`).join('')}<li>The price of any part before it's fitted</li></ul></dd></dl>${k&&k.flag?`<p class="flag">${esc(k.flag)}</p>`:''}<button type="button" class="goto" data-ix="${r._ix}">Show it on the house</button></div>`;}).join(''):'<p class="none">Nothing needs a professional in the next 90 days. Good news.</p>';
  $('#trace').innerHTML=trace.map(t=>`<li><b>${esc(t.name)}</b> ${esc(JSON.stringify(t.args))}</li>`).join('');
  drawMap(p,cols);
+ if(!$('#gcalPanel').hidden)paintCal();
  $('#out').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -426,11 +439,31 @@ $('#cf').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!
  const a=ruleAnswer(q);box.textContent=a;msgs.push({role:'assistant',content:a});};
 $('#f').onsubmit=async e=>{e.preventDefault();const inp=readForm();if(!inp.have.length&&!inp.issues.length){$('#status').textContent='Tick at least one item or add a small issue.';return;}$('#status').textContent='Building your plan…';const p=plan(inp);render(p,inp,'');$('#status').textContent='';const note=await aiNote(inp);if(note){$('#osub').textContent+=' '+note;}};
 document.addEventListener('change',e=>{const m=e.target.id&&e.target.id.match(/^a_(.+)$/);if(m&&e.target.value)document.getElementById('h_'+m[1]).checked=true;});
-$('#sample').onclick=()=>{$('#city').value='Bengaluru';['ac','ro','chimney','geyser','pest','kitchen','bath','elec'].forEach(k=>$('#h_'+k).checked=true);$('#a_ac').value='9';$('#a_ro').value='9';$('#a_chimney').value='4';$('#a_geyser').value='18';$('#a_pest').value='9';$('#a_kitchen').value='4';$('#a_bath').value='1';$('#a_elec').value='18';$('#issues').value='bathroom tap drips\nbedroom fan makes noise\nswitch near bed is loose\nkitchen drawer hinge loose';$('#recent').value='Bathroom cleaning, 2 weeks ago';$('#status').textContent='Sample home filled. Press "Build my 90-day plan".';};
+const ISSUES=['bathroom tap drips','bedroom fan makes noise','switch near bed is loose','kitchen drawer hinge loose','kitchen sink drains slowly','wardrobe door does not close','tube light flickers in the hall','flush keeps running','curtain rod came off the wall','doorbell not working','shower head leaks','main door lock is stiff','balcony bulb has fused','fridge makes a humming noise','washing machine shakes a lot','basin pipe leaks underneath','study table shelf is wobbly'];
+const RECENT=['','','AC service, last month','Bathroom cleaning, 2 weeks ago','Pest control, 3 months ago','Sofa cleaning, last week','Plumber visit, last month','Kitchen cleaning, 6 weeks ago'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pickN=(a,n)=>{const c=a.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}return c.slice(0,n);};
+let lastSig='';
+function clearForm(){$('#f').reset();Object.keys(KB).forEach(k=>{$('#h_'+k).checked=false;$('#a_'+k).value='';});$('#issues').value='';$('#recent').value='';$('#status').textContent='';}
+function clearPlan(){clearForm();last=null;reminders=[];trace.length=0;$('#out').hidden=true;$('#empty').hidden=false;['#board','#briefs','#sum','#trace'].forEach(x=>{const el=$(x);if(el)el.innerHTML='';});$('#osub').textContent='';$('#cmsg').textContent='';$('#gcalPanel').hidden=true;$('#gcalPanel').innerHTML='';$('#gcalBtn').setAttribute('aria-expanded','false');}
+function fillSample(){let sig,o;do{const cities=Object.keys(CITY).filter(c=>c!=='Other city');const keys=pickN(Object.keys(KB),3+Math.floor(Math.random()*5));o={city:pick(cities),home:pick(['1 BHK','2 BHK','3 BHK','4+ BHK / villa']),hh:pick(['couple','family','elders','single']),keys,ages:keys.map(()=>pick(['1','4','9','18'])),issues:pickN(ISSUES,2+Math.floor(Math.random()*3)),recent:pick(RECENT)};sig=JSON.stringify(o);}while(sig===lastSig);lastSig=sig;
+ clearForm();$('#city').value=o.city;$('#home').value=o.home;$('#hh').value=o.hh;o.keys.forEach((k,i)=>{$('#h_'+k).checked=true;$('#a_'+k).value=o.ages[i];});$('#issues').value=o.issues.join('\n');$('#recent').value=o.recent;
+ const hl=$('#f');hl.classList.remove('flashfill');void hl.offsetWidth;hl.classList.add('flashfill');
+ $('#status').textContent=`Sample home: ${o.home} in ${o.city}. Press "Build my 90-day plan", or try another sample.`;return o;}
+$('#sample').onclick=()=>{fillSample();};
+$('#sample').textContent='or fill in a random sample home';
+const fmtD=d=>{d=d instanceof Date?d:new Date(d);return d.getDate()+' '+MON[d.getMonth()];};
+function calRows(){if(!last)return [];return last.rows.filter(r=>r.status!=='no'&&!r.merged);}
+function paintCal(){const rows=calRows();const P=$('#gcalPanel');if(!rows.length){P.innerHTML='<h4>Nothing to add yet</h4><p>Build a plan first.</p>';return;}
+ P.innerHTML=`<h4>Add your plan to Google Calendar</h4><p>Each button opens Google Calendar with the job, date and notes filled in. You just press Save. Nothing is sent from this page.</p><ul>${rows.map(r=>`<li><span>${esc(r.label.charAt(0).toUpperCase()+r.label.slice(1))}<small>${CHIP[r.status][1]} · ${r.date?fmtD(r.date):fmtD(addM(today,1))}</small></span><a href="${gcal(r)}" target="_blank" rel="noopener">Add to Google Calendar</a></li>`).join('')}</ul><p class="all">Want them all in one go? <button type="button" id="icsAll">Download the .ics file</button>, then in Google Calendar open Settings › Import &amp; export › Import.</p>`;
+ $('#icsAll').onclick=()=>$('#ics').click();}
+$('#gcalBtn').onclick=()=>{const P=$('#gcalPanel');const open=P.hidden;if(open)paintCal();P.hidden=!open;$('#gcalBtn').setAttribute('aria-expanded',String(open));if(open)P.scrollIntoView({behavior:'smooth',block:'nearest'});};
+window.HL={fillSample,clearPlan,build:()=>$('#f').requestSubmit()};
 }
 </script>
 <script>
-{const b=document.getElementById('heroSample');if(b)b.onclick=()=>{const s=document.getElementById('sample');if(s)s.click();document.getElementById('f').scrollIntoView({behavior:'smooth',block:'start'});};}
+{const b=document.getElementById('heroSample');if(b)b.onclick=()=>{if(window.HL){HL.fillSample();HL.build();}};
+const st=document.getElementById('heroStart');if(st)st.onclick=e=>{e.preventDefault();if(window.HL)HL.clearPlan();document.getElementById('f').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const c=document.getElementById('city');if(c)c.focus({preventScroll:true});},600);};}
 </script>
 <script src="nav.js?v=sea1" defer></script>
 </body>

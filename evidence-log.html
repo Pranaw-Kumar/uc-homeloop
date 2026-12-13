@@ -99,16 +99,24 @@ section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17p
 /* 05 golden */
 .gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
 @media(max-width:760px){.gauges{grid-template-columns:1fr}}
-.gauge{background:var(--card);border:1px solid #C3D1D1;border-radius:4px;padding:20px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
-.gauge svg{width:110px;height:110px;transform:rotate(-90deg)}
-.gauge circle{fill:none;stroke-width:11}
-.gauge .bg{stroke:var(--paper2)}
-.gauge .fg{stroke:var(--sky);stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
-.gauge .lbl{position:relative}
-.gauge .score{font-family:var(--serif);font-size:44px;line-height:1}
-.gauge .score small{font-size:22px;color:var(--mute)}
-.gauge h4{margin:2px 0 6px;font-size:16px}
-.gauge p{margin:0;font-size:13px;color:var(--ink2)}
+.gauge{background:var(--card);border:1px solid #C3D1D1;border-radius:10px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:16px;border-top:5px solid #619394}
+.gauge .top{display:flex;align-items:center;gap:18px}
+.gauge .ring{position:relative;width:104px;height:104px;flex:none}
+.gauge svg{width:104px;height:104px;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:10}
+.gauge .bg{stroke:#E5ECEC}
+.gauge .fg{stroke:#447273;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.gauge .score{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:36px;line-height:1;color:#1F3334}
+.gauge .score small{font-size:16px;color:#557071;margin-left:1px;align-self:center;padding-top:10px}
+.gauge h4{margin:0 0 6px;font:700 19px/1.2 var(--sans);color:#1F3334}
+.gauge .pct{display:inline-block;white-space:nowrap;font:700 13.5px var(--sans);color:#1F3334;background:#FDD8CF;border-radius:999px;padding:4px 11px}
+.gauge .what{border-top:1px solid #E5ECEC;padding-top:14px}
+.gauge .what b{display:block;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#447273;margin-bottom:8px}
+.gauge .pills{display:flex;flex-wrap:wrap;gap:6px}
+.gauge .pills span{font:600 14px var(--sans);color:#1F3334;background:#F1F5F5;border:1px solid #C3D1D1;border-radius:999px;padding:4px 11px}
+.gauge .what p{margin:0;font-size:15px;line-height:1.5;color:#1F3334}
+.gauge .miss{margin:0;font-size:14px;line-height:1.45;color:#3C5456}
+.gauge .miss i{font-style:normal;font-weight:700;color:#A84B43}.gauge .miss i.ok{color:#36595A}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .filters button{height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink);background:var(--card);font:600 14px var(--sans);cursor:pointer;color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
@@ -193,7 +201,7 @@ section.s>p.intro{max-width:66ch;color:var(--ink2);margin:0 0 26px;font-size:17p
 .audit.shown .stamp{opacity:.92;transform:rotate(-14deg) scale(1)}
 @media(max-width:640px){.stamp{right:-4px;top:-40px;width:96px;height:96px}}
 </style>
-<link rel="stylesheet" href="accents.css?v=1">
+<link rel="stylesheet" href="accents.css?v=2">
 </head>
 <body>
 <div class="progress" id="prog"></div>
@@ -356,9 +364,9 @@ $('#opps').innerHTML=OP.map(t=>`<div class="hb"><span>${t[0]}</span><i class="${
 const SP=[['Unclear',57,'#6C7A7A'],['Returning',30,'#619394'],['One-and-done',9.5,'#A84B43'],['Local',3.6,'#FDADA4']];
 $('#split').innerHTML=SP.map(s=>`<div data-w="${s[1]}" style="background:${s[2]}" title="${s[0]} ${s[1]}%">${s[1]>=9?s[1]+'%':''}</div>`).join('');
 // gauges
-const G=[['Repeat signal',20,'returned / one-and-done / went local / unclear'],['Journey stage',18,'booking, service, price, after-service, next need, general'],['Root driver',17,'the main reason, in the customer\'s words']];
-const C=2*Math.PI*48;
-$('#gauges').innerHTML=G.map(g=>`<div class="gauge rv"><svg viewBox="0 0 110 110" aria-hidden="true"><circle class="bg" cx="55" cy="55" r="48"/><circle class="fg" cx="55" cy="55" r="48" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" data-off="${(C*(1-g[1]/20)).toFixed(1)}"/></svg><div class="lbl"><div class="score"><span data-count="${g[1]}">0</span><small>/20</small></div><h4>${g[0]}</h4><p>${g[2]}</p></div></div>`).join('');
+const G=[['Repeat signal',20,['Returned','One-and-done','Went local','Unclear'],'<i class="ok">No disagreements.</i> The person and the engine agreed on all 20.'],['Journey stage',18,['Booking','Service','Price','After-service','Next need','General'],'<i>2 disagreed:</i> items 8 and 18.'],['Root driver',17,"The main reason the customer gives, in their own words.",'<i>3 disagreed:</i> items 4, 12 and 15.']];
+const C=2*Math.PI*44;
+$('#gauges').innerHTML=G.map(g=>`<div class="gauge rv"><div class="top"><div class="ring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" data-off="${(C*(1-g[1]/20)).toFixed(1)}"/></svg><div class="score"><span data-count="${g[1]}">0</span><small>/20</small></div></div><div><h4>${g[0]}</h4><span class="pct">${Math.round(g[1]/20*100)}% match</span></div></div><div class="what"><b>What was labelled</b>${Array.isArray(g[2])?`<div class="pills">${g[2].map(x=>`<span>${x}</span>`).join('')}</div>`:`<p>${g[2]}</p>`}</div><p class="miss">${g[3]}</p></div>`).join('');
 // golden tiles
 const GS=[['GP0013',1,"can't rebook the salon professional I like; every time a new one",'Next need/Same pro/Returned','Next need/Same pro/Returned'],
 ['GP0202',1,'paid ~7000 for AC repair and gas, still not fine; better to reach local providers','Service/Local cheaper/Went local','Service/Local cheaper/Went local'],
