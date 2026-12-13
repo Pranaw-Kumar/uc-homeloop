@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
   const body = { contents: b.contents, generationConfig: { temperature: 0.2, maxOutputTokens: 4096 } };
   if (b.system) body.systemInstruction = { parts: [{ text: String(b.system).slice(0, 8000) }] };
   if (Array.isArray(b.tools) && b.tools.length) body.tools = [{ functionDeclarations: b.tools.slice(0, 12) }];
-  let last = null;
+  let last = null, limited = false;
   // Keep answers fast: ask for little or no "thinking". Each model family names this differently, so try each form.
   const THINK = [{ thinkingLevel: 'low' }, { thinkingBudget: 0 }, null];
   outer: for (const m of MODELS()) {
@@ -34,13 +34,14 @@ module.exports = async (req, res) => {
           return res.status(200).json({ model: m, parts: (c && c.content && c.content.parts) || [] });
         }
         last = { status: r.status, message: d.error && d.error.message };
+        if (r.status === 429) limited = true;
         if (r.status === 429 || r.status === 404) continue outer; // daily limit is per model: try the next one
         if (r.status === 400 && /think/i.test(last.message || '')) continue;
         break outer;
       } catch (e) { last = { status: 0, message: String(e) }; break outer; }
     }
   }
-  if (last && last.status === 429) return res.status(429).json({ error: 'rate_limited' });
+  if (limited) return res.status(429).json({ error: 'rate_limited' });
   return res.status(502).json({ error: 'upstream', detail: last });
 };
 
